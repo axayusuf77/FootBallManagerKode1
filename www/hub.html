@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garuda Football Manager 2026 — Broadcast Edition</title>
+    <!-- Tailwind CSS & Mobile/Offline Styles -->
+    <link rel="stylesheet" href="tw.css">
+    <link rel="stylesheet" href="mobile.css">
+    <!-- Phosphor Icons (lokal) -->
+    <script src="icons.js"></script>
+
+    
+    <style>
+        /* Crisp, utility-grade dark scrollbars */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080a0f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #283244;
+            border-radius: 1px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+
+        /* Subtle tactical carbon micro-grid background */
+        body {
+            background-color: #080a0f;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+            background-size: 24px 24px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Solid matte FM surface panels */
+        .fm-panel {
+            background-color: #131822;
+            border: 1px solid #283244;
+            border-radius: 3px;
+        }
+
+        .fm-panel-header {
+            background-color: #19202e;
+            border-bottom: 1px solid #283244;
+        }
+
+        /* Broadcast diagonal cut motif for primary CTA */
+        .btn-fm-continue {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            border: 1px solid #22c55e;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+            transition: background 0.15s ease, transform 0.1s ease;
+        }
+        .btn-fm-continue:hover {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+        }
+        .btn-fm-continue:active {
+            transform: translateY(1px);
+        }
+
+        /* Authentic Mowed Pitch Grass Texture */
+        .fm-pitch-grass {
+            background-color: #134e2a;
+            background-image: 
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(255, 255, 255, 0.035) 0px,
+                    rgba(255, 255, 255, 0.035) 36px,
+                    rgba(0, 0, 0, 0.09) 36px,
+                    rgba(0, 0, 0, 0.09) 72px
+                );
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Smooth tactical token movement */
+        .tactical-token {
+            transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1), left 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .tactical-token:hover {
+            z-index: 30;
+        }
+
+        /* Segmented horizontal meter ticks */
+        .segmented-meter {
+            background-image: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 18%,
+                #0d1117 18%,
+                #0d1117 20%
+            );
+        }
+
+        /* Custom sharp range input */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 14px;
+            width: 8px;
+            border-radius: 1px;
+            background: #d4af37;
+            border: 1px solid #fef08a;
+            cursor: pointer;
+            margin-top: -5px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #283244;
+            border-radius: 1px;
+        }
+    </style>
+    <link rel="stylesheet" href="tema.css">
+    <script defer src="tema.js"></script>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("fm-tema")==="gelap"?"gelap":"terang"}catch(e){}</script>
+</head>
+<body class="text-slate-200 font-sans antialiased selection:bg-gold-500 selection:text-obsidian-950 min-h-screen flex flex-col">
+
+    <!-- ==================== TOP BROADCAST TITLEBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-obsidian-900 border-b border-hairline px-3 lg:px-5 py-2">
+        <div class="max-w-[1640px] mx-auto flex flex-wrap items-center justify-between gap-3">
+            
+            <!-- Left: Club Shield, Competition & Manager Identity -->
+            <div class="flex items-center gap-3">
+                <!-- Crisp Custom SVG Crest -->
+                <div class="w-11 h-11 bg-obsidian-950 border border-hairline rounded-[2px] flex items-center justify-center flex-shrink-0 p-1">
+                    <svg viewBox="0 0 64 64" class="w-full h-full">
+                        <path d="M32 4 L56 12 V32 C56 47 45 56 32 60 C19 56 8 47 8 32 V12 L32 4 Z" fill="#b91c1c" stroke="#d4af37" stroke-width="2.5"/>
+                        <path d="M32 4 L56 12 V32 C56 47 45 56 32 60 Z" fill="#991b1b"/>
+                        <path d="M14 18 H50" stroke="#d4af37" stroke-width="2"/>
+                        <text id="crest-txt" x="32" y="36" font-size="14" font-weight="800" fill="#f8fafc" text-anchor="middle" font-family="Barlow Condensed, sans-serif" letter-spacing="1">KLUB</text>
+                        <text id="crest-sub" x="32" y="47" font-size="9" font-weight="700" fill="#facc15" text-anchor="middle" font-family="JetBrains Mono, monospace">2026</text>
+                    </svg>
+                </div>
+
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 id="club-title" class="font-display text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-white leading-none">
+                            MEMUAT KLUB...
+                        </h1>
+                        <span id="liga-badge" class="px-1.5 py-0.5 bg-gold-500/15 border border-gold-500/40 text-gold-400 font-mono text-[10px] font-bold uppercase tracking-wider rounded-[2px]">
+                            LIGA • MUSIM
+                        </span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400 mt-1">
+                        <span class="font-semibold text-slate-200 flex items-center gap-1">
+                            <i class="ph-fill ph-user-square text-gold-500"></i>
+                            <span id="mgr-name">Manajer</span>
+                        </span>
+                        <span class="text-slate-600">|</span>
+                        <span id="mgr-klub-info">Lisensi Pro AFC</span>
+                        <span class="text-slate-600">|</span>
+                        <span id="mgr-rep" class="text-amber-400 font-mono text-[10px]">REP: KONTINENTAL</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center: Segmented Calendar Ticker & Financial Ledger -->
+            <div class="hidden xl:flex items-stretch gap-3">
+                <!-- Date & Day Blocks -->
+                <div class="bg-obsidian-950 border border-hairline rounded-[2px] px-3 py-1.5 flex items-center gap-3">
+                    <div>
+                        <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 bg-pitch-500 inline-block"></span>
+                            <span id="current-week-display">PEKAN 15 / 34</span>
+                        </div>
+                        <div id="current-date-display" class="font-display text-lg font-bold uppercase tracking-wide text-white leading-tight">
+                            SABTU, 5 DESEMBER 2026
+                        </div>
+                    </div>
+                    <!-- Day Progression Ticks -->
+                    <div id="day-ticker-blocks" class="flex items-center gap-1 pl-2 border-l border-hairline">
+                        <span class="px-1.5 py-1 text-[10px] font-mono font-bold bg-gold-500 text-obsidian-950 rounded-[1px]">SAB</span>
+                        <span class="px-1.5 py-1 text-[10px] font-mono font-bold bg-crimson-600/30 border border-crimson-500/50 text-red-300 rounded-[1px]" title="Hari Pertandingan">MIN</span>
+                        <span class="px-1.5 py-1 text-[10px] font-mono text-slate-500 bg-obsidian-850 rounded-[1px]">SEN</span>
+                        <span class="px-1.5 py-1 text-[10px] font-mono text-slate-500 bg-obsidian-850 rounded-[1px]">SEL</span>
+                    </div>
+                </div>
+
+                <!-- Club Financial Ledger -->
+                <div onclick="openFinanceModal()" class="bg-obsidian-950 border border-hairline hover:border-gold-500/50 cursor-pointer rounded-[2px] px-3.5 py-1.5 flex items-center gap-4 transition" title="Klik untuk melihat detail buku kas & gaji mingguan">
+                    <div>
+                        <div class="text-[10px] font-mono uppercase text-slate-400">Anggaran &amp; Kas ▾</div>
+                        <div id="transfer-budget-display" class="font-mono text-sm font-extrabold text-emerald-400">€—</div>
+                    </div>
+                    <div class="h-7 w-px bg-hairline"></div>
+                    <div>
+                        <div class="text-[10px] font-mono uppercase text-slate-400">Total Gaji Skuad</div>
+                        <div id="wage-budget-display" class="font-mono text-sm font-extrabold text-slate-100">€—<span class="text-[10px] font-normal text-slate-400">/mgg</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Tactical Save & Weighty FM 'LANJUTKAN' Broadcast Button -->
+            <div class="flex items-center gap-2">
+                <span id="slot-badge" class="hidden md:inline text-[11px] text-slate-400 uppercase tracking-wider mr-1"></span>
+                <button onclick="if(window.OTA_UI)window.OTA_UI.openModal()" class="h-11 px-3 bg-obsidian-850 hover:bg-obsidian-800 border border-hairline rounded-[2px] text-slate-300 hover:text-white transition flex items-center gap-1.5 text-xs font-semibold" title="Update Patch OTA"><i class="ph ph-arrows-clockwise text-base text-pitch-400"></i><span class="hidden sm:inline font-display uppercase tracking-wider text-sm">Patch</span></button>
+                <button onclick="location.href='index.html'" class="h-11 px-3 bg-obsidian-850 hover:bg-obsidian-800 border border-hairline rounded-[2px] text-slate-300 hover:text-white transition flex items-center gap-1.5 text-xs font-semibold" title="Menu Utama"><i class="ph ph-house text-base text-gold-500"></i><span class="hidden sm:inline font-display uppercase tracking-wider text-sm">Menu</span></button>
+                <button onclick="bukaPengaturan()" class="h-11 px-3 bg-obsidian-850 hover:bg-obsidian-800 border border-hairline rounded-[2px] text-slate-300 hover:text-white transition flex items-center gap-1.5 text-xs font-semibold" title="Pengaturan"><i class="ph ph-gear text-base text-gold-500"></i><span class="hidden sm:inline font-display uppercase tracking-wider text-sm">Atur</span></button>
+                <button onclick="openBackupModal()" class="h-11 px-3 bg-obsidian-850 hover:bg-obsidian-800 border border-hairline rounded-[2px] text-slate-300 hover:text-white transition flex items-center gap-1.5 text-xs font-semibold" title="Ekspor / Impor Save (.json)"><i class="ph ph-download-simple text-base text-emerald-400"></i><span class="hidden sm:inline font-display uppercase tracking-wider text-sm">Backup</span></button>
+                <button onclick="openSettingsToast()" class="h-11 px-3 bg-obsidian-850 hover:bg-obsidian-800 border border-hairline rounded-[2px] text-slate-300 hover:text-white transition flex items-center gap-1.5 text-xs font-semibold" title="Simpan Gim">
+                    <i class="ph ph-floppy-disk text-base text-gold-500"></i>
+                    <span class="hidden sm:inline font-display uppercase tracking-wider text-sm">Simpan</span>
+                </button>
+                
+                <button id="btn-continue" onclick="advanceDay()" class="btn-fm-continue h-11 px-5 sm:px-7 text-white flex items-center gap-3.5 cursor-pointer">
+                    <div class="text-left">
+                        <div id="continue-label" class="font-display text-xl font-extrabold uppercase tracking-wider leading-none text-white">
+                            LANJUTKAN
+                        </div>
+                        <div id="continue-sublabel" class="font-mono text-[10px] uppercase tracking-wider text-emerald-100 mt-0.5">
+                            Menuju Hari Pertandingan
+                        </div>
+                    </div>
+                    <div class="flex items-center -space-x-1.5 text-white/90">
+                        <i class="ph-bold ph-caret-right text-lg"></i>
+                        <i class="ph-bold ph-caret-right text-lg"></i>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div id="hub-main-wrap" class="flex-1 max-w-[1640px] w-full mx-auto flex flex-col md:flex-row gap-3.5 p-3 lg:p-5">
+        
+        <!-- LEFT SIDEBAR NAVIGATION (Compact FM Sidebar) -->
+        <aside id="hub-sidebar" class="w-full md:w-60 flex-shrink-0 flex flex-col gap-3.5">
+            <nav class="fm-panel p-1.5 flex md:flex-col gap-1 overflow-x-auto">
+                <button onclick="switchTab('beranda')" data-tab="beranda" class="nav-btn active flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-[2px] text-xs font-bold uppercase tracking-wider transition whitespace-nowrap bg-obsidian-800 text-white border-l-[3px] border-gold-500">
+                    <div class="flex items-center gap-2.5">
+                        <i class="ph-fill ph-newspaper text-base text-gold-500"></i>
+                        <span>Beranda & Berita</span>
+                    </div>
+                    <span id="unread-badge" class="px-1.5 py-0.5 text-[10px] font-mono rounded-[2px] bg-crimson-600 text-white font-bold">3</span>
+                </button>
+
+                <button onclick="switchTab('skuad')" data-tab="skuad" class="nav-btn flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-[2px] text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-white hover:bg-obsidian-800/60 transition whitespace-nowrap border-l-[3px] border-transparent">
+                    <div class="flex items-center gap-2.5">
+                        <i class="ph-fill ph-users-three text-base"></i>
+                        <span>Skuad Utama</span>
+                    </div>
+                    <span id="squad-count-badge" class="text-[11px] font-mono text-slate-500">12</span>
+                </button>
+
+                <button onclick="switchTab('taktik')" data-tab="taktik" class="nav-btn flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-[2px] text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-white hover:bg-obsidian-800/60 transition whitespace-nowrap border-l-[3px] border-transparent">
+                    <div class="flex items-center gap-2.5">
+                        <i class="ph-fill ph-strategy text-base"></i>
+                        <span>Taktik</span>
+                    </div>
+                    <span id="sidebar-formation-tag" class="text-[10px] font-mono px-1.5 py-0.5 bg-obsidian-950 border border-hairline text-gold-400 rounded-[2px]">4-3-3</span>
+                </button>
+
+                <button onclick="switchTab('transfer')" data-tab="transfer" class="nav-btn flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-[2px] text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-white hover:bg-obsidian-800/60 transition whitespace-nowrap border-l-[3px] border-transparent">
+                    <div class="flex items-center gap-2.5">
+                        <i class="ph-fill ph-binoculars text-base"></i>
+                        <span>Bursa Transfer</span>
+                    </div>
+                    <span class="text-[10px] font-mono text-emerald-400">BUKA</span>
+                </button>
+
+                <button onclick="switchTab('klasemen')" data-tab="klasemen" class="nav-btn flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-[2px] text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-white hover:bg-obsidian-800/60 transition whitespace-nowrap border-l-[3px] border-transparent">
+                    <div class="flex items-center gap-2.5">
+                        <i class="ph-fill ph-trophy text-base"></i>
+                        <span>Klasemen Liga</span>
+                    </div>
+                    <span id="sidebar-rank-tag" class="text-[11px] font-mono font-bold text-gold-400">POS #2</span>
+                </button>
+            </nav>
+
+            <!-- Board Confidence & Dressing Room Segmented Meters -->
+            <div class="hidden md:flex flex-col fm-panel">
+                <div class="fm-panel-header px-3 py-2 flex items-center justify-between">
+                    <span class="font-display text-xs font-bold uppercase tracking-wider text-slate-300">Status & Evaluasi Klub</span>
+                    <i class="ph-bold ph-chart-bar text-gold-500 text-xs"></i>
+                </div>
+                
+                <div class="p-3 space-y-3.5">
+                    <div>
+                        <div class="flex items-center justify-between text-[11px] font-semibold mb-1">
+                            <span class="text-slate-300">Kepercayaan Direksi</span>
+                            <span id="dir-val" class="font-mono font-bold text-emerald-400">A- (88%)</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-obsidian-950 border border-hairline p-[1px]">
+                            <div id="dir-bar" class="h-full bg-pitch-500 segmented-meter" style="width: 88%"></div>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-1.5 leading-snug">
+                            <span id="dir-target">Target: Lolos ke kompetisi antarklub Asia musim depan.</span>
+                        </p>
+                    </div>
+
+                    <div class="border-t border-hairline pt-3">
+                        <div class="flex items-center justify-between text-[11px] font-semibold mb-1">
+                            <span class="text-slate-300">Atmosfer Ruang Ganti</span>
+                            <span id="atm-val" class="font-mono font-bold text-gold-400">94%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-obsidian-950 border border-hairline p-[1px]">
+                            <div id="atm-bar" class="h-full bg-gold-500 segmented-meter" style="width: 94%"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mt-1.5">
+                            <span id="atm-kohesi">KOHESI TIM: TINGGI</span>
+                            <span id="atm-state" class="text-emerald-400">SOLID</span>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-hairline pt-3">
+                        <div class="text-[10px] font-mono uppercase text-slate-400 mb-1.5">Pemain Kunci Skuad</div>
+                        <div class="flex items-center justify-between bg-obsidian-950 border border-hairline px-2.5 py-1.5 rounded-[2px]">
+                            <div>
+                                <div id="key-name" class="text-xs font-bold text-white">–</div>
+                                <div id="key-stat" class="text-[10px] text-slate-400">–</div>
+                            </div>
+                            <span class="font-mono text-xs font-bold px-1.5 py-0.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30" id="key-rate">–</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Financial Bar -->
+            <div class="xl:hidden fm-panel p-2.5 flex items-center justify-around">
+                <div>
+                    <div class="text-[10px] font-mono uppercase text-slate-400">Anggaran Transfer</div>
+                    <div class="text-xs font-mono font-bold text-emerald-400 mobile-transfer-budget">€—</div>
+                </div>
+                <div class="h-6 w-px bg-hairline"></div>
+                <div>
+                    <div class="text-[10px] font-mono uppercase text-slate-400">Total Gaji</div>
+                    <div id="wage-mobile" class="text-xs font-mono font-bold text-white">€—/mgg</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ==================== MAIN CONTENT AREA ==================== -->
+        <main class="flex-1 min-w-0">
+            
+            <!-- 1. TAB: BERANDA (BROADCAST DASHBOARD & INBOX) -->
+            <section id="tab-beranda" class="tab-content space-y-3.5">
+                
+                <!-- Top Row: Next Fixture Matchday Broadcast Graphic (7 cols) & Compact Table (5 cols) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+                    
+                    <!-- Next Match Broadcast Graphic -->
+                    <div class="lg:col-span-7 fm-panel flex flex-col justify-between">
+                        <div class="fm-panel-header px-4 py-2 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 bg-crimson-500 inline-block"></span>
+                                <span class="font-display text-sm font-bold uppercase tracking-wider text-white">Jadwal Pertandingan Berikutnya</span>
+                            </div>
+                            <span id="match-countdown-badge" class="font-mono text-[11px] font-bold text-gold-400">
+                                MIN, 6 DES • 19:30 WIB
+                            </span>
+                        </div>
+
+                        <div class="p-4">
+                            <!-- Broadcast Scoreboard Strip -->
+                            <div class="bg-obsidian-950 border border-hairline rounded-[2px] p-4 grid grid-cols-11 items-center gap-2">
+                                <!-- Home Team (4 cols) -->
+                                <div class="col-span-4 flex flex-col items-center text-center">
+                                    <div id="home-crest-box" class="w-14 h-14 bg-crimson-600 border-2 border-gold-500 rounded-[2px] flex flex-col items-center justify-center shadow-inner mb-2">
+                                        <span id="home-code" class="font-display text-xl font-extrabold text-white leading-none">---</span>
+                                        <span id="home-venue-badge" class="font-mono text-[9px] text-gold-300">KANDANG</span>
+                                    </div>
+                                    <div class="font-display text-lg font-extrabold uppercase tracking-wide text-white leading-tight" id="home-name">Klub Anda</div>
+                                    <div id="form-me" class="flex gap-1 mt-1.5"></div>
+                                </div>
+
+                                <!-- Center Competition Info (3 cols) -->
+                                <div class="col-span-3 flex flex-col items-center justify-center text-center border-x border-hairline py-1">
+                                    <span id="comp-info" class="text-[10px] font-mono uppercase text-slate-400">JADWAL LIGA</span>
+                                    <div class="font-display text-3xl font-extrabold text-slate-300 my-1 tracking-widest">VS</div>
+                                    <span id="vs-info" class="px-2 py-0.5 bg-obsidian-800 border border-hairline text-[10px] font-mono text-gold-400">
+                                        --
+                                    </span>
+                                </div>
+
+                                <!-- Away Team (4 cols) -->
+                                <div class="col-span-4 flex flex-col items-center text-center">
+                                    <div id="opp-crest-box" class="w-14 h-14 bg-blue-700 border-2 border-slate-200 rounded-[2px] flex flex-col items-center justify-center shadow-inner mb-2">
+                                        <span id="opp-code" class="font-display text-xl font-extrabold text-white leading-none">---</span>
+                                        <span id="opp-venue-badge" class="font-mono text-[9px] text-blue-200">TANDANG</span>
+                                    </div>
+                                    <div id="next-opponent-name" class="font-display text-lg font-extrabold uppercase tracking-wide text-white leading-tight">Lawan Berikutnya</div>
+                                    <div id="form-opp" class="flex gap-1 mt-1.5"></div>
+                                </div>
+                            </div>
+
+                            <!-- Tactical Briefing Strip -->
+                            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div class="text-slate-400 flex items-center gap-1.5">
+                                    <i class="ph-fill ph-clipboard-text text-gold-500"></i>
+                                    <span id="stadion-info">Stadion Utama • Memuat jadwal...</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button onclick="switchTab('taktik')" class="px-2.5 py-1 bg-obsidian-800 hover:bg-obsidian-750 border border-hairline text-slate-200 font-semibold text-[11px] rounded-[2px] transition">
+                                        Susunan Pemain
+                                    </button>
+                                    <button id="btn-instant-match" type="button" onclick="instantMatchDay()" class="px-2.5 py-1 bg-amber-600 hover:bg-amber-500 text-obsidian-950 font-bold text-[11px] rounded-[2px] transition" title="Simulasikan hasil laga langsung tanpa layar pertandingan">
+                                        ⚡ Simulasi Cepat
+                                    </button>
+                                    <button id="btn-play-match" onclick="triggerMatchModal()" class="px-2.5 py-1 bg-pitch-600 hover:bg-pitch-500 text-white font-bold text-[11px] rounded-[2px] transition">
+                                        Mainkan Laga
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mini Standings Table (5 cols) -->
+                    <div class="lg:col-span-5 fm-panel flex flex-col justify-between">
+                        <div class="fm-panel-header px-4 py-2 flex items-center justify-between">
+                            <span class="font-display text-sm font-bold uppercase tracking-wider text-white">Klasemen Sementara</span>
+                            <button onclick="switchTab('klasemen')" class="text-[11px] font-mono uppercase text-gold-400 hover:underline">Tabel Penuh &rarr;</button>
+                        </div>
+
+                        <div class="p-3 overflow-x-auto flex-1">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="text-[10px] font-mono uppercase text-slate-400 border-b border-hairline">
+                                        <th class="py-1.5 px-1.5">Pos</th>
+                                        <th class="py-1.5 px-1.5">Klub</th>
+                                        <th class="py-1.5 px-1.5 text-center">Mn</th>
+                                        <th class="py-1.5 px-1.5 text-center">SG</th>
+                                        <th class="py-1.5 px-1.5 text-right">Poin</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="mini-standings-body" class="text-xs divide-y divide-hairline/60">
+                                    <!-- Populated via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: FM Manager Inbox & Media Wire -->
+                <div class="fm-panel">
+                    <div class="fm-panel-header px-4 py-2 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i class="ph-fill ph-envelope-simple text-gold-500"></i>
+                            <span class="font-display text-sm font-bold uppercase tracking-wider text-white">Kotak Masuk & Berita Media</span>
+                        </div>
+                        <button onclick="markAllRead()" class="text-[11px] font-mono uppercase px-2 py-0.5 bg-obsidian-800 hover:bg-obsidian-750 border border-hairline text-slate-300 rounded-[2px] transition">
+                            Tandai Dibaca Semua
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        <!-- Left Feed List -->
+                        <div id="inbox-list" class="lg:col-span-5 divide-y divide-hairline border-b lg:border-b-0 lg:border-r border-hairline max-h-[340px] overflow-y-auto">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <!-- Right Article / Memo Viewer -->
+                        <div id="inbox-reader" class="lg:col-span-7 bg-obsidian-950/60 p-4 sm:p-5 flex flex-col justify-between min-h-[280px]">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. TAB: SKUAD (AUTHENTIC FM DATA TABLE & SCOUT DRAWER) -->
+            <section id="tab-skuad" class="tab-content hidden">
+                <div class="fm-panel">
+                    <div class="fm-panel-header px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="font-display text-base font-bold uppercase tracking-wider text-white">Skuad Tim Utama — Laporan Pelatih</span>
+                            <span class="text-[11px] font-mono text-slate-400">(Klik baris pemain untuk detail &amp; instruksi)</span>
+                            <button id="btn-train-all" type="button" class="px-2.5 py-1 bg-pitch-600 hover:bg-pitch-500 text-obsidian-950 font-display font-bold text-xs uppercase tracking-wider rounded-[2px] transition flex items-center gap-1" title="Latih semua pemain yang siap naik skill sekaligus">
+                                <i class="ph-bold ph-lightning"></i> Latih Semua (Auto)
+                            </button>
+                            <button id="btn-train-batch" type="button" class="px-2.5 py-1 bg-obsidian-850 hover:bg-obsidian-800 border border-gold-500/40 text-gold-400 font-display font-bold text-xs uppercase tracking-wider rounded-[2px] transition flex items-center gap-1" title="Pilih fokus latihan massal dan atur auto-latih pascalaga">
+                                <i class="ph ph-sliders-horizontal"></i> Pusat Latihan
+                            </button>
+                            <button id="btn-akademi" type="button" class="px-2.5 py-1 bg-obsidian-850 hover:bg-obsidian-800 border border-emerald-500/40 text-emerald-400 font-display font-bold text-xs uppercase tracking-wider rounded-[2px] transition flex items-center gap-1" title="Promosikan prospek U-18 dari Akademi Muda">
+                                <i class="ph ph-graduation-cap"></i> Akademi Muda
+                            </button>
+                            <button id="btn-fasilitas" type="button" class="px-2.5 py-1 bg-obsidian-850 hover:bg-obsidian-800 border border-sky-500/40 text-sky-400 font-display font-bold text-xs uppercase tracking-wider rounded-[2px] transition flex items-center gap-1" title="Tingkatkan Stadion, Pusat Latihan, dan Akademi Muda">
+                                <i class="ph ph-buildings"></i> Fasilitas Klub
+                            </button>
+                        </div>
+
+                        <!-- Position Filter Tabs -->
+                        <div class="flex flex-wrap gap-1">
+                            <button onclick="filterSquad('ALL', this)" class="squad-filter-btn px-2.5 py-1 text-[11px] font-mono font-bold uppercase bg-gold-500 text-obsidian-950 rounded-[2px]">Semua</button>
+                            <button onclick="filterSquad('GK', this)" class="squad-filter-btn px-2.5 py-1 text-[11px] font-mono font-semibold uppercase bg-obsidian-800 text-slate-300 hover:text-white border border-hairline rounded-[2px]">Kiper</button>
+                            <button onclick="filterSquad('DEF', this)" class="squad-filter-btn px-2.5 py-1 text-[11px] font-mono font-semibold uppercase bg-obsidian-800 text-slate-300 hover:text-white border border-hairline rounded-[2px]">Bek</button>
+                            <button onclick="filterSquad('MID', this)" class="squad-filter-btn px-2.5 py-1 text-[11px] font-mono font-semibold uppercase bg-obsidian-800 text-slate-300 hover:text-white border border-hairline rounded-[2px]">Gelandang</button>
+                            <button onclick="filterSquad('FWD', this)" class="squad-filter-btn px-2.5 py-1 text-[11px] font-mono font-semibold uppercase bg-obsidian-800 text-slate-300 hover:text-white border border-hairline rounded-[2px]">Penyerang</button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="text-[10px] font-mono uppercase tracking-wider text-slate-400 bg-obsidian-950 border-b border-hairline">
+                                    <th class="py-2.5 px-3">No</th>
+                                    <th class="py-2.5 px-3">Pos</th>
+                                    <th class="py-2.5 px-3">Nama Pemain</th>
+                                    <th class="py-2.5 px-3">Posisi</th>
+                                    <th class="py-2.5 px-3 text-center">Usia</th>
+                                    <th class="py-2.5 px-3 text-center">Kondisi</th>
+                                    <th class="py-2.5 px-3 text-center">Gol / Ast</th>
+                                    <th class="py-2.5 px-3">Laga</th>
+                                    <th class="py-2.5 px-3 text-center">Skor/Laga</th>
+                                    <th class="py-2.5 px-3 text-center">OVR</th>
+                                    <th class="py-2.5 px-3 text-right">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="squad-table-body" class="text-xs divide-y divide-hairline/70">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. TAB: TAKTIK (TACTICAL BOARD & CHALK PITCH) -->
+            <section id="tab-taktik" class="tab-content hidden">
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
+                    
+                    <!-- Left: Tactical Instructions & Style (4 cols) -->
+                    <div class="xl:col-span-4 fm-panel flex flex-col justify-between">
+                        <div>
+                            <div class="fm-panel-header px-4 py-2.5 flex items-center justify-between">
+                                <span class="font-display text-sm font-bold uppercase tracking-wider text-white">Instruksi & Gaya Taktik</span>
+                                <span id="familiarity-pct" class="font-mono text-xs font-bold text-emerald-400">KUALITAS XI</span>
+                            </div>
+
+                            <div class="p-4 space-y-4">
+                                <!-- Formation Selector -->
+                                <div>
+                                    <label class="block text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">Skema Formasi</label>
+                                    <div id="formation-list" class="space-y-1.5"></div>
+                                </div>
+
+                                <!-- Tactical Mentality & Team Instructions -->
+                                <div class="space-y-3.5 pt-3 border-t border-hairline">
+                                    <div>
+                                        <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                            <span class="text-slate-300">Mentalitas Tim</span>
+                                            <span id="mentality-val" class="font-mono text-xs font-bold text-gold-400 uppercase">Seimbang</span>
+                                        </div>
+                                        <input type="range" min="1" max="5" value="3" oninput="updateTacticLabel('mentality', this.value)" class="w-full">
+                                        <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
+                                            <span>SGT BERTAHAN</span>
+                                            <span>SEIMBANG</span>
+                                            <span>SGT MENYERANG</span>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                            <span class="text-slate-300">Tempo Umpan</span>
+                                            <span id="tempo-val" class="font-mono text-xs font-bold text-emerald-400 uppercase">Tinggi</span>
+                                        </div>
+                                        <input type="range" min="1" max="5" value="4" oninput="updateTacticLabel('tempo', this.value)" class="w-full">
+                                    </div>
+
+                                    <div>
+                                        <div class="flex justify-between text-xs font-semibold mb-1.5">
+                                            <span class="text-slate-300">Garis Pertahanan</span>
+                                            <span id="defline-val" class="font-mono text-xs font-bold text-crimson-500 uppercase">Tinggi</span>
+                                        </div>
+                                        <input type="range" min="1" max="5" value="4" oninput="updateTacticLabel('defline', this.value)" class="w-full">
+                                    </div>
+
+                                    <div class="pt-3 border-t border-hairline/70 space-y-3">
+                                        <div>
+                                            <label class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">Arah Serangan</label>
+                                            <select id="tak-fokus" class="w-full bg-obsidian-950 border border-hairline text-xs text-slate-200 px-2.5 py-2 rounded-[2px]">
+                                                <option value="seimbang">Seimbang (Semua Jalur)</option>
+                                                <option value="sayap">Eksploitasi Kedua Sayap</option>
+                                                <option value="sayap_kiri">Fokus Sayap Kiri</option>
+                                                <option value="sayap_kanan">Fokus Sayap Kanan</option>
+                                                <option value="tengah">Menusuk Lewat Tengah</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">Gaya Umpan</label>
+                                            <select id="tak-umpan" class="w-full bg-obsidian-950 border border-hairline text-xs text-slate-200 px-2.5 py-2 rounded-[2px]">
+                                                <option value="campuran">Campuran</option>
+                                                <option value="pendek">Umpan Pendek / Tiki-Taka</option>
+                                                <option value="langsung">Umpan Langsung (Direct)</option>
+                                                <option value="bola_panjang">Bola Panjang ke Depan</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">Intensitas Pressing</label>
+                                            <select id="tak-press" class="w-full bg-obsidian-950 border border-hairline text-xs text-slate-200 px-2.5 py-2 rounded-[2px]">
+                                                <option value="rendah">Rendah (Hemat Stamina)</option>
+                                                <option value="sedang" selected>Sedang (Gegenpress Standar)</option>
+                                                <option value="tinggi">Tinggi (Tekan Penuh)</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] font-mono uppercase tracking-wider text-gold-400 mb-1">Target Utama Umpan (Focus Man)</label>
+                                            <select id="tak-target" class="w-full bg-obsidian-950 border border-gold-500/40 text-xs text-slate-200 px-2.5 py-2 rounded-[2px]">
+                                                <option value="">Otomatis / Semua Pemain</option>
+                                            </select>
+                                            <p class="text-[10px] text-slate-500 mt-1">Rekan setim akan lebih sering menyuplai bola ke pemain ini (misal Haaland) untuk cetak gol.</p>
+                                        </div>
+                                        <div class="pt-2 border-t border-hairline/50 grid grid-cols-1 gap-2">
+                                            <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Eksekutor Bola Mati</div>
+                                            <select id="tak-pen" class="w-full bg-obsidian-950 border border-hairline text-xs text-slate-200 px-2 py-1.5 rounded-[2px]" title="Penendang Penalti"><option value="">Penalti: Otomatis</option></select>
+                                            <select id="tak-fk" class="w-full bg-obsidian-950 border border-hairline text-xs text-slate-200 px-2 py-1.5 rounded-[2px]" title="Tendangan Bebas"><option value="">Bebas: Otomatis</option></select>
+                                            <select id="tak-ck" class="w-full bg-obsidian-950 border border-hairline text-xs text-slate-200 px-2 py-1.5 rounded-[2px]" title="Tendangan Sudut"><option value="">Sudut: Otomatis</option></select>
+                                        </div>
+                                        <button id="btn-auto-peran" type="button" class="w-full py-2 bg-obsidian-850 hover:bg-obsidian-800 border border-hairline text-xs font-display font-bold uppercase tracking-wider text-pitch-400 rounded-[2px] transition">
+                                            Reset ke Peran Otomatis Terbaik
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tactical Familiarity Segmented Bar -->
+                        <div class="p-3.5 bg-obsidian-950 border-t border-hairline">
+                            <div class="flex justify-between items-center text-[11px] font-mono mb-1.5">
+                                <span class="text-slate-400">PEMAHAMAN TAKTIK SKUAD</span>
+                                <span id="familiarity-label-bottom" class="text-emerald-400 font-bold">CAIR (FLUID)</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-obsidian-900 border border-hairline p-[1px]">
+                                <div id="familiarity-bar" class="h-full bg-pitch-500 segmented-meter transition-all duration-300" style="width: 96%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Realistic Chalk-Line Tactical Pitch (8 cols) -->
+                    <div class="xl:col-span-8 fm-panel flex flex-col">
+                        <div class="fm-panel-header px-4 py-2.5 flex items-center justify-between">
+                            <span class="font-display text-sm font-bold uppercase tracking-wider text-white">Papan Taktik — Starting XI</span>
+                            <div class="flex items-center gap-3 text-xs font-mono">
+                                <span class="text-slate-400">KAPTEN: <strong id="cap-name" class="text-gold-400">–</strong></span>
+                                <span class="text-slate-600">|</span>
+                                <span class="text-slate-400">RATA-RATA OVR: <strong id="avg-ovr" class="text-emerald-400">–</strong></span>
+                                <span class="text-slate-600">|</span>
+                                <span class="text-slate-400">KEMISTRI: <strong id="chem-ovr" class="text-sky-400">–</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="p-3 sm:p-4 flex-1">
+                            <div id="tactical-pitch" class="fm-pitch-grass relative w-full h-[530px] sm:h-[590px] border-2 border-white/60 rounded-[2px] overflow-hidden select-none">
+                                <!-- Crisp Chalk Lines & Tactical Zone Grid -->
+                                <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                    <!-- Subtle Tactical Thirds Lines -->
+                                    <line x1="0" y1="33.3" x2="100" y2="33.3" stroke="rgba(255,255,255,0.12)" stroke-width="0.25" stroke-dasharray="1,1"/>
+                                    <line x1="0" y1="66.6" x2="100" y2="66.6" stroke="rgba(255,255,255,0.12)" stroke-width="0.25" stroke-dasharray="1,1"/>
+                                    
+                                    <!-- Outer Chalk Border -->
+                                    <rect x="2.5" y="2.5" width="95" height="95" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="0.45"/>
+                                    <!-- Halfway Line -->
+                                    <line x1="2.5" y1="50" x2="97.5" y2="50" stroke="rgba(255,255,255,0.75)" stroke-width="0.45"/>
+                                    <!-- Center Circle -->
+                                    <circle cx="50" cy="50" r="10.5" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="0.45"/>
+                                    <circle cx="50" cy="50" r="0.7" fill="rgba(255,255,255,0.85)"/>
+                                    <!-- Top Penalty Area -->
+                                    <rect x="23" y="2.5" width="54" height="16" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="0.45"/>
+                                    <rect x="37" y="2.5" width="26" height="5.5" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="0.45"/>
+                                    <!-- Bottom Penalty Area -->
+                                    <rect x="23" y="81.5" width="54" height="16" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="0.45"/>
+                                    <rect x="37" y="92" width="26" height="5.5" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="0.45"/>
+                                </svg>
+
+                                <!-- Player Chemistry Connections SVG Layer -->
+                                <svg id="pitch-chem-layer" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+
+                                <!-- Player Tactical Tokens Layer -->
+                                <div id="pitch-players-layer" class="absolute inset-0"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. TAB: BURSA TRANSFER (SCOUTING CENTRE) -->
+            <section id="tab-transfer" class="tab-content hidden">
+                <div class="fm-panel">
+                    <div class="fm-panel-header px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <span class="font-display text-base font-bold uppercase tracking-wider text-white">Pusat Pemandu Bakat & Rekrutmen</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs font-mono flex-wrap">
+                            <span id="transfer-window-badge" class="px-2 py-0.5 text-[10px] font-bold bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 rounded-[2px]">JENDELA TRANSFER: BUKA</span>
+                            <span class="text-slate-400">DANA TRANSFER: <strong id="transfer-tab-budget" class="text-emerald-400">€25,500,000</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="px-4 pt-3 flex flex-wrap gap-2 items-center text-xs font-mono">
+                        <select id="cari-liga" class="bg-obsidian-950 border border-hairline text-slate-200 px-2 py-1.5"><option value="">Semua liga</option><option value="laliga">La Liga</option><option value="epl">Premier League</option><option value="bundes">Bundesliga</option><option value="seriea">Serie A</option><option value="ligue1">Ligue 1</option></select>
+                        <select id="cari-pos" class="bg-obsidian-950 border border-hairline text-slate-200 px-2 py-1.5"><option value="">Semua posisi</option><option>GK</option><option>CB</option><option>LB</option><option>RB</option><option>CDM</option><option>CM</option><option>CAM</option><option>LW</option><option>RW</option><option>ST</option></select>
+                        <input id="cari-min" type="number" min="40" max="99" placeholder="OVR min" class="bg-obsidian-950 border border-hairline text-slate-200 px-2 py-1.5 w-24">
+                        <input id="cari-q" type="text" placeholder="Nama pemain" class="bg-obsidian-950 border border-hairline text-slate-200 px-2 py-1.5 w-36">
+                        <button onclick="cariPemain()" class="px-3 py-1.5 bg-gold-500 text-obsidian-950 font-extrabold uppercase cursor-pointer">Cari Pemain</button>
+                        <button onclick="['cari-liga','cari-pos','cari-min','cari-q'].forEach(i=>document.getElementById(i).value='');cariPemain()" class="px-3 py-1.5 border border-hairline text-slate-300 uppercase cursor-pointer">Rekomendasi Scout</button>
+                    </div>
+                    <div id="transfer-targets-grid" class="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. TAB: KLASEMEN LIGA (BROADCAST STANDINGS TABLE) -->
+            <section id="tab-klasemen" class="tab-content hidden">
+                <div class="fm-panel">
+                    <div class="fm-panel-header px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span id="klasemen-judul" class="font-display text-base font-bold uppercase tracking-wider text-white">Klasemen Liga 1 Indonesia • Musim 2026/2027</span>
+                            <div class="flex items-center gap-1 bg-obsidian-950 p-0.5 rounded-[2px] border border-hairline flex-wrap">
+                                <button type="button" id="subtab-klasemen" onclick="switchKlasemenTab('klasemen')" class="klasemen-subtab px-2.5 py-1 text-[11px] font-display font-bold uppercase tracking-wider bg-pitch-600 text-obsidian-950 rounded-[2px]">Klasemen</button>
+                                <button type="button" id="subtab-topskor" onclick="switchKlasemenTab('topskor')" class="klasemen-subtab px-2.5 py-1 text-[11px] font-display font-bold uppercase tracking-wider text-slate-300 hover:text-white rounded-[2px]">Top Skor</button>
+                                <button type="button" id="subtab-topassist" onclick="switchKlasemenTab('topassist')" class="klasemen-subtab px-2.5 py-1 text-[11px] font-display font-bold uppercase tracking-wider text-slate-300 hover:text-white rounded-[2px]">Top Assist</button>
+                                <button type="button" id="subtab-piala" onclick="switchKlasemenTab('piala')" class="klasemen-subtab px-2.5 py-1 text-[11px] font-display font-bold uppercase tracking-wider text-slate-300 hover:text-white rounded-[2px]">🏆 Piala Domestik</button>
+                                <button type="button" id="subtab-eropa" onclick="switchKlasemenTab('eropa')" class="klasemen-subtab px-2.5 py-1 text-[11px] font-display font-bold uppercase tracking-wider text-slate-300 hover:text-white rounded-[2px]">⭐ Champions Eropa</button>
+                                <button type="button" id="subtab-hof" onclick="switchKlasemenTab('hof')" class="klasemen-subtab px-2.5 py-1 text-[11px] font-display font-bold uppercase tracking-wider text-slate-300 hover:text-white rounded-[2px]">🏛️ Hall of Fame</button>
+                            </div>
+                        </div>
+                        <div id="klasemen-legend" class="flex items-center gap-4 text-[11px] font-mono">
+                            <span class="flex items-center gap-1.5 text-slate-300"><span class="w-2.5 h-2.5 bg-pitch-500 inline-block"></span> Zona atas</span>
+                            <span class="flex items-center gap-1.5 text-slate-300"><span class="w-2.5 h-2.5 bg-crimson-600 inline-block"></span> Zona bawah</span>
+                        </div>
+                    </div>
+
+                    <div id="standings-panel" class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="text-[10px] font-mono uppercase tracking-wider text-slate-400 bg-obsidian-950 border-b border-hairline">
+                                    <th class="py-2.5 px-3">Pos</th>
+                                    <th class="py-2.5 px-3">Klub</th>
+                                    <th class="py-2.5 px-3 text-center">Mn</th>
+                                    <th class="py-2.5 px-3 text-center">M</th>
+                                    <th class="py-2.5 px-3 text-center">S</th>
+                                    <th class="py-2.5 px-3 text-center">K</th>
+                                    <th class="py-2.5 px-3 text-center">GM</th>
+                                    <th class="py-2.5 px-3 text-center">GK</th>
+                                    <th class="py-2.5 px-3 text-center">SG</th>
+                                    <th class="py-2.5 px-3 text-center">5 Terakhir</th>
+                                    <th class="py-2.5 px-3 text-right">Poin</th>
+                                </tr>
+                            </thead>
+                            <tbody id="full-standings-body" class="text-xs divide-y divide-hairline/70">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="top-scorers-panel" class="overflow-x-auto hidden">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="text-[10px] font-mono uppercase tracking-wider text-slate-400 bg-obsidian-950 border-b border-hairline">
+                                    <th class="py-2.5 px-3 text-center" style="width:3rem">Pos</th>
+                                    <th class="py-2.5 px-3">Pemain</th>
+                                    <th class="py-2.5 px-3">Posisi</th>
+                                    <th class="py-2.5 px-3">Klub</th>
+                                    <th class="py-2.5 px-3 text-center">Laga</th>
+                                    <th class="py-2.5 px-3 text-center">Assist</th>
+                                    <th class="py-2.5 px-3 text-right text-gold-400">Gol</th>
+                                </tr>
+                            </thead>
+                            <tbody id="top-scorers-body" class="text-xs divide-y divide-hairline/70"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="top-assists-panel" class="overflow-x-auto hidden">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="text-[10px] font-mono uppercase tracking-wider text-slate-400 bg-obsidian-950 border-b border-hairline">
+                                    <th class="py-2.5 px-3 text-center" style="width:3rem">Pos</th>
+                                    <th class="py-2.5 px-3">Pemain</th>
+                                    <th class="py-2.5 px-3">Posisi</th>
+                                    <th class="py-2.5 px-3">Klub</th>
+                                    <th class="py-2.5 px-3 text-center">Laga</th>
+                                    <th class="py-2.5 px-3 text-center">Gol</th>
+                                    <th class="py-2.5 px-3 text-right text-emerald-400">Assist</th>
+                                </tr>
+                            </thead>
+                            <tbody id="top-assists-body" class="text-xs divide-y divide-hairline/70"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="cup-domestik-panel" class="p-4 hidden"></div>
+                    <div id="cup-eropa-panel" class="p-4 hidden"></div>
+                    <div id="hof-panel" class="p-4 hidden"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ==================== MODAL: PLAYER ATTRIBUTE SHEET ==================== -->
+    <div id="player-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+        <div class="fm-panel max-w-2xl w-full max-h-[92vh] overflow-y-auto border-gold-500/50 shadow-2xl">
+            <div class="fm-panel-header px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-player-pos" class="px-2 py-0.5 bg-gold-500 text-obsidian-950 font-mono text-xs font-extrabold uppercase">ST</span>
+                    <h3 id="modal-player-name" class="font-display text-xl font-extrabold uppercase tracking-wide text-white">Ramadhan Sananta</h3>
+                </div>
+                <button onclick="closeModal('player-modal')" class="p-1 text-slate-400 hover:text-white">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-4">
+                <div class="flex items-center justify-between bg-obsidian-950 border border-hairline p-3 rounded-[2px] mb-4"><div id="modal-face" class="mr-3 flex-shrink-0"></div><div class="flex-1 min-w-0"><div id="modal-player-meta" class="text-xs text-slate-300 font-medium">23 Tahun • Penyerang Murni (Serang)</div>
+                        <div class="text-[11px] font-mono text-slate-400 mt-0.5">Nilai Pasar: <strong id="modal-player-value" class="text-emerald-400">€8.80M</strong></div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-[10px] font-mono uppercase text-slate-400">Rating OVR</div>
+                        <div id="modal-player-ovr" class="font-mono text-2xl font-extrabold text-gold-400 leading-none">83</div>
+                    </div>
+                </div>
+
+                <!-- 1-20 FM Style Attributes Grid -->
+                <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-2">Atribut Kunci (Skala 1-20)</div>
+                <div id="modal-player-stats" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    <!-- Populated by JS -->
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-hairline flex justify-end">
+                    <button onclick="closeModal('player-modal')" class="px-4 py-1.5 bg-obsidian-800 hover:bg-obsidian-750 border border-hairline text-white font-display uppercase tracking-wider text-sm font-bold rounded-[2px]">
+                        Tutup Laporan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: TRANSFER NEGOTIATION ==================== -->
+    <div id="transfer-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+        <div class="fm-panel max-w-md w-full border-gold-500/50 shadow-2xl">
+            <div class="fm-panel-header px-4 py-2.5 flex items-center justify-between">
+                <span class="font-display text-base font-bold uppercase tracking-wider text-white">Ajukan Tawaran Transfer Resmi</span>
+                <button onclick="closeModal('transfer-modal')" class="p-1 text-slate-400 hover:text-white">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+            <div id="transfer-modal-content" class="p-4 space-y-4">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: PERTANDINGAN LANGSUNG (mesin asli, match.html) ==================== -->
+    <div id="match-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-0">
+        <div id="match-modal-card" class="fm-panel w-full max-w-none h-full flex flex-col border-gold-500/60 shadow-2xl">
+            <div class="bg-obsidian-950 border-b border-hairline px-4 py-2 flex items-center justify-between flex-shrink-0">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-gold-400 flex items-center gap-2">
+                    <span class="w-2 h-2 bg-crimson-500 animate-pulse"></span>
+                    <span id="match-modal-comp">SIARAN LANGSUNG • LIGA</span>
+                </span>
+                <span class="flex items-center gap-2">
+                    <button id="match-fs" onclick="toggleMatchFs()" title="Layar penuh" class="py-1 px-3 bg-obsidian-800 hover:bg-obsidian-750 border border-hairline text-slate-300 font-display text-sm font-bold uppercase tracking-wider rounded-[2px] transition">⛶ Layar penuh</button>
+                    <button onclick="closeModal('match-modal')" class="py-1 px-3 bg-obsidian-800 hover:bg-obsidian-750 border border-hairline text-slate-300 font-display text-sm font-bold uppercase tracking-wider rounded-[2px] transition">Tutup</button>
+                </span>
+            </div>
+            <iframe id="match-frame" title="Pertandingan" allow="fullscreen" allowfullscreen class="flex-1 w-full border-0 bg-obsidian-950"></iframe>
+        </div>
+    </div>
+
+    <!-- ==================== BROADCAST TOAST BAR ==================== -->
+    <div id="toast-notification" class="fixed bottom-4 right-4 z-50 transform translate-y-20 opacity-0 transition-all duration-200 pointer-events-none">
+        <div class="bg-obsidian-900 border-l-4 border-gold-500 border-y border-r border-hairline px-4 py-2.5 shadow-2xl flex items-center gap-2.5">
+            <i class="ph-fill ph-info text-gold-400 text-base"></i>
+            <span id="toast-message" class="font-mono text-xs font-bold text-white">Notifikasi sistem</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- GAME STATE ---
+        const gameState = {
+            dayIndex: 0,
+            dates: [
+                { dateStr: "SABTU, 5 DESEMBER 2026", weekStr: "PEKAN 15 / 34", nextAction: "Menuju Hari Pertandingan", isMatchDay: false },
+                { dateStr: "MINGGU, 6 DESEMBER 2026", weekStr: "PEKAN 15 / 34", nextAction: "HARI PERTANDINGAN!", isMatchDay: true },
+                { dateStr: "SENIN, 7 DESEMBER 2026", weekStr: "PEKAN 16 / 34", nextAction: "Laporan Evaluasi Laga", isMatchDay: false },
+                { dateStr: "SELASA, 8 DESEMBER 2026", weekStr: "PEKAN 16 / 34", nextAction: "Sesi Latihan Taktik", isMatchDay: false }
+            ],
+            transferBudget: 25500000, // €25.5M
+            wageBudget: 450000,
+            currentFormation: '4-3-3',
+            matchPlayed: false
+        };
+
+        // --- INBOX MESSAGES ---
+        const inboxMessages = [
+            {
+                id: 1,
+                sender: "Eko Purdjianto (Asisten Pelatih)",
+                category: "PERSIAPAN LAGA",
+                subject: "Briefing Taktik: Menghadapi Transisi Cepat Persib Bandung",
+                time: "10:15",
+                unread: true,
+                body: "Coach, sesi latihan terakhir di Stadion Manahan berjalan sangat tajam. Lini depan Persib sangat berbahaya saat melakukan serangan balik melalui sisi sayap. Saya merekomendasikan mempertahankan gelandang bertahan (Jangkar) untuk memutus aliran bola ke lini depan mereka."
+            },
+            {
+                id: 2,
+                sender: "Indra Sjafri (Kepala Pemandu Bakat)",
+                category: "LAPORAN SCOUTING",
+                subject: "Berkas Pemantauan Selesai: Marselino Ferdinan (Oxford United)",
+                time: "Kemarin",
+                unread: true,
+                body: "Tim pemandu bakat memberikan nilai rekomendasi A+ (92/100) untuk Marselino Ferdinan. Ia memiliki visi permainan, ketenangan, dan akselerasi yang sangat sesuai dengan filosofi sepak bola menyerang Anda. Estimasi biaya transfer berada di angka €8,500,000."
+            },
+            {
+                id: 3,
+                sender: "Dewan Direksi Klub",
+                category: "MANAJEMEN & KEUANGAN",
+                subject: "Tinjauan Kinerja Bulanan & Ketersediaan Anggaran",
+                time: "3 Des",
+                unread: true,
+                body: "Dewan Direksi sangat puas dengan posisi tim di peringkat ke-2 klasemen sementara. Kondisi finansial klub sangat sehat dengan sisa anggaran transfer sebesar €25,500,000 yang dapat Anda gunakan sepenuhnya untuk memperkuat skuad."
+            },
+            {
+                id: 4,
+                sender: "dr. Alfan Nur (Kepala Tim Medis)",
+                category: "MEDIS & KEBUGARAN",
+                subject: "Laporan Kebugaran Skuad Menjelang Pekan 15",
+                time: "1 Des",
+                unread: false,
+                body: "Seluruh pemain inti dalam kondisi bugar 95% ke atas. Alexis Messidoro telah pulih sepenuhnya dan siap diturunkan sejak menit pertama."
+            }
+        ];
+
+        // --- SQUAD DATA (FM Tactical Roles & 1-20 Attributes) ---
+        const squadPlayers = [
+            { id: 1, num: 1, pos: "GK", roleCode: "SK (B)", roleName: "Kiper Penyapu (Bertahan)", name: "Muhammad Riyandi", age: 26, cond: 99, sharp: 96, morale: "Sangat Baik", avg: "7.42", ovr: 80, wage: "€28,000", val: "€4.20M", stats: { Refleks: 16, Duel1v1: 15, Komunikasi: 14, Tendangan: 14, Posisi: 15, Kelincahan: 15 } },
+            { id: 2, num: 2, pos: "DEF", roleCode: "BS (D)", roleName: "Bek Sayap (Dukungan)", name: "Gavin Kwan Adsit", age: 30, cond: 95, sharp: 92, morale: "Baik", avg: "7.14", ovr: 77, wage: "€22,000", val: "€2.50M", stats: { Tekel: 14, Penjagaan: 14, Stamina: 16, UmpanSilang: 14, Akselerasi: 15, KerjaTim: 15 } },
+            { id: 3, num: 4, pos: "DEF", roleCode: "BT (B)", roleName: "Bek Tengah (Bertahan)", name: "Jaimerson Xavier", age: 35, cond: 92, sharp: 94, morale: "Sangat Baik", avg: "7.51", ovr: 79, wage: "€32,000", val: "€1.80M", stats: { Sundulan: 17, Kekuatan: 17, Tekel: 15, Agresi: 16, Posisi: 15, Keberanian: 17 } },
+            { id: 4, num: 5, pos: "DEF", roleCode: "BPU (B)", roleName: "Bek Pengumpan (Bertahan)", name: "Rizky Ridho", age: 25, cond: 98, sharp: 98, morale: "Puncak", avg: "7.88", ovr: 82, wage: "€40,000", val: "€7.50M", stats: { Tekel: 16, Antisipasi: 16, Umpan: 15, Ketenangan: 16, Sundulan: 16, Kepemimpinan: 17 } },
+            { id: 5, num: 3, pos: "DEF", roleCode: "BSM (S)", roleName: "Bek Sayap Menyerang (Serang)", name: "Pratama Arhan", age: 24, cond: 97, sharp: 95, morale: "Sangat Baik", avg: "7.62", ovr: 80, wage: "€35,000", val: "€5.40M", stats: { Kecepatan: 17, Stamina: 17, UmpanSilang: 15, Lemparan: 19, Determinasi: 16, Tekel: 14 } },
+            { id: 6, num: 6, pos: "MID", roleCode: "GBB (B)", roleName: "Gelandang Bertahan (Bertahan)", name: "Sutanto Tan", age: 32, cond: 94, sharp: 93, morale: "Baik", avg: "7.21", ovr: 78, wage: "€24,000", val: "€2.10M", stats: { Tekel: 16, KerjaKeras: 17, Stamina: 16, Posisi: 15, Umpan: 14, Agresi: 15 } },
+            { id: 7, num: 10, pos: "MID", roleCode: "PJS (S)", roleName: "Playmaker Canggih (Serang)", name: "Alexis Messidoro", age: 29, cond: 96, sharp: 99, morale: "Puncak", avg: "8.30", ovr: 84, wage: "€52,000", val: "€9.20M", stats: { Visi: 18, Umpan: 18, Teknik: 17, Sentuhan1: 17, Kreativitas: 18, EksekusiBolaMati: 16 } },
+            { id: 8, num: 8, pos: "MID", roleCode: "MEZ (D)", roleName: "Mezzala (Dukungan)", name: "Sho Yamamoto", age: 29, cond: 95, sharp: 96, morale: "Sangat Baik", avg: "7.74", ovr: 81, wage: "€42,000", val: "€6.00M", stats: { Dribel: 16, Pergerakan: 16, Stamina: 17, Penyelesaian: 15, Umpan: 15, Kelincahan: 16 } },
+            { id: 9, num: 7, pos: "FWD", roleCode: "PD (S)", roleName: "Penyerang Dalam (Serang)", name: "Moussa Sidibe", age: 31, cond: 97, sharp: 97, morale: "Puncak", avg: "8.12", ovr: 82, wage: "€48,000", val: "€6.50M", stats: { Akselerasi: 18, Dribel: 17, Penyelesaian: 16, Kelincahan: 17, Teknik: 16, Kecepatan: 17 } },
+            { id: 10, num: 9, pos: "FWD", roleCode: "PM (S)", roleName: "Penyerang Murni (Serang)", name: "Ramadhan Sananta", age: 23, cond: 99, sharp: 98, morale: "Puncak", avg: "8.19", ovr: 83, wage: "€45,000", val: "€8.80M", stats: { Penyelesaian: 17, Kekuatan: 17, Sundulan: 16, Pergerakan: 16, Kecepatan: 16, Ketenangan: 15 } },
+            { id: 11, num: 11, pos: "FWD", roleCode: "W (D)", roleName: "Pemain Sayap (Dukungan)", name: "Riko Simanjuntak", age: 34, cond: 91, sharp: 94, morale: "Baik", avg: "7.35", ovr: 78, wage: "€26,000", val: "€1.90M", stats: { Kecepatan: 18, Akselerasi: 18, UmpanSilang: 15, Dribel: 15, Kelincahan: 17, KerjaTim: 16 } },
+            { id: 12, num: 14, pos: "MID", roleCode: "B2B (D)", roleName: "Gelandang Box-to-Box (Dukungan)", name: "Arkhan Fikri", age: 21, cond: 100, sharp: 93, morale: "Sangat Baik", avg: "7.40", ovr: 77, wage: "€18,000", val: "€4.50M", stats: { Umpan: 15, Visi: 15, Stamina: 16, Teknik: 15, Determinasi: 16, Dribel: 15 } }
+        ];
+
+        // --- FORMATIONS WITH FM ROLE & DUTY LABELS ---
+        const formationsData = {
+            '4-3-3': [
+                { num: 1, name: "M. Riyandi", role: "SK (B)", ovr: 80, x: 50, y: 90 },
+                { num: 3, name: "P. Arhan", role: "BSM (S)", ovr: 80, x: 15, y: 72 },
+                { num: 5, name: "R. Ridho", role: "BPU (B)", ovr: 82, x: 37, y: 76 },
+                { num: 4, name: "Jaimerson", role: "BT (B)", ovr: 79, x: 63, y: 76 },
+                { num: 2, name: "G. Kwan", role: "BS (D)", ovr: 77, x: 85, y: 72 },
+                { num: 6, name: "S. Tan", role: "GBB (B)", ovr: 78, x: 50, y: 58 },
+                { num: 8, name: "S. Yamamoto", role: "MEZ (D)", ovr: 81, x: 29, y: 45 },
+                { num: 10, name: "A. Messidoro", role: "PJS (S)", ovr: 84, x: 71, y: 45 },
+                { num: 11, name: "R. Simanjuntak", role: "W (D)", ovr: 78, x: 17, y: 23 },
+                { num: 9, name: "R. Sananta", role: "PM (S)", ovr: 83, x: 50, y: 16 },
+                { num: 7, name: "M. Sidibe", role: "PD (S)", ovr: 82, x: 83, y: 23 }
+            ],
+            '4-2-3-1': [
+                { num: 1, name: "M. Riyandi", role: "SK (B)", ovr: 80, x: 50, y: 90 },
+                { num: 3, name: "P. Arhan", role: "BSM (D)", ovr: 80, x: 15, y: 74 },
+                { num: 5, name: "R. Ridho", role: "BPU (B)", ovr: 82, x: 37, y: 77 },
+                { num: 4, name: "Jaimerson", role: "BT (B)", ovr: 79, x: 63, y: 77 },
+                { num: 2, name: "G. Kwan", role: "BS (B)", ovr: 77, x: 85, y: 74 },
+                { num: 6, name: "S. Tan", role: "GBB (B)", ovr: 78, x: 36, y: 58 },
+                { num: 14, name: "A. Fikri", role: "DLP (D)", ovr: 77, x: 64, y: 58 },
+                { num: 8, name: "S. Yamamoto", role: "PD (D)", ovr: 81, x: 19, y: 36 },
+                { num: 10, name: "A. Messidoro", role: "PJS (S)", ovr: 84, x: 50, y: 38 },
+                { num: 7, name: "M. Sidibe", role: "PD (S)", ovr: 82, x: 81, y: 36 },
+                { num: 9, name: "R. Sananta", role: "PM (S)", ovr: 83, x: 50, y: 15 }
+            ],
+            '3-5-2': [
+                { num: 1, name: "M. Riyandi", role: "SK (B)", ovr: 80, x: 50, y: 90 },
+                { num: 5, name: "R. Ridho", role: "BPU (B)", ovr: 82, x: 25, y: 76 },
+                { num: 4, name: "Jaimerson", role: "BT (P)", ovr: 79, x: 50, y: 78 },
+                { num: 2, name: "G. Kwan", role: "BT (B)", ovr: 77, x: 75, y: 76 },
+                { num: 3, name: "P. Arhan", role: "BSM (S)", ovr: 80, x: 12, y: 49 },
+                { num: 6, name: "S. Tan", role: "GBB (B)", ovr: 78, x: 36, y: 56 },
+                { num: 14, name: "A. Fikri", role: "B2B (D)", ovr: 77, x: 64, y: 56 },
+                { num: 7, name: "M. Sidibe", role: "BSM (S)", ovr: 82, x: 88, y: 49 },
+                { num: 10, name: "A. Messidoro", role: "PJS (D)", ovr: 84, x: 50, y: 37 },
+                { num: 8, name: "S. Yamamoto", role: "PF (S)", ovr: 81, x: 36, y: 18 },
+                { num: 9, name: "R. Sananta", role: "PM (S)", ovr: 83, x: 64, y: 18 }
+            ]
+        };
+
+        // --- TRANSFER SCOUTING TARGETS ---
+        const transferTargets = [
+            { id: 101, name: "Marselino Ferdinan", club: "Oxford United", pos: "CAM / CM", age: 22, ovr: 82, scoutGrade: "A+", value: 8500000, wage: "€45,000", note: "Gelandang kreatif dengan visi umpan terobosan kelas atas.", signed: false },
+            { id: 102, name: "Jay Idzes", club: "Venezia FC", pos: "CB / CDM", age: 26, ovr: 84, scoutGrade: "A+", value: 11200000, wage: "€60,000", note: "Pemimpin lini belakang dengan ketenangan & duel udara dominan.", signed: false },
+            { id: 103, name: "Thom Haye", club: "Almere City", pos: "CDM / CM", age: 31, ovr: 83, scoutGrade: "A", value: 6800000, wage: "€55,000", note: "Deep-lying playmaker pengatur tempo permainan.", signed: false },
+            { id: 104, name: "Ragnar Oratmangoen", club: "FCV Dender", pos: "LW / ST", age: 28, ovr: 81, scoutGrade: "B+", value: 5500000, wage: "€42,000", note: "Penyerang sayap dengan akselerasi dan kerja keras tinggi.", signed: false },
+            { id: 105, name: "Maarten Paes", club: "FC Dallas", pos: "GK", age: 28, ovr: 84, scoutGrade: "A", value: 9800000, wage: "€58,000", note: "Penjaga gawang modern dengan refleks penyelamatan krusial.", signed: false },
+            { id: 106, name: "Kevin Diks", club: "FC Copenhagen", pos: "RB / CB", age: 30, ovr: 85, scoutGrade: "A+", value: 12500000, wage: "€68,000", note: "Bek serba bisa dengan kontribusi gol & eksekusi penalti tajam.", signed: false }
+        ];
+
+        // --- LEAGUE STANDINGS ---
+        let leagueTable = [
+            { pos: 1, club: "Persib Bandung", code: "PSB", isUser: false, played: 14, w: 11, d: 2, l: 1, gf: 31, ga: 10, gd: "+21", pts: 35, form: ["M", "M", "M", "K", "M"] },
+            { pos: 2, club: "Persis Surakarta FC", code: "PRS", isUser: true, played: 14, w: 10, d: 3, l: 1, gf: 29, ga: 11, gd: "+18", pts: 33, form: ["M", "M", "S", "M", "M"] },
+            { pos: 3, club: "Borneo FC Samarinda", code: "BOR", isUser: false, played: 14, w: 9, d: 3, l: 2, gf: 25, ga: 11, gd: "+14", pts: 30, form: ["S", "M", "M", "S", "M"] },
+            { pos: 4, club: "Bali United FC", code: "BAL", isUser: false, played: 14, w: 8, d: 3, l: 3, gf: 22, ga: 13, gd: "+9", pts: 27, form: ["M", "K", "M", "S", "M"] },
+            { pos: 5, club: "Persija Jakarta", code: "PSJ", isUser: false, played: 14, w: 7, d: 4, l: 3, gf: 20, ga: 13, gd: "+7", pts: 25, form: ["S", "M", "K", "M", "S"] },
+            { pos: 6, club: "Persebaya Surabaya", code: "PBY", isUser: false, played: 14, w: 6, d: 3, l: 5, gf: 18, ga: 16, gd: "+2", pts: 21, form: ["K", "M", "S", "K", "M"] },
+            { pos: 7, club: "PSM Makassar", code: "PSM", isUser: false, played: 14, w: 5, d: 4, l: 5, gf: 15, ga: 16, gd: "-1", pts: 19, form: ["S", "K", "M", "S", "K"] },
+            { pos: 8, club: "Arema FC", code: "ARE", isUser: false, played: 14, w: 3, d: 3, l: 8, gf: 11, ga: 23, gd: "-12", pts: 12, form: ["K", "K", "S", "K", "M"] }
+        ];
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderInbox(1);
+            renderMiniStandings();
+            renderFullStandings();
+            renderSquadTable('ALL');
+            renderPitchPlayers('4-3-3');
+            renderTransferTargets();
+        });
+
+        // --- TAB NAVIGATION ---
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = "nav-btn active flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-[2px] text-xs font-bold uppercase tracking-wider transition whitespace-nowrap bg-obsidian-800 text-white border-l-[3px] border-gold-500";
+                    btn.querySelector('i').classList.add('text-gold-500');
+                } else {
+                    btn.className = "nav-btn flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-[2px] text-xs font-semibold uppercase tracking-wider text-slate-400 hover:text-white hover:bg-obsidian-800/60 transition whitespace-nowrap border-l-[3px] border-transparent";
+                    btn.querySelector('i').classList.remove('text-gold-500');
+                }
+            });
+        }
+
+        // --- INBOX RENDERING ---
+        let selectedMessageId = 1;
+
+        function renderInbox(activeId) {
+            selectedMessageId = activeId;
+            const listEl = document.getElementById('inbox-list');
+            const readerEl = document.getElementById('inbox-reader');
+
+            const unreadCount = inboxMessages.filter(m => m.unread).length;
+            const badge = document.getElementById('unread-badge');
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            listEl.innerHTML = inboxMessages.map(msg => {
+                const isSelected = msg.id === activeId;
+                return `
+                    <div onclick="openMessage(${msg.id})" class="p-3 transition cursor-pointer border-l-[3px] ${isSelected ? 'bg-obsidian-800 border-gold-500' : 'bg-obsidian-900/50 border-transparent hover:bg-obsidian-800/40'}">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="font-mono text-[10px] font-bold uppercase text-gold-400 flex items-center gap-1.5">
+                                ${msg.unread ? '<span class="w-1.5 h-1.5 bg-crimson-500 inline-block"></span>' : ''}
+                                ${msg.category}
+                            </span>
+                            <span class="font-mono text-[10px] text-slate-500">${msg.time}</span>
+                        </div>
+                        <div class="text-xs ${msg.unread ? 'font-bold text-white' : 'font-medium text-slate-300'} truncate">
+                            ${msg.subject}
+                        </div>
+                        <div class="text-[11px] text-slate-400 mt-0.5 truncate">${msg.sender}</div>
+                    </div>
+                `;
+            }).join('');
+
+            const currentMsg = inboxMessages.find(m => m.id === activeId) || inboxMessages[0];
+            readerEl.innerHTML = `
+                <div>
+                    <div class="pb-3 border-b border-hairline flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                            <span class="px-1.5 py-0.5 bg-gold-500/15 border border-gold-500/40 text-gold-400 font-mono text-[10px] font-bold uppercase">
+                                ${currentMsg.category}
+                            </span>
+                            <h3 class="font-display text-xl font-extrabold uppercase tracking-wide text-white mt-1.5">
+                                ${currentMsg.subject}
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-0.5">Pengirim: <strong class="text-slate-200">${currentMsg.sender}</strong></p>
+                        </div>
+                        <span class="font-mono text-[11px] text-slate-500">${currentMsg.time}</span>
+                    </div>
+                    <p class="text-sm text-slate-200 leading-relaxed mt-4">
+                        ${currentMsg.body}
+                    </p>
+                </div>
+                <div class="mt-6 pt-3 border-t border-hairline flex justify-end gap-2">
+                    ${currentMsg.category.includes('SCOUTING') ? `<button onclick="switchTab('transfer')" class="px-3 py-1.5 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-display uppercase tracking-wider text-xs font-extrabold rounded-[2px] transition">Buka Laporan Transfer</button>` : ''}
+                    ${currentMsg.category.includes('LAGA') ? `<button onclick="switchTab('taktik')" class="px-3 py-1.5 bg-pitch-600 hover:bg-pitch-500 text-white font-display uppercase tracking-wider text-xs font-extrabold rounded-[2px] transition">Atur Taktik Pertandingan</button>` : ''}
+                </div>
+            `;
+        }
+
+        function openMessage(id) {
+            const msg = inboxMessages.find(m => m.id === id);
+            if (msg) msg.unread = false;
+            renderInbox(id);
+        }
+
+        function markAllRead() {
+            inboxMessages.forEach(m => m.unread = false);
+            renderInbox(selectedMessageId);
+            showToast("Semua pesan kotak masuk ditandai dibaca.");
+        }
+
+        // --- SQUAD TABLE ---
+        function filterSquad(posFilter, btnEl) {
+            document.querySelectorAll('.squad-filter-btn').forEach(btn => {
+                btn.className = "squad-filter-btn px-2.5 py-1 text-[11px] font-mono font-semibold uppercase bg-obsidian-800 text-slate-300 hover:text-white border border-hairline rounded-[2px]";
+            });
+            if (btnEl) {
+                btnEl.className = "squad-filter-btn px-2.5 py-1 text-[11px] font-mono font-bold uppercase bg-gold-500 text-obsidian-950 rounded-[2px]";
+            }
+            renderSquadTable(posFilter);
+        }
+
+        function renderSquadTable(filter) {
+            const tbody = document.getElementById('squad-table-body');
+            const filtered = filter === 'ALL' ? squadPlayers : squadPlayers.filter(p => p.pos === filter);
+
+            const posBadge = {
+                GK: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+                DEF: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+                MID: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+                FWD: 'bg-crimson-500/20 text-red-300 border-crimson-500/40'
+            };
+
+            tbody.innerHTML = filtered.map(p => `
+                <tr onclick="openPlayerModal(${p.id})" class="hover:bg-obsidian-800/80 transition cursor-pointer group">
+                    <td class="py-2 px-3 font-mono text-slate-400">${p.num}</td>
+                    <td class="py-2 px-3">
+                        <span class="px-1.5 py-0.5 font-mono text-[10px] font-bold border rounded-[2px] ${posBadge[p.pos]}">${p.pos}</span>
+                    </td>
+                    <td class="py-2 px-3 font-bold text-white group-hover:text-gold-400 transition">${p.name}</td>
+                    <td class="py-2 px-3 text-slate-400 text-[11px]">${p.roleName}</td>
+                    <td class="py-2 px-3 text-center font-mono text-slate-300">${p.age}</td>
+                    <td class="py-2 px-3 text-center">
+                        <span class="inline-flex items-center gap-1 font-mono text-[11px] text-emerald-400">
+                            <i class="ph-fill ph-heart"></i> ${p.cond}%
+                        </span>
+                    </td>
+                    <td class="py-2 px-3 text-center">
+                        <span class="inline-flex items-center gap-0.5 font-mono text-[11px] text-gold-400">
+                            <i class="ph-bold ph-arrow-up-right"></i> ${p.sharp}%
+                        </span>
+                    </td>
+                    <td class="py-2 px-3">
+                        <span class="inline-flex items-center gap-1 text-emerald-400 font-medium text-[11px]">
+                            <i class="ph-fill ph-caret-circle-up"></i> ${p.morale}
+                        </span>
+                    </td>
+                    <td class="py-2 px-3 text-center font-mono font-bold text-slate-200">${p.avg}</td>
+                    <td class="py-2 px-3 text-center">
+                        <span class="px-1.5 py-0.5 font-mono font-extrabold text-xs rounded-[2px] ${p.ovr >= 82 ? 'bg-gold-500/20 text-gold-400 border border-gold-500/40' : 'bg-obsidian-950 text-white border border-hairline'}">
+                            ${p.ovr}
+                        </span>
+                    </td>
+                    <td class="py-2 px-3 text-right font-mono text-slate-300">${p.wage}</td>
+                </tr>
+            `).join('');
+        }
+
+        function openPlayerModal(playerId) {
+            const p = squadPlayers.find(item => item.id === playerId);
+            if (!p) return;
+
+            document.getElementById('modal-player-pos').textContent = `${p.pos} • #${p.num}`;
+            document.getElementById('modal-player-name').textContent = p.name;
+            document.getElementById('modal-player-meta').textContent = `${p.age} Tahun • ${p.roleName} • Gaji ${p.wage}/mgg`;
+            document.getElementById('modal-player-value').textContent = p.val;
+            document.getElementById('modal-player-ovr').textContent = p.ovr;
+
+            const statsContainer = document.getElementById('modal-player-stats');
+            statsContainer.innerHTML = Object.entries(p.stats).map(([key, val]) => {
+                // FM style color coding for 1-20 attributes
+                let valColor = 'text-slate-200';
+                if (val >= 17) valColor = 'text-gold-400 font-extrabold';
+                else if (val >= 15) valColor = 'text-emerald-400 font-bold';
+
+                return `
+                    <div class="px-2.5 py-1.5 bg-obsidian-950 border border-hairline rounded-[2px] flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400">${key}</span>
+                        <span class="font-mono text-xs ${valColor}">${val}</span>
+                    </div>
+                `;
+            }).join('');
+
+            const modal = document.getElementById('player-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // --- TACTICAL PITCH TOKENS (Authentic Jersey + Role Tag) ---
+        function renderPitchPlayers(formationKey) {
+            const layer = document.getElementById('pitch-players-layer');
+            const players = formationsData[formationKey];
+
+            if (layer.children.length === 0) {
+                layer.innerHTML = players.map((pl, idx) => `
+                    <div id="pitch-token-${idx}" class="tactical-token absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center cursor-pointer group" style="left: ${pl.x}%; top: ${pl.y}%;">
+                        <!-- Jersey Shirt SVG -->
+                        <div class="relative w-11 h-11 flex items-center justify-center drop-shadow-md">
+                            <svg viewBox="0 0 48 48" class="w-full h-full">
+                                <path d="M14 6 L34 6 L44 14 L39 21 L34 17 V42 H14 V17 L9 21 L4 14 Z" fill="${pl.num === 1 ? '#eab308' : '#b91c1c'}" stroke="#ffffff" stroke-width="2"/>
+                            </svg>
+                            <span class="absolute top-3 font-display text-sm font-extrabold ${pl.num === 1 ? 'text-obsidian-950' : 'text-white'}">
+                                ${pl.num}
+                            </span>
+                        </div>
+                        <!-- FM Nameplate & Role Duty -->
+                        <div class="mt-0.5 bg-obsidian-950/95 border border-hairline rounded-[2px] overflow-hidden shadow-lg text-center min-w-[82px]">
+                            <div class="px-1.5 py-0.5 text-[10px] font-bold text-white truncate">${pl.name}</div>
+                            <div class="px-1.5 py-0.2 bg-obsidian-800 border-t border-hairline font-mono text-[9px] font-bold text-gold-400">
+                                ${pl.role}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                players.forEach((pl, idx) => {
+                    const token = document.getElementById(`pitch-token-${idx}`);
+                    if (token) {
+                        token.style.left = `${pl.x}%`;
+                        token.style.top = `${pl.y}%`;
+                        const roleEl = token.querySelector('.text-gold-400');
+                        if (roleEl) roleEl.textContent = pl.role;
+                    }
+                });
+            }
+        }
+
+        function setFormation(formationKey) {
+            gameState.currentFormation = formationKey;
+            document.getElementById('sidebar-formation-tag').textContent = formationKey;
+            document.getElementById('sim-formation-name').textContent = formationKey;
+
+            ['4-3-3', '4-2-3-1', '3-5-2'].forEach(key => {
+                const btn = document.getElementById(`form-btn-${key}`);
+                const badge = btn.querySelector('span');
+                if (key === formationKey) {
+                    btn.className = "formation-btn w-full flex items-center justify-between px-3 py-2.5 rounded-[2px] border-l-[3px] border-gold-500 bg-obsidian-800 text-left transition";
+                    badge.className = "font-mono text-[10px] font-bold px-1.5 py-0.5 bg-gold-500 text-obsidian-950";
+                    badge.textContent = "AKTIF";
+                } else {
+                    btn.className = "formation-btn w-full flex items-center justify-between px-3 py-2.5 rounded-[2px] border-l-[3px] border-transparent bg-obsidian-950 hover:bg-obsidian-800/70 border border-hairline text-left transition";
+                    badge.className = "font-mono text-[10px] text-slate-500";
+                    badge.textContent = "PILIH";
+                }
+            });
+
+            const famMap = { '4-3-3': 96, '4-2-3-1': 91, '3-5-2': 85 };
+            const fam = famMap[formationKey];
+            document.getElementById('familiarity-pct').textContent = `FAMILIARITAS ${fam}%`;
+            document.getElementById('familiarity-bar').style.width = `${fam}%`;
+
+            renderPitchPlayers(formationKey);
+            showToast(`Skema taktik diubah ke ${formationKey}.`);
+        }
+
+        function updateTacticLabel(type, val) {
+            const maps = {
+                mentality: ["Sangat Bertahan", "Hati-Hati", "Seimbang", "Menyerang", "Sangat Menyerang"],
+                tempo: ["Sangat Rendah", "Rendah", "Standar", "Tinggi", "Sangat Tinggi"],
+                defline: ["Sangat Rendah", "Rendah", "Standar", "Tinggi", "Sangat Tinggi"]
+            };
+            document.getElementById(`${type}-val`).textContent = maps[type][val - 1];
+        }
+
+        // --- TRANSFER SCOUTING CARDS ---
+        function formatEuro(num) {
+            return '€' + num.toLocaleString('en-US');
+        }
+
+        function renderTransferTargets() {
+            const grid = document.getElementById('transfer-targets-grid');
+            grid.innerHTML = transferTargets.map(t => `
+                <div class="bg-obsidian-950 border border-hairline rounded-[2px] p-3.5 flex flex-col justify-between hover:border-gold-500/40 transition">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-hairline">
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="px-1.5 py-0.5 bg-obsidian-800 border border-hairline font-mono text-[10px] font-bold text-slate-200">${t.pos}</span>
+                                    <span class="font-mono text-[10px] text-slate-400">${t.age} THN</span>
+                                </div>
+                                <h3 class="font-display text-lg font-extrabold uppercase tracking-wide text-white mt-1">${t.name}</h3>
+                                <p class="text-xs text-slate-400">${t.club}</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="px-2 py-1 bg-gold-500/15 border border-gold-500/40 font-mono text-xs font-extrabold text-gold-400">
+                                    REC: ${t.scoutGrade}
+                                </div>
+                                <div class="font-mono text-[10px] text-slate-400 mt-1">OVR ${t.ovr}</div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+                            ${t.note}
+                        </p>
+                    </div>
+
+                    <div class="mt-3.5 pt-2.5 border-t border-hairline flex items-center justify-between">
+                        <div>
+                            <div class="text-[10px] font-mono uppercase text-slate-500">Estimasi Biaya</div>
+                            <div class="font-mono text-xs font-extrabold text-emerald-400">${formatEuro(t.value)}</div>
+                        </div>
+
+                        ${t.signed 
+                            ? `<span class="px-2.5 py-1 bg-pitch-600/20 border border-pitch-500/40 text-emerald-400 font-mono text-[11px] font-bold">DIREKRUT</span>`
+                            : `<button onclick="openTransferModal(${t.id})" class="px-3 py-1.5 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-display uppercase tracking-wider text-xs font-extrabold rounded-[2px] transition cursor-pointer">Ajukan Tawaran</button>`
+                        }
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openTransferModal(targetId) {
+            const target = transferTargets.find(t => t.id === targetId);
+            if (!target) return;
+
+            const content = document.getElementById('transfer-modal-content');
+            content.innerHTML = `
+                <div class="bg-obsidian-950 border border-hairline p-3 rounded-[2px] flex items-center justify-between">
+                    <div>
+                        <div class="font-display text-lg font-bold uppercase text-white">${target.name}</div>
+                        <div class="text-xs text-slate-400">${target.club} • OVR ${target.ovr}</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-[10px] font-mono text-slate-400">VALUASI KLUB</div>
+                        <div class="font-mono text-xs font-bold text-emerald-400">${formatEuro(target.value)}</div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-mono text-[11px] uppercase text-slate-300 mb-1.5">Nominal Biaya Transfer (€)</label>
+                    <input id="offer-amount-input" type="number" step="500000" value="${target.value}" class="w-full px-3 py-2 bg-obsidian-950 border border-hairline rounded-[2px] text-white font-mono text-sm font-bold focus:outline-none focus:border-gold-500">
+                    <p class="font-mono text-[10px] text-slate-400 mt-1">Sisa Anggaran Transfer: ${formatEuro(gameState.transferBudget)}</p>
+                </div>
+
+                <div class="flex gap-2 pt-2">
+                    <button onclick="submitTransferOffer(${target.id})" class="flex-1 py-2 bg-pitch-600 hover:bg-pitch-500 text-white font-display uppercase tracking-wider text-sm font-extrabold rounded-[2px] transition cursor-pointer">
+                        Kirim Tawaran
+                    </button>
+                    <button onclick="closeModal('transfer-modal')" class="px-4 py-2 bg-obsidian-800 hover:bg-obsidian-750 border border-hairline text-slate-300 font-display uppercase tracking-wider text-sm font-bold rounded-[2px] transition">
+                        Batal
+                    </button>
+                </div>
+            `;
+
+            const modal = document.getElementById('transfer-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function submitTransferOffer(targetId) {
+            const target = transferTargets.find(t => t.id === targetId);
+            const offerVal = parseFloat(document.getElementById('offer-amount-input').value);
+
+            if (isNaN(offerVal) || offerVal <= 0) {
+                showToast("Nominal tawaran tidak valid.");
+                return;
+            }
+            if (offerVal > gameState.transferBudget) {
+                showToast("Dana transfer tidak mencukupi!");
+                return;
+            }
+            if (offerVal < target.value * 0.9) {
+                showToast(`${target.club} menolak tawaran karena di bawah valuasi.`);
+                return;
+            }
+
+            gameState.transferBudget -= offerVal;
+            target.signed = true;
+
+            const formatted = formatEuro(gameState.transferBudget);
+            document.getElementById('transfer-budget-display').textContent = formatted;
+            document.getElementById('transfer-tab-budget').textContent = formatted;
+            document.querySelectorAll('.mobile-transfer-budget').forEach(el => el.textContent = formatted);
+
+            squadPlayers.unshift({
+                id: target.id,
+                num: 22,
+                pos: target.pos.split(' ')[0],
+                roleCode: "PJS (S)",
+                roleName: target.pos,
+                name: target.name,
+                age: target.age,
+                cond: 100,
+                sharp: 95,
+                morale: "Puncak",
+                avg: "7.50",
+                ovr: target.ovr,
+                wage: target.wage,
+                val: `€${(target.value / 1000000).toFixed(2)}M`,
+                stats: { Visi: 17, Umpan: 17, Teknik: 17, Dribel: 16, Ketenangan: 16, Determinasi: 17 }
+            });
+
+            document.getElementById('squad-count-badge').textContent = squadPlayers.length;
+            closeModal('transfer-modal');
+            renderTransferTargets();
+            renderSquadTable('ALL');
+            showToast(`TRANSFER RESMI: ${target.name} bergabung ke Persis Surakarta!`);
+        }
+
+        // --- STANDINGS RENDERING ---
+        function renderMiniStandings() {
+            const tbody = document.getElementById('mini-standings-body');
+            tbody.innerHTML = leagueTable.slice(0, 5).map(row => `
+                <tr class="${row.isUser ? 'bg-gold-500/10 font-bold text-white border-l-2 border-gold-500' : 'text-slate-300'}">
+                    <td class="py-1.5 px-1.5 font-mono ${row.pos <= 2 ? 'text-emerald-400 font-bold' : ''}">${row.pos}</td>
+                    <td class="py-1.5 px-1.5 truncate max-w-[140px]">${row.club}</td>
+                    <td class="py-1.5 px-1.5 text-center font-mono">${row.played}</td>
+                    <td class="py-1.5 px-1.5 text-center font-mono">${row.gd}</td>
+                    <td class="py-1.5 px-1.5 text-right font-mono font-extrabold text-gold-400">${row.pts}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderFullStandings() {
+            const tbody = document.getElementById('full-standings-body');
+            const badgeColors = {
+                M: 'bg-pitch-600 text-white',
+                S: 'bg-amber-600 text-white',
+                K: 'bg-crimson-600 text-white'
+            };
+
+            tbody.innerHTML = leagueTable.map(row => {
+                let zoneBorder = 'border-l-[3px] border-transparent';
+                if (row.pos <= 4) zoneBorder = 'border-l-[3px] border-pitch-500';
+                else if (row.pos > leagueTable.length - 3) zoneBorder = 'border-l-[3px] border-crimson-600';
+
+                return `
+                    <tr class="${zoneBorder} ${row.isUser ? 'bg-gold-500/10 font-bold text-white' : 'hover:bg-obsidian-800/60 text-slate-300'} transition">
+                        <td class="py-2.5 px-3 font-mono font-bold">${row.pos}</td>
+                        <td class="py-2.5 px-3">
+                            <div class="flex items-center gap-2">
+                                <span class="px-1.5 py-0.5 bg-obsidian-950 border border-hairline font-mono text-[10px] font-bold text-slate-300">${row.code}</span>
+                                <span>${row.club}</span>
+                                ${row.isUser ? '<span class="px-1.5 py-0.5 bg-gold-500 text-obsidian-950 font-mono text-[9px] font-extrabold">KLUB ANDA</span>' : ''}
+                            </div>
+                        </td>
+                        <td class="py-2.5 px-3 text-center font-mono">${row.played}</td>
+                        <td class="py-2.5 px-3 text-center font-mono text-emerald-400">${row.w}</td>
+                        <td class="py-2.5 px-3 text-center font-mono text-amber-400">${row.d}</td>
+                        <td class="py-2.5 px-3 text-center font-mono text-red-400">${row.l}</td>
+                        <td class="py-2.5 px-3 text-center font-mono text-slate-400">${row.gf}</td>
+                        <td class="py-2.5 px-3 text-center font-mono text-slate-400">${row.ga}</td>
+                        <td class="py-2.5 px-3 text-center font-mono">${row.gd}</td>
+                        <td class="py-2.5 px-3">
+                            <div class="flex items-center justify-center gap-1">
+                                ${row.form.map(f => `<span class="w-4 h-4 text-[10px] font-mono font-bold flex items-center justify-center ${badgeColors[f]}">${f}</span>`).join('')}
+                            </div>
+                        </td>
+                        <td class="py-2.5 px-3 text-right font-mono font-extrabold text-sm text-white">${row.pts}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // --- CONTINUE & MATCH SIMULATION ---
+        function advanceDay() {
+            if (gameState.dayIndex < gameState.dates.length - 1) {
+                gameState.dayIndex++;
+            } else {
+                gameState.dayIndex = 0;
+            }
+
+            const current = gameState.dates[gameState.dayIndex];
+            document.getElementById('current-date-display').textContent = current.dateStr;
+            document.getElementById('current-week-display').textContent = current.weekStr;
+            document.getElementById('continue-sublabel').textContent = current.nextAction;
+
+            // Update day ticker highlight
+            const tickerBlocks = document.getElementById('day-ticker-blocks').children;
+            Array.from(tickerBlocks).forEach((el, i) => {
+                if (i === gameState.dayIndex) {
+                    el.className = "px-1.5 py-1 text-[10px] font-mono font-bold bg-gold-500 text-obsidian-950 rounded-[1px]";
+                } else if (i === 1) {
+                    el.className = "px-1.5 py-1 text-[10px] font-mono font-bold bg-crimson-600/30 border border-crimson-500/50 text-red-300 rounded-[1px]";
+                } else {
+                    el.className = "px-1.5 py-1 text-[10px] font-mono text-slate-500 bg-obsidian-850 rounded-[1px]";
+                }
+            });
+
+            if (current.isMatchDay && !gameState.matchPlayed) {
+                triggerMatchModal();
+            } else {
+                showToast(`Kalender berlanjut: ${current.dateStr}`);
+            }
+        }
+
+        function triggerMatchModal() {
+            document.getElementById('sim-formation-name').textContent = gameState.currentFormation;
+            const modal = document.getElementById('match-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function runMatchSimulation() {
+            const btn = document.getElementById('btn-run-sim');
+            const log = document.getElementById('sim-match-log');
+            const clock = document.getElementById('sim-match-clock');
+            btn.disabled = true;
+            btn.textContent = "SIMULASI BERLANGSUNG...";
+
+            clock.textContent = "18:40";
+            log.innerHTML = `<div class="text-slate-300">> 18' Persis Surakarta mengontrol lini tengah melalui Alexis Messidoro.</div>`;
+
+            setTimeout(() => {
+                clock.textContent = "34:12";
+                document.getElementById('sim-home-score').textContent = "1";
+                log.innerHTML += `<div class="text-emerald-400 font-bold">> 34' GOL! Ramadhan Sananta menyambar umpan silang Pratama Arhan! (1-0)</div>`;
+            }, 850);
+
+            setTimeout(() => {
+                clock.textContent = "67:05";
+                document.getElementById('sim-away-score').textContent = "1";
+                log.innerHTML += `<div class="text-red-400 font-bold">> 67' GOL BALASAN! Persib menyamakan skor lewat skema serangan balik. (1-1)</div>`;
+            }, 1700);
+
+            setTimeout(() => {
+                clock.textContent = "90:00 +3";
+                document.getElementById('sim-home-score').textContent = "2";
+                log.innerHTML += `<div class="text-gold-400 font-bold">> 88' GOL KEMENANGAN! Moussa Sidibe menusuk dari sayap kanan! FULL TIME: 2-1!</div>`;
+                
+                btn.textContent = "SELESAI & KEMBALI KE HUB";
+                btn.disabled = false;
+                btn.onclick = () => closeModal('match-modal');
+
+                if (!gameState.matchPlayed) {
+                    gameState.matchPlayed = true;
+                    const userTeam = leagueTable.find(t => t.isUser);
+                    const oppTeam = leagueTable.find(t => t.code === "PSB");
+                    
+                    userTeam.played += 1;
+                    userTeam.w += 1;
+                    userTeam.gf += 2;
+                    userTeam.ga += 1;
+                    userTeam.gd = "+19";
+                    userTeam.pts += 3;
+                    userTeam.form.shift();
+                    userTeam.form.push("M");
+
+                    oppTeam.played += 1;
+                    oppTeam.l += 1;
+                    oppTeam.gf += 1;
+                    oppTeam.ga += 2;
+                    oppTeam.gd = "+20";
+                    oppTeam.form.shift();
+                    oppTeam.form.push("K");
+
+                    leagueTable.sort((a, b) => b.pts - a.pts);
+                    leagueTable.forEach((t, i) => t.pos = i + 1);
+
+                    document.getElementById('sidebar-rank-tag').textContent = "POS #1";
+                    document.getElementById('match-countdown-badge').textContent = "HASIL AKHIR: MENANG 2-1";
+                    renderMiniStandings();
+                    renderFullStandings();
+                    showToast("KLASEMEN DIPERBARUI: Persis Surakarta naik ke Peringkat #1!");
+                }
+            }, 2600);
+        }
+
+        // --- UTILITIES ---
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openSettingsToast() {
+            showToast("Berkas karier berhasil disimpan.");
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+    
+<script src="js/engine/prng.js"></script>
+<script src="js/engine/storage.js"></script>
+<script src="js/engine/match_sim.js"></script>
+<script src="js/engine/skuad.js"></script>
+<script src="js/engine/ekonomi.js"></script>
+<script src="js/engine/api.js"></script>
+<script src="js/engine/ota.js"></script>
+<script src="js/ota_ui.js"></script>
+<script src="skillicons.js"></script>
+<script src="faces.js"></script>
+<script src="sprites.js"></script>
+<script src="pixelrig.js"></script>
+    <script src="dunia.js"></script>
+    <script src="karier.js"></script>
+    <script src="sfx.js"></script>
+    <script src="cuaca.js"></script>
+<script src="settings.js"></script>
+    <script src="hub.js"></script>
+    <script src="hub2.js"></script>
+<script>
+function toggleMatchFs() {
+  const m = document.getElementById("match-modal");
+  try { if (document.fullscreenElement) document.exitFullscreen(); else if (m.requestFullscreen) m.requestFullscreen(); } catch (e) { /* abaikan */ }
+}
+window.addEventListener("message", (e) => { if (e.data && e.data.type === "fm-fs") toggleMatchFs(); });
+</script>
+    <!-- Mobile Bottom Dock (otomatis aktif di layar HP portrait via mobile.css) -->
+    <nav id="hub-mobile-dock" style="display:none">
+        <button type="button" class="dock-btn active" data-dock="beranda" onclick="switchTab('beranda')"><i class="ph-fill ph-newspaper text-base"></i><span>Beranda</span></button>
+        <button type="button" class="dock-btn" data-dock="skuad" onclick="switchTab('skuad')"><i class="ph-fill ph-users-three text-base"></i><span>Skuad</span></button>
+        <button type="button" class="dock-btn" data-dock="taktik" onclick="switchTab('taktik')"><i class="ph-fill ph-strategy text-base"></i><span>Taktik</span></button>
+        <button type="button" class="dock-btn" data-dock="transfer" onclick="switchTab('transfer')"><i class="ph-fill ph-binoculars text-base"></i><span>Transfer</span></button>
+        <button type="button" class="dock-btn" data-dock="klasemen" onclick="switchTab('klasemen')"><i class="ph-fill ph-trophy text-base"></i><span>Klasemen</span></button>
+    </nav>
+</body>
+</html>

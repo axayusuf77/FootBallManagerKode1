@@ -1,0 +1,16 @@
+{
+  "appId": "com.garuda.pixelpitchmanager",
+  "appName": "Pixel Pitch Manager",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "plugins": {
+    "CapacitorUpdater": {
+      "autoUpdate": false,
+      "resetWhenUpdate": false,
+      "appReadyTimeout": 10000
+    }
+  }
+}

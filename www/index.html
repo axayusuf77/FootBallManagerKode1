@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel Pitch Manager</title>
+<link rel="stylesheet" href="mobile.css">
+<style>
+  :root { --bg:#e9edf3; --card:#ffffff; --line:#e1e7f0; --tx:#14213d; --mut:#64748b; --g:#12a57f; --gold:#0e8f6d; --red:#ef4444; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background: linear-gradient(#1b2a47 0 230px, #e9edf3 230px); color:var(--tx); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; display:flex; flex-direction:column; align-items:center; }
+  .pitch { position:fixed; inset:0; z-index:0; opacity:0; background:
+    linear-gradient(90deg, transparent 49.7%, #fff 49.7% 50.3%, transparent 50.3%),
+    radial-gradient(circle at 50% 50%, transparent 0 11%, #fff 11% 11.4%, transparent 11.4%); pointer-events:none; }
+  main { position:relative; z-index:1; width:100%; max-width:980px; padding:40px 18px 30px; }
+  header { text-align:center; margin-bottom:34px; }
+  h1 { font-size: clamp(30px, 6vw, 54px); letter-spacing:.06em; margin:0; font-weight:900; text-transform:uppercase; color:#fff; image-rendering: pixelated; }
+  h1 span { color:#5be0b0; } .sub, .top h2 { color:#9fb0cb !important; }
+  .sub { color:var(--mut); margin-top:8px; letter-spacing:.2em; font-size:12px; text-transform:uppercase; }
+  .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  .top h2 { margin:0; font-size:14px; letter-spacing:.18em; text-transform:uppercase; color:var(--mut); }
+  .gear { background:var(--card); color:var(--tx); border:1px solid var(--line); border-radius:10px; padding:9px 14px; cursor:pointer; font-weight:600; display:flex; gap:8px; align-items:center; }
+  .gear:hover { border-color:var(--g); }
+  .slots { display:grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap:16px; }
+  .slot { background:#fff;box-shadow:0 2px 10px rgba(27,42,71,.07); border:1px solid var(--line); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:12px; min-height:250px; position:relative; transition: transform .15s, border-color .15s; }
+  .slot:hover { transform: translateY(-2px); border-color:#12a57f; }
+  .slot .no { position:absolute; top:12px; right:14px; font-size:12px; color:var(--mut); letter-spacing:.14em; }
+  .slot.ada { border-color:#9fdcc8; }
+  .crest { width:54px; height:54px; border-radius:12px; background:#f1f4f9; border:1px solid var(--line); display:grid; place-items:center; font-weight:900; font-size:20px; color:var(--gold); }
+  .club { font-size:19px; font-weight:800; line-height:1.15; }
+  .mgr { color:var(--mut); font-size:13px; }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:2px; }
+  .stat { background:#f1f4f9; border:1px solid #e1e7f0; border-radius:8px; padding:8px 10px; }
+  .stat b { display:block; font-size:16px; } .stat small { color:var(--mut); font-size:11px; text-transform:uppercase; letter-spacing:.08em; }
+  .date { color:var(--gold); font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
+  .empty { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:var(--mut); text-align:center; }
+  .empty .plus { width:60px; height:60px; border:2px dashed #c3cddc; border-radius:50%; display:grid; place-items:center; font-size:30px; color:#8fa3c4; }
+  .btns { margin-top:auto; display:flex; gap:8px; }
+  button.p { flex:1; background:var(--g); color:#fff; font-weight:800; border:0; border-radius:9px; padding:11px 12px; cursor:pointer; font-size:14px; }
+  button.p:hover { filter:brightness(1.08); }
+  button.d { background:transparent; color:#f08a8a; border:1px solid #5a2a2a; border-radius:9px; padding:11px 12px; cursor:pointer; font-size:13px; }
+  button.d:hover { background:#2a1212; }
+  footer { margin-top:30px; text-align:center; color:#5c6d8a; font-size:12px; }
+  .modal { position:fixed; inset:0; background:rgba(20,33,61,.55); display:none; align-items:center; justify-content:center; padding:16px; z-index:50; }
+  .modal.on { display:flex; }
+  .mc { background:#fff; border:1px solid #e1e7f0; box-shadow:0 20px 50px rgba(20,33,61,.3); color:var(--tx); border-radius:14px; width:100%; max-width:420px; padding:22px; }
+  .mc h3 { margin:0 0 6px; } .mc p { color:var(--mut); font-size:13px; margin:4px 0 14px; }
+  .mc input { width:100%; background:#f1f4f9; color:var(--tx); border:1px solid #c3cddc; border-radius:8px; padding:11px 12px; font-size:15px; }
+  .mc .btns { margin-top:16px; }
+  button.s { flex:1; background:#e1e7f0; color:var(--tx); border:1px solid #c3cddc; border-radius:9px; padding:11px; cursor:pointer; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; } .tb { background:#f1f4f9; color:var(--mut); border:1px solid #c3cddc; border-radius:8px; padding:8px 12px; cursor:pointer; font-size:13px; } .tb.on { background:#12a57f; color:#fff; border-color:var(--g); }
+  .klist { margin-top:10px; max-height:300px; overflow:auto; border:1px solid #e1e7f0; border-radius:10px; }
+  .kr { display:flex; align-items:center; gap:10px; padding:9px 12px; cursor:pointer; border-bottom:1px solid #e9eef5; font-size:14px; } .kr:hover { background:#f1f4f9; } .kr.on { background:#e1f6ef; }
+  .kr .nm { flex:1; font-weight:600; } .kr small { color:var(--mut); } .bar { width:70px; height:6px; background:#f1f4f9; border-radius:3px; overflow:hidden; } .bar i { display:block; height:100%; background:var(--gold); }
+  .tag { font-size:10px; padding:2px 6px; border-radius:5px; background:#e1e7f0; color:#64748b; text-transform:uppercase; letter-spacing:.06em; }
+  html[data-tema="gelap"] { --bg:#0b101d; --card:#151d2f; --line:#26324c; --tx:#e8edf7; --mut:#8d9db8; --g:#14b88c; --gold:#5be0b0; }
+  html[data-tema="gelap"] body { background: linear-gradient(#0f1628 0 230px, #0b101d 230px); }
+  html[data-tema="gelap"] .stat, html[data-tema="gelap"] .mc input, html[data-tema="gelap"] .tb, html[data-tema="gelap"] .bar { background:#1b2540; }
+  html[data-tema="gelap"] .mc { background:#151d2f; border-color:#26324c; }
+  html[data-tema="gelap"] .tag, html[data-tema="gelap"] button.s { background:#202c4a; color:#b6c3d8; border-color:#34456a; }
+  html[data-tema="gelap"] .kr { border-bottom-color:#26324c; } html[data-tema="gelap"] .kr:hover { background:#1b2540; } html[data-tema="gelap"] .kr.on { background:#12342f; }
+  html[data-tema="gelap"] .klist, html[data-tema="gelap"] .mc input, html[data-tema="gelap"] .tb { border-color:#34456a; }
+</style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("fm-tema")==="gelap"?"gelap":"terang"}catch(e){}</script>
+</head>
+<body>
+<div class="pitch"></div>
+<main>
+  <header>
+    <h1>Pixel Pitch <span>Manager</span></h1>
+    <div class="sub">Sepak bola pixel · Karier manajer</div>
+  </header>
+  <div class="top">
+    <h2>Pilih slot karier</h2>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <button class="gear" id="btn-import-save" title="Impor Backup Save (.json)">📥 Impor Save</button>
+      <input type="file" id="imp-file" accept=".json,application/json" style="display:none">
+      <button class="gear" id="btn-ota" title="Update Patch (OTA)">⟳ Update</button>
+      <button class="gear" id="btn-set" title="Pengaturan">⚙ Pengaturan</button>
+    </div>
+  </div>
+  <div class="slots" id="slots"></div>
+  <footer>Kemajuan tiap slot (skuad, transfer, klasemen, kalender) tersimpan terpisah.</footer>
+</main>
+
+<div class="modal" id="new-modal"><div class="mc" style="max-width:640px">
+  <h3>Karier baru · Slot <span id="new-slot">1</span></h3><p>Data lama di slot ini (jika ada) akan diganti.</p>
+  <input id="new-name" maxlength="24" placeholder="Nama manajer" value="">
+  <div class="tabs" style="margin-top:14px"><button class="tb on" data-mode="pilih">Pilih klub yang ada</button><button class="tb" data-mode="acak">Buat klub sendiri (acak)</button></div>
+  <div class="tabs" id="liga-tabs" style="margin-top:10px"></div>
+  <div id="klub-list" class="klist"></div>
+  <p id="acak-info" style="display:none"></p>
+  <div class="btns"><button class="s" id="new-cancel">Batal</button><button class="p" id="new-ok" disabled>Mulai karier</button></div>
+</div></div>
+<div class="modal" id="del-modal"><div class="mc">
+  <h3>Hapus karier?</h3><p id="del-txt"></p>
+  <div class="btns"><button class="s" id="del-cancel">Batal</button><button class="p" id="del-ok" style="background:#ef4444;color:#fff">Hapus</button></div>
+</div></div>
+
+<script src="js/engine/prng.js"></script>
+<script src="js/engine/storage.js"></script>
+<script src="js/engine/match_sim.js"></script>
+<script src="js/engine/skuad.js"></script>
+<script src="js/engine/ekonomi.js"></script>
+<script src="js/engine/api.js"></script>
+<script src="js/engine/ota.js"></script>
+<script src="js/ota_ui.js"></script>
+<script src="sfx.js"></script>
+<script src="dunia.js"></script>
+<script src="karier.js"></script>
+<script src="cuaca.js"></script>
+<script src="settings.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

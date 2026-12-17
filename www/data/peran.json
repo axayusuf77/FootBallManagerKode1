@@ -1,0 +1,901 @@
+{
+ "_catatan": "Peran default tiap posisi. anchor = [kedalaman, lebar] dari sudut pandang tim: kedalaman 0 = gawang sendiri, 1 = gawang lawan; lebar 0 = sisi kiri tim, 1 = sisi kanan. Nanti peran buatan manager (box to box, gelandang peraih bola, dst) cukup menambah entri di 'peran' dan memilihnya per pemain; anchor tetap dari posisi.",
+ "posisi": {
+  "GK": {
+   "peran": "kiper",
+   "anchor": [
+    0.03,
+    0.5
+   ]
+  },
+  "CB": {
+   "peran": "bek_tengah",
+   "anchor": [
+    0.27,
+    0.5
+   ]
+  },
+  "LB": {
+   "peran": "bek_sayap",
+   "anchor": [
+    0.31,
+    0.1
+   ]
+  },
+  "RB": {
+   "peran": "bek_sayap",
+   "anchor": [
+    0.31,
+    0.9
+   ]
+  },
+  "LWB": {
+   "peran": "wingback",
+   "anchor": [
+    0.4,
+    0.07
+   ]
+  },
+  "RWB": {
+   "peran": "wingback",
+   "anchor": [
+    0.4,
+    0.93
+   ]
+  },
+  "CDM": {
+   "peran": "gelandang_bertahan",
+   "anchor": [
+    0.39,
+    0.5
+   ]
+  },
+  "CM": {
+   "peran": "gelandang_tengah",
+   "anchor": [
+    0.47,
+    0.5
+   ]
+  },
+  "CAM": {
+   "peran": "gelandang_serang",
+   "anchor": [
+    0.57,
+    0.5
+   ]
+  },
+  "LM": {
+   "peran": "gelandang_sayap",
+   "anchor": [
+    0.5,
+    0.09
+   ]
+  },
+  "RM": {
+   "peran": "gelandang_sayap",
+   "anchor": [
+    0.5,
+    0.91
+   ]
+  },
+  "LW": {
+   "peran": "sayap",
+   "anchor": [
+    0.62,
+    0.11
+   ]
+  },
+  "RW": {
+   "peran": "sayap",
+   "anchor": [
+    0.62,
+    0.89
+   ]
+  },
+  "CF": {
+   "peran": "penyerang_kreatif",
+   "anchor": [
+    0.62,
+    0.5
+   ]
+  },
+  "False Nine": {
+   "peran": "false_nine",
+   "anchor": [
+    0.57,
+    0.5
+   ]
+  },
+  "ST": {
+   "peran": "penyerang",
+   "anchor": [
+    0.67,
+    0.5
+   ]
+  }
+ },
+ "peran": {
+  "kiper": {
+   "nama": "Kiper Standar",
+   "spread": 0.2,
+   "wAtt": 0,
+   "wDef": 0,
+   "push_att": 0,
+   "drop_def": 0,
+   "width_att": 1,
+   "width_def": 1,
+   "follow": 0,
+   "press": 0,
+   "support": 0,
+   "run": 0,
+   "mark": 0,
+   "box": 0,
+   "drain": 1.0,
+   "tembak": 1.0,
+   "untuk": [
+    "GK"
+   ],
+   "dist": "seimbang"
+  },
+  "bek_tengah": {
+   "nama": "Bek Tengah",
+   "spread": 0.17,
+   "wAtt": 0.85,
+   "wDef": 0.95,
+   "push_att": 0.0,
+   "drop_def": -0.03,
+   "width_att": 1.1,
+   "width_def": 0.9,
+   "follow": 0.7,
+   "press": 0.45,
+   "support": 0.35,
+   "run": 0.0,
+   "mark": 0.85,
+   "box": 0.0,
+   "drain": 1.0,
+   "tembak": 1.0
+  },
+  "bek_sayap": {
+   "nama": "Bek Sayap",
+   "spread": 0.2,
+   "wAtt": 0.95,
+   "wDef": 0.95,
+   "push_att": 0.1,
+   "drop_def": -0.02,
+   "width_att": 1.15,
+   "width_def": 0.85,
+   "follow": 0.5,
+   "press": 0.55,
+   "support": 0.6,
+   "run": 0.4,
+   "mark": 0.6,
+   "box": 0.0,
+   "drain": 1.0,
+   "tembak": 1.0
+  },
+  "wingback": {
+   "nama": "Wing Back",
+   "spread": 0.2,
+   "wAtt": 1.0,
+   "wDef": 0.9,
+   "push_att": 0.16,
+   "drop_def": -0.04,
+   "width_att": 1.2,
+   "width_def": 0.8,
+   "follow": 0.4,
+   "press": 0.5,
+   "support": 0.6,
+   "run": 0.6,
+   "mark": 0.5,
+   "box": 0.0,
+   "drain": 1.0,
+   "tembak": 1.0
+  },
+  "gelandang_bertahan": {
+   "nama": "Gelandang Bertahan",
+   "spread": 0.2,
+   "wAtt": 0.75,
+   "wDef": 0.95,
+   "push_att": 0.02,
+   "drop_def": -0.03,
+   "width_att": 1.0,
+   "width_def": 1.0,
+   "follow": 1.0,
+   "press": 0.7,
+   "support": 0.7,
+   "run": 0.1,
+   "mark": 0.7,
+   "box": 0.0,
+   "drain": 1.0,
+   "tembak": 1.0
+  },
+  "gelandang_tengah": {
+   "nama": "Gelandang Tengah",
+   "spread": 0.2,
+   "wAtt": 0.95,
+   "wDef": 0.95,
+   "push_att": 0.06,
+   "drop_def": -0.02,
+   "width_att": 1.05,
+   "width_def": 1.0,
+   "follow": 1.0,
+   "press": 0.6,
+   "support": 0.85,
+   "run": 0.3,
+   "mark": 0.5,
+   "box": 0.0,
+   "drain": 1.0,
+   "tembak": 1.0
+  },
+  "gelandang_serang": {
+   "nama": "Gelandang Serang",
+   "spread": 0.22,
+   "wAtt": 1.0,
+   "wDef": 0.8,
+   "push_att": 0.1,
+   "drop_def": 0.0,
+   "width_att": 1.05,
+   "width_def": 1.0,
+   "follow": 1.0,
+   "press": 0.4,
+   "support": 0.8,
+   "run": 0.5,
+   "mark": 0.3,
+   "box": 0.2,
+   "drain": 1.0,
+   "tembak": 1.0
+  },
+  "gelandang_sayap": {
+   "nama": "Gelandang Sayap",
+   "spread": 0.2,
+   "wAtt": 1.0,
+   "wDef": 0.9,
+   "push_att": 0.1,
+   "drop_def": -0.03,
+   "width_att": 1.15,
+   "width_def": 0.85,
+   "follow": 0.5,
+   "press": 0.5,
+   "support": 0.6,
+   "run": 0.5,
+   "mark": 0.4,
+   "box": 0.0,
+   "drain": 1.0,
+   "tembak": 1.0
+  },
+  "sayap": {
+   "nama": "Sayap",
+   "spread": 0.2,
+   "wAtt": 1.05,
+   "wDef": 0.75,
+   "push_att": 0.1,
+   "drop_def": -0.02,
+   "width_att": 1.15,
+   "width_def": 0.9,
+   "follow": 0.45,
+   "press": 0.45,
+   "support": 0.55,
+   "run": 0.75,
+   "mark": 0.2,
+   "box": 0.5,
+   "drain": 1.0,
+   "tembak": 1.0
+  },
+  "penyerang_kreatif": {
+   "nama": "Penyerang Kreatif",
+   "spread": 0.16,
+   "wAtt": 1.0,
+   "wDef": 0.7,
+   "push_att": 0.1,
+   "drop_def": -0.05,
+   "width_att": 1.0,
+   "width_def": 1.0,
+   "follow": 1.0,
+   "press": 0.45,
+   "support": 0.75,
+   "run": 0.6,
+   "mark": 0.2,
+   "box": 0.6,
+   "drain": 1.0,
+   "tembak": 1.0
+  },
+  "false_nine": {
+   "nama": "False Nine",
+   "spread": 0.16,
+   "wAtt": 0.9,
+   "wDef": 0.7,
+   "push_att": -0.06,
+   "drop_def": -0.04,
+   "width_att": 1.0,
+   "width_def": 1.0,
+   "follow": 1.0,
+   "press": 0.4,
+   "support": 0.95,
+   "run": 0.3,
+   "mark": 0.1,
+   "box": 0.3,
+   "drain": 1.0,
+   "tembak": 1.0
+  },
+  "penyerang": {
+   "nama": "Penyerang",
+   "spread": 0.14,
+   "wAtt": 1.05,
+   "wDef": 0.65,
+   "push_att": 0.12,
+   "drop_def": -0.02,
+   "width_att": 1.0,
+   "width_def": 1.0,
+   "follow": 0.8,
+   "press": 0.35,
+   "support": 0.3,
+   "run": 0.95,
+   "mark": 0.1,
+   "box": 1.0,
+   "drain": 1.0,
+   "tembak": 1.0
+  },
+  "box_to_box": {
+   "nama": "Box to Box",
+   "spread": 0.2,
+   "wAtt": 0.95,
+   "wDef": 0.95,
+   "push_att": 0.16,
+   "drop_def": 0.0,
+   "width_att": 1.05,
+   "width_def": 1.0,
+   "follow": 1.0,
+   "press": 0.7,
+   "support": 0.85,
+   "run": 0.65,
+   "mark": 0.5,
+   "box": 0.35,
+   "drain": 1.2,
+   "tembak": 1.2,
+   "untuk": [
+    "CDM",
+    "CM",
+    "CAM"
+   ],
+   "ket": "Ikut menyerang dan balik bertahan. Capek lebih cepat."
+  },
+  "perebut_bola": {
+   "nama": "Gelandang Perebut Bola",
+   "spread": 0.2,
+   "wAtt": 0.7,
+   "wDef": 0.95,
+   "push_att": 0.0,
+   "drop_def": -0.03,
+   "width_att": 1.0,
+   "width_def": 1.0,
+   "follow": 1.0,
+   "press": 0.95,
+   "support": 0.5,
+   "run": 0.05,
+   "mark": 0.9,
+   "box": 0.0,
+   "drain": 1.1,
+   "tembak": 0.6,
+   "untuk": [
+    "CDM",
+    "CM"
+   ],
+   "ket": "Mengejar bola dan menekan lawan, jarang ikut menyerang."
+  },
+  "jangkar": {
+   "nama": "Jangkar",
+   "spread": 0.2,
+   "wAtt": 0.5,
+   "wDef": 0.95,
+   "push_att": 0.0,
+   "drop_def": -0.06,
+   "width_att": 1.0,
+   "width_def": 1.0,
+   "follow": 1.0,
+   "press": 0.4,
+   "support": 0.7,
+   "run": 0.0,
+   "mark": 0.8,
+   "box": 0.0,
+   "drain": 0.85,
+   "tembak": 0.5,
+   "untuk": [
+    "CDM"
+   ],
+   "ket": "Tetap di depan bek, menjaga ruang. Hemat tenaga."
+  },
+  "regista": {
+   "nama": "Pengatur Serangan",
+   "spread": 0.2,
+   "wAtt": 0.95,
+   "wDef": 0.95,
+   "push_att": 0.06,
+   "drop_def": -0.02,
+   "width_att": 1.05,
+   "width_def": 1.0,
+   "follow": 1.1,
+   "press": 0.4,
+   "support": 1.0,
+   "run": 0.1,
+   "mark": 0.5,
+   "box": 0.0,
+   "drain": 0.9,
+   "tembak": 0.9,
+   "untuk": [
+    "CDM",
+    "CM",
+    "CAM"
+   ],
+   "ket": "Selalu menawarkan diri untuk menerima umpan, mengatur tempo."
+  },
+  "penyusup_kotak": {
+   "nama": "Penyusup Kotak",
+   "spread": 0.22,
+   "wAtt": 1.0,
+   "wDef": 0.8,
+   "push_att": 0.2,
+   "drop_def": 0.0,
+   "width_att": 1.05,
+   "width_def": 1.0,
+   "follow": 1.0,
+   "press": 0.4,
+   "support": 0.4,
+   "run": 0.9,
+   "mark": 0.3,
+   "box": 0.7,
+   "drain": 1.1,
+   "tembak": 1.5,
+   "untuk": [
+    "CM",
+    "CAM"
+   ],
+   "ket": "Terlambat masuk kotak penalti untuk menembak."
+  },
+  "bek_naik": {
+   "nama": "Bek Sayap Ikut Menyerang",
+   "spread": 0.2,
+   "wAtt": 0.95,
+   "wDef": 0.95,
+   "push_att": 0.22,
+   "drop_def": -0.02,
+   "width_att": 1.25,
+   "width_def": 0.85,
+   "follow": 0.5,
+   "press": 0.5,
+   "support": 0.6,
+   "run": 0.85,
+   "mark": 0.6,
+   "box": 0.0,
+   "drain": 1.25,
+   "tembak": 1.3,
+   "untuk": [
+    "LB",
+    "RB",
+    "LWB",
+    "RWB"
+   ],
+   "ket": "Sering overlap dan ikut menyerang di sisi lapangan."
+  },
+  "wingback_serang": {
+   "nama": "Wing-Back Penyerang Penuh",
+   "spread": 0.2,
+   "wAtt": 1.05,
+   "wDef": 0.85,
+   "push_att": 0.28,
+   "drop_def": -0.01,
+   "width_att": 1.3,
+   "width_def": 0.85,
+   "follow": 0.45,
+   "press": 0.55,
+   "support": 0.65,
+   "run": 0.95,
+   "mark": 0.45,
+   "box": 0.35,
+   "drain": 1.3,
+   "tembak": 1.35,
+   "untuk": [
+    "LB",
+    "RB",
+    "LWB",
+    "RWB"
+   ],
+   "ket": "Naik jauh ke garis serang seperti penyerang sayap tambahan, aktif menusuk & crossing."
+  },
+  "bek_jaga": {
+   "nama": "Bek Sayap Menetap (Bertahan)",
+   "spread": 0.2,
+   "wAtt": 0.72,
+   "wDef": 0.98,
+   "push_att": 0.0,
+   "drop_def": -0.05,
+   "width_att": 1.1,
+   "width_def": 0.85,
+   "follow": 0.5,
+   "press": 0.55,
+   "support": 0.55,
+   "run": 0.04,
+   "mark": 0.85,
+   "box": 0.0,
+   "drain": 0.85,
+   "tembak": 0.4,
+   "untuk": [
+    "LB",
+    "RB",
+    "LWB",
+    "RWB"
+   ],
+   "ket": "Tetap menetap di lini pertahanan, fokus menjaga sisi sayap dari serangan balik."
+  },
+  "bek_menyempit": {
+   "nama": "Bek Sayap Menyempit (Inverted)",
+   "spread": 0.2,
+   "wAtt": 0.95,
+   "wDef": 0.95,
+   "push_att": 0.1,
+   "drop_def": -0.02,
+   "width_att": 0.6,
+   "width_def": 0.85,
+   "follow": 0.5,
+   "press": 0.55,
+   "support": 0.85,
+   "run": 0.3,
+   "mark": 0.6,
+   "box": 0.0,
+   "drain": 1.0,
+   "untuk": [
+    "LB",
+    "RB",
+    "LWB",
+    "RWB"
+   ],
+   "ket": "Masuk ke tengah saat menyerang, membantu membangun serangan.",
+   "tembak": 1.0
+  },
+  "bek_tetap": {
+   "nama": "Bek Menetap di Pertahanan",
+   "spread": 0.17,
+   "wAtt": 0.65,
+   "wDef": 1.0,
+   "push_att": -0.02,
+   "drop_def": -0.06,
+   "width_att": 0.95,
+   "width_def": 0.9,
+   "follow": 0.65,
+   "press": 0.35,
+   "support": 0.25,
+   "run": 0.0,
+   "mark": 0.95,
+   "box": 0.0,
+   "drain": 0.9,
+   "tembak": 0.3,
+   "untuk": [
+    "CB"
+   ],
+   "ket": "Tetap di pertahanan belakang, disiplin menutup kotak penalti dan jarang naik."
+  },
+  "bek_pengumpan": {
+   "nama": "Bek Pengumpan (Ball-Playing)",
+   "spread": 0.17,
+   "wAtt": 0.88,
+   "wDef": 0.95,
+   "push_att": 0.05,
+   "drop_def": -0.02,
+   "width_att": 1.1,
+   "width_def": 0.9,
+   "follow": 0.85,
+   "press": 0.45,
+   "support": 0.75,
+   "run": 0.15,
+   "mark": 0.8,
+   "box": 0.0,
+   "drain": 1.0,
+   "tembak": 0.7,
+   "untuk": [
+    "CB"
+   ],
+   "ket": "Membangun serangan dari lini belakang dengan umpan progresif dan akurat."
+  },
+  "bek_pengawal": {
+   "nama": "Bek Pengawal (Stopper)",
+   "spread": 0.17,
+   "wAtt": 0.85,
+   "wDef": 0.95,
+   "push_att": 0.0,
+   "drop_def": -0.03,
+   "width_att": 1.1,
+   "width_def": 0.9,
+   "follow": 0.7,
+   "press": 0.7,
+   "support": 0.35,
+   "run": 0.0,
+   "mark": 1.0,
+   "box": 0.0,
+   "drain": 1.1,
+   "tembak": 0.5,
+   "untuk": [
+    "CB"
+   ],
+   "ket": "Menempel dan keluar menekan penyerang lawan sebelum berbalik."
+  },
+  "bek_libero": {
+   "nama": "Bek Ikut Menyerang (Libero)",
+   "spread": 0.17,
+   "wAtt": 0.95,
+   "wDef": 0.92,
+   "push_att": 0.14,
+   "drop_def": -0.02,
+   "width_att": 1.05,
+   "width_def": 0.92,
+   "follow": 0.9,
+   "press": 0.5,
+   "support": 0.7,
+   "run": 0.48,
+   "mark": 0.75,
+   "box": 0.25,
+   "drain": 1.18,
+   "tembak": 1.25,
+   "untuk": [
+    "CB"
+   ],
+   "ket": "Ikut membantu serangan hingga lini tengah/kotak lawan saat tim menguasai bola."
+  },
+  "sayap_dalam": {
+   "nama": "Sayap Potong ke Dalam",
+   "spread": 0.2,
+   "wAtt": 1.05,
+   "wDef": 0.75,
+   "push_att": 0.1,
+   "drop_def": -0.02,
+   "width_att": 0.55,
+   "width_def": 0.9,
+   "follow": 0.45,
+   "press": 0.45,
+   "support": 0.55,
+   "run": 0.9,
+   "mark": 0.2,
+   "box": 0.9,
+   "drain": 1.1,
+   "tembak": 1.4,
+   "untuk": [
+    "LM",
+    "RM",
+    "LW",
+    "RW"
+   ],
+   "ket": "Menusuk ke tengah, mencari peluang tembakan."
+  },
+  "sayap_lebar": {
+   "nama": "Sayap Lebar",
+   "spread": 0.2,
+   "wAtt": 1.05,
+   "wDef": 0.75,
+   "push_att": 0.1,
+   "drop_def": -0.02,
+   "width_att": 1.3,
+   "width_def": 0.9,
+   "follow": 0.3,
+   "press": 0.45,
+   "support": 0.55,
+   "run": 0.8,
+   "mark": 0.2,
+   "box": 0.2,
+   "tembak": 0.7,
+   "untuk": [
+    "LM",
+    "RM",
+    "LW",
+    "RW"
+   ],
+   "ket": "Menempel garis samping, mengirim crossing.",
+   "drain": 1.0
+  },
+  "sayap_pekerja": {
+   "nama": "Sayap Pekerja",
+   "spread": 0.2,
+   "wAtt": 1.05,
+   "wDef": 1.0,
+   "push_att": 0.1,
+   "drop_def": -0.08,
+   "width_att": 1.15,
+   "width_def": 0.9,
+   "follow": 0.45,
+   "press": 0.8,
+   "support": 0.55,
+   "run": 0.75,
+   "mark": 0.5,
+   "box": 0.5,
+   "drain": 1.2,
+   "tembak": 0.8,
+   "untuk": [
+    "LM",
+    "RM",
+    "LW",
+    "RW"
+   ],
+   "ket": "Turun membantu bertahan dan menekan."
+  },
+  "target_man": {
+   "nama": "Target Man",
+   "spread": 0.14,
+   "wAtt": 1.05,
+   "wDef": 0.55,
+   "push_att": 0.12,
+   "drop_def": -0.02,
+   "width_att": 1.0,
+   "width_def": 1.0,
+   "follow": 0.8,
+   "press": 0.2,
+   "support": 0.55,
+   "run": 0.35,
+   "mark": 0.1,
+   "box": 1.0,
+   "drain": 0.9,
+   "tembak": 1.1,
+   "untuk": [
+    "ST",
+    "CF",
+    "False Nine"
+   ],
+   "ket": "Berdiri di depan sebagai sasaran umpan panjang dan menahan bola. Saat bertahan tidak ikut turun jauh.",
+   "box_d": 0.85,
+   "d_off": -0.06,
+   "terima": 0.5,
+   "terobos": 0.0
+  },
+  "pemburu_gol": {
+   "nama": "Pemburu Gol",
+   "spread": 0.14,
+   "wAtt": 1.05,
+   "wDef": 0.35,
+   "push_att": 0.18,
+   "drop_def": -0.02,
+   "width_att": 1.0,
+   "width_def": 1.0,
+   "follow": 0.8,
+   "press": 0.15,
+   "support": 0.15,
+   "run": 1.0,
+   "mark": 0.1,
+   "box": 1.0,
+   "drain": 0.85,
+   "tembak": 1.5,
+   "untuk": [
+    "ST",
+    "CF",
+    "False Nine"
+   ],
+   "ket": "Menunggu peluang di kotak penalti dan meminta bola terobosan. Saat bertahan tetap tinggi menunggu serangan balik.",
+   "box_d": 0.95,
+   "hug": 0.9,
+   "d_off": 0.04,
+   "terobos": 0.55,
+   "terima": 0.0
+  },
+  "penyerang_pressing": {
+   "nama": "Penyerang Pressing",
+   "spread": 0.14,
+   "wAtt": 1.05,
+   "wDef": 0.85,
+   "push_att": 0.12,
+   "drop_def": -0.02,
+   "width_att": 1.0,
+   "width_def": 1.0,
+   "follow": 0.8,
+   "press": 0.95,
+   "support": 0.4,
+   "run": 0.95,
+   "mark": 0.1,
+   "box": 1.0,
+   "drain": 1.25,
+   "tembak": 0.9,
+   "untuk": [
+    "ST",
+    "CF",
+    "False Nine"
+   ],
+   "ket": "Menekan bek dan kiper lawan sejak lini depan, ikut turun saat bertahan. Capek lebih cepat.",
+   "box_d": 0.89,
+   "hi_press": 1,
+   "d_off": -0.04,
+   "terima": 0.0,
+   "terobos": 0.0
+  },
+  "penyerang_turun": {
+   "nama": "Penyerang Turun",
+   "spread": 0.16,
+   "wAtt": 0.9,
+   "wDef": 0.9,
+   "push_att": 0.0,
+   "drop_def": -0.04,
+   "width_att": 1.0,
+   "width_def": 1.0,
+   "follow": 1.0,
+   "press": 0.4,
+   "support": 0.9,
+   "run": 0.2,
+   "mark": 0.1,
+   "box": 0.3,
+   "drain": 1.0,
+   "tembak": 0.8,
+   "untuk": [
+    "ST",
+    "CF",
+    "False Nine"
+   ],
+   "ket": "Turun ke tengah (sekitar lingkaran tengah) untuk menjemput bola dan membuka ruang.",
+   "box_d": 0.72,
+   "d_off": -0.16,
+   "terima": 0.3,
+   "terobos": 0.0
+  },
+  "kiper_bek": {
+   "nama": "Kiper Distribusi Bek",
+   "spread": 0.2,
+   "wAtt": 0,
+   "wDef": 0,
+   "push_att": 0,
+   "drop_def": 0,
+   "width_att": 1,
+   "width_def": 1,
+   "follow": 0,
+   "press": 0,
+   "support": 0,
+   "run": 0,
+   "mark": 0,
+   "box": 0,
+   "drain": 1.0,
+   "tembak": 1.0,
+   "untuk": [
+    "GK"
+   ],
+   "dist": "bek",
+   "ket": "Mengumpan pendek ke bek yang bebas dari tekanan"
+  },
+  "kiper_sayap": {
+   "nama": "Kiper Lempar ke Sayap",
+   "spread": 0.2,
+   "wAtt": 0,
+   "wDef": 0,
+   "push_att": 0,
+   "drop_def": 0,
+   "width_att": 1,
+   "width_def": 1,
+   "follow": 0,
+   "press": 0,
+   "support": 0,
+   "run": 0,
+   "mark": 0,
+   "box": 0,
+   "drain": 1.0,
+   "tembak": 1.0,
+   "untuk": [
+    "GK"
+   ],
+   "dist": "sayap",
+   "ket": "Mencari bek sayap/gelandang lebar yang bebas"
+  },
+  "kiper_jauh": {
+   "nama": "Kiper Tendangan Jauh",
+   "spread": 0.2,
+   "wAtt": 0,
+   "wDef": 0,
+   "push_att": 0,
+   "drop_def": 0,
+   "width_att": 1,
+   "width_def": 1,
+   "follow": 0,
+   "press": 0,
+   "support": 0,
+   "run": 0,
+   "mark": 0,
+   "box": 0,
+   "drain": 1.0,
+   "tembak": 1.0,
+   "untuk": [
+    "GK"
+   ],
+   "dist": "jauh",
+   "ket": "Menendang bola panjang ke penyerang"
+  }
+ }
+}

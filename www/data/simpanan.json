@@ -1,0 +1,31 @@
+{
+ "formasi_kustom": {
+  "attack": [
+   "GK",
+   "CB",
+   "CB",
+   "LB",
+   "RB",
+   "CDM",
+   "CM",
+   "CAM",
+   "RM",
+   "LW",
+   "ST"
+  ]
+ },
+ "peran": {
+  "attack": {
+   "10": "pemburu_gol",
+   "7": "penyusup_kotak",
+   "6": "regista",
+   "8": "sayap_lebar",
+   "4": "bek_menyempit",
+   "3": "bek_menyempit",
+   "1": "bek_pengawal",
+   "5": "jangkar",
+   "2": "bek_pengawal",
+   "0": "kiper_sayap"
+  }
+ }
+}

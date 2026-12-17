@@ -1,0 +1,10 @@
+{
+  "4-4-2": ["GK", "LB", "CB", "CB", "RB", "LM", "CM", "CM", "RM", "ST", "ST"],
+  "4-3-3": ["GK", "LB", "CB", "CB", "RB", "CDM", "CM", "CM", "LW", "ST", "RW"],
+  "4-3-3 Menyerang": ["GK", "LB", "CB", "CB", "RB", "CM", "CAM", "CAM", "LW", "ST", "RW"],
+  "4-3-3 Bertahan": ["GK", "LB", "CB", "CB", "RB", "CDM", "CDM", "CM", "LW", "ST", "RW"],
+  "4-2-3-1": ["GK", "LB", "CB", "CB", "RB", "CDM", "CDM", "LM", "CAM", "RM", "ST"],
+  "3-5-2": ["GK", "CB", "CB", "CB", "LWB", "CM", "CDM", "CM", "RWB", "ST", "ST"],
+  "4-3-3 False Nine": ["GK", "LB", "CB", "CB", "RB", "CDM", "CM", "CM", "LW", "False Nine", "RW"],
+  "4-4-1-1": ["GK", "LB", "CB", "CB", "RB", "LM", "CM", "CM", "RM", "CF", "ST"]
+}

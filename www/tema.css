@@ -1,0 +1,127 @@
+/* Tema terang: header & sidebar navy, kartu putih membulat, aksen hijau-teal / biru muda (mengacu pada mockup) */
+:root {
+  --ink: #14213d; --navy: #1b2a47; --navy2: #24365a; --page: #e9edf3; --card: #ffffff; --line2: #e1e7f0; --soft: #f3f6fb; --hov: #eef2f8; --sel: #e9f7f2; --scroll: #c3cddc;
+  --teal: #12a57f; --sky: #8fc2e6;
+  --color-obsidian-950: var(--soft); --color-obsidian-900: #1b2a47; --color-obsidian-850: var(--hov);
+  --color-obsidian-800: var(--hov); --color-obsidian-750: var(--line2); --color-hairline: var(--line2);
+  --color-gold-300: #7ddcc0; --color-gold-400: #0e8f6d; --color-gold-500: #12a57f;
+  --color-slate-100: #1b2a47; --color-slate-200: #25365a; --color-slate-300: #3d4f6e; --color-slate-400: #64748b;
+  --color-slate-500: #8794a8; --color-slate-600: #a9b4c4;
+  --color-emerald-400: #0f9d6c; --color-emerald-300: #0f9d6c; --color-amber-400: #b4730d; --color-amber-300: #b4730d;
+  --color-red-300: #dc2626; --color-red-400: #dc2626; --color-sky-300: #2b7bb3;
+}
+html, body { background: var(--page) !important; }
+body { background-image: none !important; color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+::-webkit-scrollbar-track { background: transparent !important; }
+::-webkit-scrollbar-thumb { background: var(--scroll) !important; border-radius: 4px !important; }
+::-webkit-scrollbar-thumb:hover { background: var(--teal) !important; }
+
+/* teks utama di atas permukaan terang */
+.text-white { color: var(--ink); }
+.hover\:text-white:hover { color: var(--ink) !important; }
+.font-display { font-family: Inter, system-ui, sans-serif; letter-spacing: .01em; }
+.font-display.uppercase { letter-spacing: .04em; }
+
+/* kartu */
+.fm-panel { background: var(--card) !important; border: 1px solid var(--line2) !important; border-radius: 16px !important; box-shadow: 0 2px 10px rgba(27,42,71,.06); overflow: hidden; }
+.fm-panel-header { background: var(--card) !important; border-bottom: 1px solid var(--line2) !important; }
+.fm-panel-header .font-display { font-size: .8rem; font-weight: 800; color: var(--ink); }
+[class*="rounded-[2px]"], [class*="rounded-[1px]"] { border-radius: 10px !important; }
+.bg-obsidian-950 { background: var(--soft); }
+.shadow-2xl { box-shadow: 0 20px 50px rgba(20,33,61,.28); }
+
+/* tombol */
+.btn-fm-continue { background: linear-gradient(135deg, #14b88c, #0e8f6d) !important; border: 0 !important; clip-path: none !important; border-radius: 12px !important; box-shadow: 0 4px 12px rgba(18,165,127,.35); }
+.btn-fm-continue .text-white, .btn-fm-continue div { color: #fff !important; }
+.bg-gold-500 { color: #fff; }
+.text-obsidian-950 { color: #fff; }
+.bg-pitch-600, .bg-pitch-500, .bg-crimson-600, .bg-crimson-500, .bg-amber-600, .bg-blue-700 { color: #fff; }
+.bg-pitch-600.text-white, .bg-pitch-500.text-white, .bg-crimson-600.text-white, .bg-crimson-500.text-white, .bg-amber-600.text-white,
+.bg-pitch-600 .text-white, .bg-crimson-600 .text-white, .bg-blue-700 .text-white, .bg-gold-500 .text-white { color: #fff; }
+.bg-pitch-600 { background-color: #12a57f; } .hover\:bg-pitch-500:hover { background-color: #0e8f6d !important; }
+select, input[type=text], input[type=number], textarea { background: var(--soft); color: var(--ink); border: 1px solid var(--line2); border-radius: 8px; }
+input[type=range]::-webkit-slider-runnable-track { background: var(--scroll) !important; }
+input[type=range]::-webkit-slider-thumb { background: var(--teal) !important; border-color: #fff !important; border-radius: 50% !important; }
+.segmented-meter { background-image: repeating-linear-gradient(90deg, transparent, transparent 18%, var(--card) 18%, var(--card) 20%) !important; }
+
+/* header: navy */
+header.sticky { background: var(--navy) !important; border-bottom: 0 !important; box-shadow: 0 2px 14px rgba(20,33,61,.25); }
+header .text-white, header h1 { color: #fff !important; }
+header .text-slate-200 { color: #e6edf8 !important; } header .text-slate-300 { color: #c7d3e6 !important; }
+header .text-slate-400, header .text-slate-500 { color: #9fb0cb !important; } header .text-slate-600 { color: #5d708f !important; }
+header .text-gold-400, header .text-gold-500 { color: #7ddcc0 !important; }
+header .text-emerald-400 { color: #5be0b0 !important; } header .text-amber-400 { color: #f4c76b !important; }
+header .bg-obsidian-950, header .bg-obsidian-850 { background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.12) !important; }
+header .bg-obsidian-850:hover, header button:hover { background: rgba(255,255,255,.16) !important; }
+header .border-hairline, header .bg-hairline { border-color: rgba(255,255,255,.14) !important; }
+header .bg-gold-500 { background: #12a57f !important; color: #fff !important; }
+header .text-obsidian-950 { color: #fff !important; }
+header .bg-gold-500\/15 { background: rgba(125,220,192,.16) !important; border-color: rgba(125,220,192,.4) !important; }
+header .text-red-300 { color: #ffb4b4 !important; }
+header .bg-crimson-600\/30 { background: rgba(220,38,38,.3) !important; }
+header .btn-fm-continue .text-white { color: #fff !important; }
+
+/* sidebar navy penuh tinggi (desktop) / bilah bawah (mobile) */
+.nav-btn { flex-direction: column !important; justify-content: center !important; gap: 3px !important; position: relative; border: 0 !important; border-radius: 14px !important;
+  padding: 10px 4px !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 10.5px !important; font-weight: 600 !important; color: #9fb0cb !important; background: transparent !important; white-space: normal !important; }
+.nav-btn > div { flex-direction: column; gap: 4px !important; text-align: center; line-height: 1.15; }
+.nav-btn i { font-size: 22px !important; color: #9fb0cb; }
+.nav-btn:hover { background: rgba(255,255,255,.08) !important; color: #fff !important; }
+.nav-btn.active { background: rgba(255,255,255,.14) !important; color: #fff !important; }
+.nav-btn.active i { color: #7ddcc0 !important; }
+.nav-btn > span { position: absolute; top: 3px; right: 6px; font-size: 9px !important; padding: 1px 5px !important; border-radius: 8px; background: #ef4444; color: #fff !important; }
+.nav-btn > span:not(#unread-badge) { background: rgba(255,255,255,.12) !important; color: #cfe0f6 !important; right: 4px; top: 2px; }
+aside > nav.fm-panel { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; gap: 4px; overflow: visible; }
+@media (min-width: 768px) {
+  aside { position: fixed; left: 0; top: 0; bottom: 0; width: 92px !important; background: var(--navy); z-index: 45; padding: 78px 8px 14px; box-shadow: 2px 0 14px rgba(20,33,61,.2); }
+  aside::before { content: "FM"; position: absolute; top: 14px; left: 14px; width: 64px; height: 50px; border-radius: 14px; background: linear-gradient(135deg, #14b88c, #8fc2e6); color: #14213d; font-weight: 900; font-size: 20px; display: grid; place-items: center; letter-spacing: -1px; }
+  header.sticky { margin-left: 92px; }
+  body > .flex-1 { margin-left: 92px; width: calc(100% - 92px); }
+}
+@media (max-width: 767px) {
+  aside { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; background: var(--navy); padding: 6px; }
+  aside > nav { flex-direction: row !important; }
+  .nav-btn { flex: 1; }
+  body { padding-bottom: 76px; }
+}
+
+/* status pindah ke Beranda: kartu biasa */
+#panel-status { margin-top: 0; }
+
+/* kolom lain */
+.text-gold-400.font-mono { font-weight: 700; }
+.bg-gold-500\/15 { background: rgba(18,165,127,.12); }
+.border-gold-500\/40, .border-gold-500\/50, .border-gold-500\/60 { border-color: rgba(18,165,127,.4) !important; }
+.tab-content table thead tr, .tab-content thead { background: var(--soft); }
+.divide-hairline\/70 > :not(:last-child) { border-color: var(--line2) !important; }
+.hover\:bg-obsidian-800\/60:hover, .hover\:bg-obsidian-800\/70:hover, .hover\:bg-obsidian-800\/80:hover { background: var(--hov) !important; }
+.bg-black\/80, .bg-black\/90 { background: rgba(20,33,61,.55) !important; }
+#match-modal .fm-panel { background: var(--navy) !important; }
+#match-modal .bg-obsidian-950 { background: var(--navy) !important; border-color: rgba(255,255,255,.1) !important; }
+#match-modal .text-slate-300, #match-modal .text-gold-400 { color: #cfe0f6 !important; }
+#match-modal button { background: rgba(255,255,255,.1) !important; }
+
+/* lapangan taktik: hijau pastel seperti mockup */
+.fm-pitch-grass { background-color: #4fa56e !important; box-shadow: inset 0 0 30px rgba(0,0,0,.12) !important;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 36px, rgba(0,0,0,.04) 36px 72px) !important; }
+.bg-obsidian-900\/50 { background: var(--card) !important; }
+.bg-obsidian-800.border-gold-500:not(.nav-btn) { background: var(--sel) !important; }
+header .text-slate-100 { color: #fff !important; }
+.nav-btn > span:not(#unread-badge) { display: none !important; }
+
+/* ===== tema gelap ===== */
+html[data-tema="gelap"] { --ink: #e8edf7; --navy: #0f1628; --page: #0b101d; --card: #151d2f; --line2: #26324c; --soft: #1b2540; --hov: #202c4a; --sel: #12342f; --scroll: #34456a;
+  --color-slate-100: #f1f5fb; --color-slate-200: #dbe4f2; --color-slate-300: #b6c3d8; --color-slate-400: #8d9db8; --color-slate-500: #6f819f; --color-slate-600: #53647f;
+  --color-emerald-400: #3fd9a5; --color-emerald-300: #5be0b0; --color-amber-400: #f2bf5e; --color-amber-300: #f2bf5e; --color-red-300: #ff8a8a; --color-red-400: #ff7676; --color-sky-300: #8fc2e6;
+  --color-gold-400: #5be0b0; --color-gold-500: #14b88c; }
+html[data-tema="gelap"] .fm-panel { box-shadow: 0 2px 14px rgba(0,0,0,.35); }
+html[data-tema="gelap"] .fm-pitch-grass { background-color: #2f7a4d !important; }
+html[data-tema="gelap"] .bg-black\/80, html[data-tema="gelap"] .bg-black\/90 { background: rgba(3,6,14,.78) !important; }
+html[data-tema="gelap"] .shadow-2xl { box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+html[data-tema="gelap"] aside { box-shadow: 2px 0 14px rgba(0,0,0,.4); }
+
+/* panel yang memang harus bisa di-scroll (profil pemain, modal panjang): 'overflow:hidden' di .fm-panel tadi menimpa overflow-y-auto */
+.fm-panel.overflow-y-auto, .fm-panel[class*="max-h-"] { overflow-y: auto !important; overscroll-behavior: contain; }
+
+/* layar laga memenuhi seluruh layar */
+#match-modal .fm-panel { border-radius: 0 !important; border: 0 !important; max-width: none !important; }

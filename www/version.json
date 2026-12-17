@@ -1,0 +1,12 @@
+{
+  "version": "2.3.4",
+  "build": 234,
+  "releasedAt": "2026-12-17",
+  "notes": [
+    "Animasi offside & VAR memakai pemain pixel-art asli (tanpa lingkaran bulet) dengan kamera samping siaran TV <-> zoom sorot atas serta tombol ubah sudut kamera",
+    "Saat laga berlangsung, pemain di papan formasi, tab Taktik, tab Susunan, dan daftar Pemain dapat diklik untuk membuka profil lengkap serta mengedit peran & instruksi individu",
+    "Perbaikan menu Top Skor & Top Assist: bobot OVR pemain asli (ea/awal), sinkronisasi gol lawan & race condition database pemain, filter pemain 0 gol, dan kontras tema terang/gelap",
+    "Setelah selebrasi gol selesai, seluruh pemain dan bola langsung kembali rapi ke posisi awal laga (kick-off di tengah lapangan)",
+    "Proporsi atletis ramping ~1:3.5 heroik dengan kontur tinta ganda, cel-shading 3 tingkat & 7 gaya rambut"
+  ]
+}

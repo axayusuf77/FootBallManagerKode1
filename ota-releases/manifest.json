@@ -1,0 +1,240 @@
+{
+  "latest": "2.3.4",
+  "build": 234,
+  "releasedAt": "2026-12-17",
+  "notes": [
+    "Animasi offside & VAR memakai pemain pixel-art asli (tanpa lingkaran bulet) dengan kamera samping siaran TV <-> zoom sorot atas serta tombol ubah sudut kamera",
+    "Saat laga berlangsung, pemain di papan formasi, tab Taktik, tab Susunan, dan daftar Pemain dapat diklik untuk membuka profil lengkap serta mengedit peran & instruksi individu",
+    "Perbaikan menu Top Skor & Top Assist: bobot OVR pemain asli (ea/awal), sinkronisasi gol lawan & race condition database pemain, filter pemain 0 gol, dan kontras tema terang/gelap",
+    "Setelah selebrasi gol selesai, seluruh pemain dan bola langsung kembali rapi ke posisi awal laga (kick-off di tengah lapangan)",
+    "Proporsi atletis ramping ~1:3.5 heroik dengan kontur tinta ganda, cel-shading 3 tingkat & 7 gaya rambut"
+  ],
+  "mandatory": false,
+  "zipUrl": "/ota/bundle-v2.3.4.zip",
+  "latestZipUrl": "/ota/bundle-latest.zip",
+  "sha256": "276194b34d612a628e8f21aaeef38a40e73c9fd020206f252a41da86e44532ab",
+  "sizeBytes": 450311,
+  "baseUrl": "/",
+  "files": [
+    {
+      "path": "app.js",
+      "sha256": "db4de7d477b5158dbb85cc370b6ab7ed5b3ac9d3f86688cd22620b6911313712",
+      "size": 86930
+    },
+    {
+      "path": "atmos.js",
+      "sha256": "51d6eab531f9d6c4ec303740f76ff9d9d298b9c06f66fd51b328d6334e6a25e6",
+      "size": 6081
+    },
+    {
+      "path": "choreo.js",
+      "sha256": "0f9074b42aef004986e60646c22a0e58cf1422f8c5fe4eb483459445b7cfabca",
+      "size": 129312
+    },
+    {
+      "path": "cuaca.js",
+      "sha256": "6f580337bb7e1df4e7776cabfbeafc776c3f2a01ad7436d35de3a6056b710d37",
+      "size": 1531
+    },
+    {
+      "path": "data/dunia_pemain.json",
+      "sha256": "43eaf8da0f3f05cb2a24efb246cbb3105c1cfe74563750eba3fc202bca79df3e",
+      "size": 1323269
+    },
+    {
+      "path": "data/formasi.json",
+      "sha256": "2e4c34193a6a0619f7f8c67bb843bdb561dc64c4d3d093ab25ba5acfeaab13f6",
+      "size": 689
+    },
+    {
+      "path": "data/peran.json",
+      "sha256": "5eed905d23af1de1d77902b463e56cd42f70893d672db67fd369fc6dfe7ca831",
+      "size": 16337
+    },
+    {
+      "path": "data/posisi.json",
+      "sha256": "0836303d4611788cf7a302eee5b73400712ee94fa3ac52184f9c97106965c8d2",
+      "size": 1938
+    },
+    {
+      "path": "data/simpanan.json",
+      "sha256": "5fe5777c3d839360e7d3b35eafbe8324c0e65c71f1f3540d02cbdf8bd03d945a",
+      "size": 440
+    },
+    {
+      "path": "data/skill.json",
+      "sha256": "8a706f250f3b9bf623eb0507dae7fb6b796778dbfdd7ad283cd15774fadbf27e",
+      "size": 15260
+    },
+    {
+      "path": "data/skuad.json",
+      "sha256": "0b22a46ea677fecd0f3752b8e10d37afffe28590868273b4d2d42dbc85a70131",
+      "size": 321960
+    },
+    {
+      "path": "dunia.js",
+      "sha256": "859295dd8da757e56ba6f27edd7df3fe6973df476e3044eb18834341105e63af",
+      "size": 4378
+    },
+    {
+      "path": "faces.js",
+      "sha256": "3ed09dfee6e0b1731f0e27907228a56bae6d7db170de2bb9ec16141a06411328",
+      "size": 6093
+    },
+    {
+      "path": "hub.html",
+      "sha256": "891ec3c501a6f402ea433d0b92b07b0f83a1dd64e6e0cb5bdf529944e9aae2c6",
+      "size": 112498
+    },
+    {
+      "path": "hub.js",
+      "sha256": "88d7c768b594914120511f02c1baad486a90ba5053563b4d2c78e279dab4f1b4",
+      "size": 103999
+    },
+    {
+      "path": "hub2.js",
+      "sha256": "9986b22a28ad5dfafe32f2be13881c7015a4221414a0bc9024dd13c7bc13a9fb",
+      "size": 38109
+    },
+    {
+      "path": "icons.js",
+      "sha256": "6e5e1f01b78b4dc01a6ede14d7188e1bfce61962cdb247c9fa4c0f1fa03bd96c",
+      "size": 3038
+    },
+    {
+      "path": "index.html",
+      "sha256": "dab59b622848fef9189898724353790cd96b87b98372c4baa879f4413adc60a1",
+      "size": 9074
+    },
+    {
+      "path": "js/engine/api.js",
+      "sha256": "1ce06cebd553571988a73657433f965c71d1be295ee7a13f42c43a05c3aa7cda",
+      "size": 29643
+    },
+    {
+      "path": "js/engine/ekonomi.js",
+      "sha256": "8fdcc9964e494b5e2595e86c5185d78f65c0c5ff535d821f3a0142ef62702556",
+      "size": 34591
+    },
+    {
+      "path": "js/engine/match_sim.js",
+      "sha256": "d8a0ff5672ccda30813feef789ca9295666ecb63e8ae1221c90dc251d059584c",
+      "size": 67343
+    },
+    {
+      "path": "js/engine/ota.js",
+      "sha256": "37945bfa77063df17f43f3721caec5dcd0814f63a753fc149a76e6ee92da7ea2",
+      "size": 13737
+    },
+    {
+      "path": "js/engine/prng.js",
+      "sha256": "ebb8528db9e717e77ffcef8dede1998532cb5d4db87b876803065819db42b23b",
+      "size": 2757
+    },
+    {
+      "path": "js/engine/skuad.js",
+      "sha256": "4539ba6f9d77115e252873dd3a32c06caea930387c7f289e74ec3e14088cc756",
+      "size": 27179
+    },
+    {
+      "path": "js/engine/storage.js",
+      "sha256": "cd4ed8da8ab78d24d72672d45c885a2d1ee28ed0bd3991b4f424242d531fd980",
+      "size": 4867
+    },
+    {
+      "path": "js/ota_ui.js",
+      "sha256": "38617cee06baa010bb2471102b27497cfb74ff472eded059ba1a874440511d30",
+      "size": 11376
+    },
+    {
+      "path": "karier.js",
+      "sha256": "603b237f0296ad9919dadb57f4b68e3add2b08163c0261ce1e7c97c7fba5dd37",
+      "size": 35233
+    },
+    {
+      "path": "match.html",
+      "sha256": "fe0c304b35b065a9aeb18243e86bdbf139b609f1d53c9c6d88cefc9953333b38",
+      "size": 10571
+    },
+    {
+      "path": "menu.html",
+      "sha256": "f8fd4af221c5f82b10bebc8a1e622d8f1079f7eba46ed88dd8bf38826173484d",
+      "size": 227
+    },
+    {
+      "path": "menu.js",
+      "sha256": "4c19c9971bef58fe08079e028a48e714d9a8968f3efdc3fd792b6461aecc9269",
+      "size": 7948
+    },
+    {
+      "path": "mobile.css",
+      "sha256": "2816b7000cc0d523666352c5569214cf6edb44a755132100952b8129b6285d41",
+      "size": 8841
+    },
+    {
+      "path": "pixelrig.js",
+      "sha256": "d34fb1d07c5ac6e917a61e8b9e11e2c122b9094ced5f386b553e7e8188d10c2d",
+      "size": 24905
+    },
+    {
+      "path": "settings.js",
+      "sha256": "1f4d64cdb15fa95b052d5539d3d2eb79861a7acc29de5e408ed56df069e78acc",
+      "size": 8026
+    },
+    {
+      "path": "sfx.js",
+      "sha256": "8403b71f461640502fb8836f867d1053e2c80744f74e2eb30f6ad135617a6705",
+      "size": 6271
+    },
+    {
+      "path": "skillicons.js",
+      "sha256": "55325d40410e2e7f996a6a9eb5bc386e1bdaadc6475ed5a74a4c04b2c671fe4c",
+      "size": 5727
+    },
+    {
+      "path": "sprites.js",
+      "sha256": "4c6565c605d03669562dfcd2cf860821533c66a2bdcf50570c90fb8d6ebcefb7",
+      "size": 2219
+    },
+    {
+      "path": "stage.js",
+      "sha256": "d7bf8d297d3a86c905cee10381608538ff0598861c3869daaaf1da9f8393638d",
+      "size": 60122
+    },
+    {
+      "path": "style.css",
+      "sha256": "8a5f1da9d8b1320cd36e5a833a894fec9be16d4ec5ae05d32f9106ad4fd8052a",
+      "size": 27351
+    },
+    {
+      "path": "sw.js",
+      "sha256": "bce67a9e0f392058c7416e130611f40ebcfc586c992cf965452596b57166998b",
+      "size": 968
+    },
+    {
+      "path": "tema-match.css",
+      "sha256": "e3ca583079fbed1f8d6f5c98b7010bfd3044ba6e1548d5c4704e9151e0432937",
+      "size": 5967
+    },
+    {
+      "path": "tema.css",
+      "sha256": "258b2de845214d70395e873b93ade079d87e2f87a0aad9ff42ca21aeca082474",
+      "size": 10330
+    },
+    {
+      "path": "tema.js",
+      "sha256": "65c176a157861386170347b7878a12a3f46b9d60de33127334e85726cf330bfc",
+      "size": 430
+    },
+    {
+      "path": "tw.css",
+      "sha256": "073cb93ea840b0eee49a1367cac6177b1f9088d2331c7666c5cd11cecee7c1d2",
+      "size": 44512
+    },
+    {
+      "path": "version.json",
+      "sha256": "e139adf91f38658dc63f204c48c6ee96c68e015e4034e5bab5168371e4dc41c7",
+      "size": 867
+    }
+  ]
+}

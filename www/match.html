@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Football Manager</title>
+<script>if (new URLSearchParams(location.search).get("auto") === "1") document.documentElement.classList.add("embed");</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tema-match.css">
+<link rel="stylesheet" href="mobile.css">
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("fm-tema")==="gelap"?"gelap":"terang";var _lm=localStorage.getItem("fm-layout-mode");if(_lm==="portrait"||_lm==="landscape")document.documentElement.dataset.layout=_lm;}catch(e){}</script>
+</head>
+<body>
+
+<!-- ============ LAYAR SETUP ============ -->
+<main id="setup" class="screen">
+  <div class="card setup-card">
+    <div class="brand"><span class="logo">FM</span><div><h1>Football Manager</h1><p class="mut">Prototipe simulasi pertandingan</p></div></div>
+
+    <div class="grid2">
+      <section class="side home">
+        <h2><i class="dot"></i>Garuda FC <small>tim kamu</small></h2>
+        <label>Formasi <select id="f-tuan"></select></label>
+        <label>Mentalitas <select id="m-tuan"></select></label>
+        <label>Kekuatan tim <output id="o-tuan">65</output>
+          <input type="range" id="r-tuan" min="45" max="85" value="65"></label>
+      </section>
+      <section class="side away">
+        <h2><i class="dot"></i>Merapi United <small>lawan</small></h2>
+        <label>Formasi <select id="f-tamu"></select></label>
+        <label>Mentalitas <select id="m-tamu"></select></label>
+        <label>Kekuatan tim <output id="o-tamu">65</output>
+          <input type="range" id="r-tamu" min="45" max="85" value="65"></label>
+      </section>
+    </div>
+
+    <label class="seed">Seed <span class="mut">(opsional, isi angka yang sama untuk hasil yang sama)</span>
+      <input id="seed" type="number" placeholder="kosong = acak"></label>
+    <button id="btn-mulai" class="primary big">Mulai pertandingan</button>
+    <button id="btn-susunan" class="ghost big" style="margin-top:8px">📋 Atur susunan pemain</button>
+    <button id="btn-riwayat" class="ghost big" style="margin-top:8px">📊 Skuad &amp; riwayat</button>
+    <p id="setup-err" class="err"></p>
+  </div>
+</main>
+
+<!-- ============ LAYAR PERTANDINGAN ============ -->
+<main id="match" class="screen hidden">
+  <section class="scoreboard">
+    <div class="team home"><span class="crest" id="sb-c0">?</span><div><b id="sb-n0">-</b><small id="sb-f0"></small></div></div>
+    <div class="mid">
+      <div class="score"><span id="sb-s0">0</span><em>-</em><span id="sb-s1">0</span></div>
+      <div class="clock"><span id="sb-min" class="pill">0'</span><div class="prog"><i id="sb-prog"></i></div></div>
+    </div>
+    <div class="team away"><div><b id="sb-n1">-</b><small id="sb-f1"></small></div><span class="crest" id="sb-c1">?</span></div>
+    <div class="topctl">
+      <div class="seg" id="speed"><button data-s="1">1x</button><button data-s="2" class="on">2x</button><button data-s="5">5x</button><button data-s="10">10x</button></div>
+      <button id="btn-play" class="primary">▶ Main</button>
+      <button id="btn-skip" class="ghost">⏭ Lewati</button>
+      <button id="btn-fs" class="ghost" title="Layar penuh">⛶</button>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div class="left">
+      <h3 class="card-h"><span>LAGA LANGSUNG</span><small id="sub-liga" class="mut"></small></h3>
+      <div class="pitchwrap">
+        <canvas id="pitch"></canvas>
+        <div id="board" class="board hidden"></div>
+        <div id="flash" class="flash"></div>
+        <div id="cap" class="cap"></div>
+        <div id="var" class="var hidden" title="Klik untuk menutup">
+          <div class="var-top"><div><b>VAR</b> <span id="var-title"></span></div><button type="button" id="var-cam-btn" class="var-cam-btn" title="Ganti sudut kamera VAR">🎥 Samping → Atas</button></div>
+          <canvas id="var-cv" width="960" height="540"></canvas>
+          <div id="var-res" class="var-res"></div>
+        </div>
+        <div id="pen-hud" class="pen-hud hidden"></div>
+        <div id="fulltime" class="fulltime hidden">
+          <div class="ft-card">
+            <p class="mut">Peluit akhir</p>
+            <h2 id="ft-score"></h2>
+            <p id="ft-text" class="mut"></p>
+            <div id="ft-detail" class="ft-detail"></div>
+            <div class="row-btns">
+              <button id="ft-stat" class="ghost">Lihat statistik</button>
+              <button id="ft-skuad" class="ghost">Skuad</button>
+              <button id="ft-again" class="primary">Main lagi</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="benchbar" class="benchbar hidden"></div>
+      <div class="controls opts">
+        <label class="live-m"><input type="checkbox" id="cam-follow" checked> Kamera ikut bola</label>
+        <label class="live-m"><input type="checkbox" id="replay-on" checked> Replay gol</label>
+        <label class="live-m"><input type="checkbox" id="sfx-on" checked> Suara</label>
+        <label class="live-m"><input type="checkbox" id="show-lines"> Garis offside</label>
+        <label class="live-m"><input type="checkbox" id="border-on" checked> Border pemain</label>
+        <label class="live-m">Layar HP <select id="layout-live"><option value="auto">Otomatis</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+      </div>
+      <p class="hint mut">Spasi = main/jeda. Kecepatan 1x = waktu nyata (1 menit game = 2 detik). Buka tab <b>Susunan</b> untuk mengganti pemain tim kamu (maks. 5).</p>
+    </div>
+
+    <div class="rightcol">
+      <section class="card"><h3 class="card-h"><span>KEJADIAN LANGSUNG</span></h3><div class="evwrap"><ul id="log" class="log"></ul></div></section>
+      <section class="card"><h3 class="card-h"><span>STATISTIK LANGSUNG</span></h3><div id="mini-stats"></div></section>
+      <section class="card"><h3 class="card-h"><span>AKSI CEPAT</span></h3>
+        <div class="qa"><button id="qa-taktik" class="ghost">⚙ Taktik</button><button id="qa-ganti" class="ghost">⇄ Pergantian</button><button id="qa-detail" class="ghost">📊 Detail</button></div>
+        <div id="taktik-panel" class="hidden">
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-preset="parkir">🚌 Parkir Bus</button>
+          <button type="button" class="preset-btn" data-preset="seimbang">⚖️ Seimbang</button>
+          <button type="button" class="preset-btn" data-preset="press">⚡ Gegenpress</button>
+          <button type="button" class="preset-btn" data-preset="serang">🔥 Serang Total</button>
+        </div>
+        <label class="live-m">Mentalitas <select id="m-live"></select></label>
+        <label class="live-m">Tempo <select id="t-live"><option value="1">Sangat rendah</option><option value="2">Rendah</option><option value="3">Standar</option><option value="4">Tinggi</option><option value="5">Sangat tinggi</option></select></label>
+        <label class="live-m">Garis bek <select id="g-live"><option value="1">Sangat dalam</option><option value="2">Dalam</option><option value="3">Standar</option><option value="4">Tinggi</option><option value="5">Sangat tinggi</option></select></label>
+        <label class="live-m">Arah serang <select id="fs-live"><option value="seimbang">Seimbang</option><option value="sayap">Kedua sayap</option><option value="sayap_kiri">Sayap kiri</option><option value="sayap_kanan">Sayap kanan</option><option value="tengah">Lewat tengah</option></select></label>
+        <label class="live-m">Gaya umpan <select id="gu-live"><option value="campuran">Campuran</option><option value="pendek">Pendek</option><option value="langsung">Langsung</option><option value="bola_panjang">Bola panjang</option></select></label>
+        <label class="live-m">Pressing <select id="pr-live"><option value="rendah">Rendah</option><option value="sedang">Sedang</option><option value="tinggi">Tinggi</option></select></label>
+        <label class="live-m">Target umpan <select id="tg-live"><option value="">Otomatis</option></select></label>
+        <div id="tak-roles-wrap" class="tak-roles-wrap"></div>
+        </div>
+        <div id="qa-last" class="qa-last">Menunggu peluit awal…</div>
+      </section>
+      <aside class="right detail hidden" id="detail">
+      <nav class="tabs" id="tabs">
+        <button data-t="squad" class="on">Susunan</button>
+        <button data-t="stat">Statistik</button>
+        <button data-t="pl">Pemain</button>
+        <button data-t="map">Peta</button>
+      </nav>
+      <div id="tab-log" class="tabpane hidden"></div>
+      <div id="tab-squad" class="tabpane hidden">
+        <div class="seg small" id="squad-team"><button data-i="0" class="on">Tim saya</button><button data-i="1">Lawan</button></div>
+        <div id="squad"></div>
+      </div>
+      <div id="tab-stat" class="tabpane hidden"><div id="stats"></div></div>
+      <div id="tab-pl" class="tabpane hidden">
+        <div class="seg small" id="pl-team"><button data-i="0" class="on">Tim saya</button><button data-i="1">Lawan</button></div>
+        <div id="players"></div>
+      </div>
+      <div id="tab-map" class="tabpane hidden">
+        <div class="seg small" id="map-team"><button data-i="0" class="on">Tim saya</button><button data-i="1">Lawan</button></div>
+        <div class="seg small" id="map-mode"><button data-m="heat" class="on">Peta panas</button><button data-m="pass">Peta umpan</button></div>
+        <canvas id="mapcv" width="420" height="280" style="width:100%;border-radius:8px;margin-top:8px;background:#1c5a2c"></canvas>
+        <p class="muted" id="map-note" style="font-size:12px"></p>
+      </div>
+    </aside>
+    </div>
+  </div>
+</main>
+
+<div id="modal" class="modal hidden"><div class="modal-card" id="modal-card"></div></div>
+<div id="toast" class="toast"></div>
+
+<script src="js/engine/prng.js"></script>
+<script src="js/engine/storage.js"></script>
+<script src="js/engine/match_sim.js"></script>
+<script src="js/engine/skuad.js"></script>
+<script src="js/engine/ekonomi.js"></script>
+<script src="js/engine/api.js"></script>
+<script src="cuaca.js"></script>
+<script src="skillicons.js"></script>
+<script src="faces.js"></script>
+<script src="sprites.js"></script>
+<script src="pixelrig.js"></script>
+<script src="stage.js"></script>
+<script src="atmos.js"></script>
+<script src="choreo.js"></script>
+<script src="sfx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

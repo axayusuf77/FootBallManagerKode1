@@ -1,0 +1,18 @@
+{
+  "GK": {"lini": "def", "bobot": {"refleks": 40, "penjaga_gawang": 40, "lompatan": 10, "ketenangan": 10}},
+  "CB": {"lini": "def", "bobot": {"bertahan": 40, "kekuatan": 20, "sundulan": 20, "penempatan": 10, "kecepatan": 10}},
+  "LB": {"lini": "def", "bobot": {"bertahan": 30, "kecepatan": 20, "stamina": 20, "umpan": 10, "dribel": 10, "penempatan": 10}},
+  "RB": {"lini": "def", "bobot": {"bertahan": 30, "kecepatan": 20, "stamina": 20, "umpan": 10, "dribel": 10, "penempatan": 10}},
+  "LWB": {"lini": "def", "bobot": {"kecepatan": 25, "stamina": 25, "dribel": 15, "umpan": 15, "bertahan": 15, "penempatan": 5}},
+  "RWB": {"lini": "def", "bobot": {"kecepatan": 25, "stamina": 25, "dribel": 15, "umpan": 15, "bertahan": 15, "penempatan": 5}},
+  "CDM": {"lini": "mid", "bobot": {"bertahan": 30, "umpan": 20, "stamina": 15, "kekuatan": 15, "penempatan": 10, "visi": 10}},
+  "CM": {"lini": "mid", "bobot": {"umpan": 25, "visi": 20, "stamina": 15, "kontrol_bola": 15, "dribel": 15, "bertahan": 10}},
+  "CAM": {"lini": "mid", "bobot": {"visi": 25, "umpan": 25, "dribel": 20, "kontrol_bola": 15, "tendangan": 15}},
+  "LM": {"lini": "mid", "bobot": {"umpan": 25, "stamina": 20, "kecepatan": 20, "dribel": 20, "visi": 15}},
+  "RM": {"lini": "mid", "bobot": {"umpan": 25, "stamina": 20, "kecepatan": 20, "dribel": 20, "visi": 15}},
+  "LW": {"lini": "att", "bobot": {"kecepatan": 30, "dribel": 30, "tendangan": 15, "stamina": 15, "umpan": 10}},
+  "RW": {"lini": "att", "bobot": {"kecepatan": 30, "dribel": 30, "tendangan": 15, "stamina": 15, "umpan": 10}},
+  "CF": {"lini": "att", "bobot": {"tendangan": 25, "dribel": 20, "umpan": 15, "kontrol_bola": 15, "penempatan": 15, "visi": 10}},
+  "False Nine": {"lini": "att", "bobot": {"visi": 25, "umpan": 20, "dribel": 20, "tendangan": 15, "kontrol_bola": 15, "penempatan": 5}},
+  "ST": {"lini": "att", "bobot": {"tendangan": 40, "penempatan": 20, "kecepatan": 15, "sundulan": 15, "ketenangan": 10}}
+}

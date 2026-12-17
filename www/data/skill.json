@@ -1,0 +1,937 @@
+[
+ {
+  "id": "dribel_lincah",
+  "nama": "Dribel Lincah",
+  "kelompok": "Dribel",
+  "hook": "dribel",
+  "jenis": "durasi",
+  "gk": false,
+  "efek": [
+   0.1,
+   0.169,
+   0.229,
+   0.285,
+   0.34
+  ],
+  "stat_acuan": [
+   "dribel"
+  ],
+  "stamina": 1,
+  "pemicu": 0.08,
+  "desk": "Sesekali melewati lawan dengan gocekan, makin sering di bintang tinggi."
+ },
+ {
+  "id": "long_shoot",
+  "nama": "Long Shoot",
+  "kelompok": "Tembakan",
+  "hook": "long_shoot",
+  "jenis": "instan",
+  "gk": false,
+  "efek": [
+   0.08,
+   0.11,
+   0.14,
+   0.17,
+   0.2
+  ],
+  "stat_acuan": [
+   "tendangan"
+  ],
+  "stamina": 3,
+  "pemicu": 0.7,
+  "desk": "Berani menembak dari jarak jauh dan lebih akurat."
+ },
+ {
+  "id": "penalti_taker",
+  "nama": "Penalti Taker",
+  "kelompok": "Bola Mati",
+  "hook": "penalti",
+  "jenis": "instan",
+  "gk": false,
+  "efek": [
+   0.85,
+   0.88,
+   0.91,
+   0.94,
+   0.97
+  ],
+  "stat_acuan": [
+   "tendangan",
+   "ketenangan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Eksekutor penalti: peluang gol penalti naik."
+ },
+ {
+  "id": "free_kick",
+  "nama": "Free Kick Specialist",
+  "kelompok": "Bola Mati",
+  "hook": "tbebas",
+  "jenis": "instan",
+  "gk": false,
+  "efek": [
+   0.1,
+   0.14,
+   0.18,
+   0.23,
+   0.29
+  ],
+  "stat_acuan": [
+   "tendangan",
+   "ketenangan"
+  ],
+  "stamina": 3,
+  "pemicu": 1.0,
+  "desk": "Spesialis tendangan bebas: peluang gol dari bola mati naik."
+ },
+ {
+  "id": "playmaker",
+  "nama": "Playmaker",
+  "kelompok": "Umpan",
+  "hook": "playmaker",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.08,
+   0.13,
+   0.18,
+   0.24,
+   0.3
+  ],
+  "stat_acuan": [
+   "visi",
+   "umpan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Membuka peluang untuk rekan: umpan kunci lebih sering jadi tembakan."
+ },
+ {
+  "id": "stamina_super",
+  "nama": "Stamina Super",
+  "kelompok": "Fisik",
+  "hook": "hemat",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.1,
+   0.17,
+   0.24,
+   0.31,
+   0.38
+  ],
+  "stat_acuan": [
+   "stamina"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Pasif Kondisi: aktif otomatis saat stamina ≤ 45%! Tubuh memancarkan aura kuning emas, kelelahan tertahan & tenaga pulih."
+ },
+ {
+  "id": "finesse_shot",
+  "nama": "Finesse Shot",
+  "kelompok": "Tembakan",
+  "hook": "tembak",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.03,
+   0.056,
+   0.078,
+   0.099,
+   0.12
+  ],
+  "stat_acuan": [
+   "tendangan",
+   "penempatan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Tembakan melengkung ke sudut gawang dari dalam kotak penalti: akurasi naik.",
+  "untuk": [
+   "kotak"
+  ]
+ },
+ {
+  "id": "power_shot",
+  "nama": "Power Shot",
+  "kelompok": "Tembakan",
+  "hook": "tembak",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.04,
+   0.069,
+   0.094,
+   0.117,
+   0.14
+  ],
+  "stat_acuan": [
+   "tendangan",
+   "kekuatan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Tembakan keras dari jarak jauh yang sulit dijangkau kiper.",
+  "untuk": [
+   "jauh"
+  ]
+ },
+ {
+  "id": "low_driven_shot",
+  "nama": "Low Driven Shot",
+  "kelompok": "Tembakan",
+  "hook": "tembak",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.03,
+   0.05,
+   0.068,
+   0.084,
+   0.1
+  ],
+  "stat_acuan": [
+   "tendangan",
+   "ketenangan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Tembakan mendatar cepat yang licin untuk kiper.",
+  "untuk": [
+   "kotak",
+   "jauh"
+  ]
+ },
+ {
+  "id": "chip_shot",
+  "nama": "Chip Shot",
+  "kelompok": "Tembakan",
+  "hook": "tembak",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.03,
+   0.05,
+   0.068,
+   0.084,
+   0.1
+  ],
+  "stat_acuan": [
+   "tendangan",
+   "ketenangan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Sendokan halus di atas kiper. Menghukum kiper yang terlalu maju (kiper dengan Rush Out rentan).",
+  "untuk": [
+   "kotak"
+  ]
+ },
+ {
+  "id": "acrobatic",
+  "nama": "Acrobatic",
+  "kelompok": "Tembakan",
+  "hook": "tembak",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.04,
+   0.063,
+   0.083,
+   0.102,
+   0.12
+  ],
+  "stat_acuan": [
+   "lompatan",
+   "tendangan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Tendangan salto dan voli akrobatik: peluang salto naik dan lebih akurat.",
+  "untuk": [
+   "sundul"
+  ]
+ },
+ {
+  "id": "precision_header",
+  "nama": "Precision Header",
+  "kelompok": "Tembakan",
+  "hook": "tembak",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.03,
+   0.056,
+   0.078,
+   0.099,
+   0.12
+  ],
+  "stat_acuan": [
+   "sundulan",
+   "penempatan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Sundulan terarah, lebih akurat.",
+  "untuk": [
+   "sundul"
+  ]
+ },
+ {
+  "id": "dead_ball",
+  "nama": "Dead Ball",
+  "kelompok": "Bola Mati",
+  "hook": "bolamati",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.06,
+   0.106,
+   0.146,
+   0.184,
+   0.22
+  ],
+  "stat_acuan": [
+   "tendangan",
+   "umpan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Eksekutor bola mati: tendangan bebas lebih tajam dan umpan sepak pojok lebih berbahaya."
+ },
+ {
+  "id": "incisive_pass",
+  "nama": "Incisive Pass",
+  "kelompok": "Umpan",
+  "hook": "serang",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.02,
+   0.037,
+   0.052,
+   0.066,
+   0.08
+  ],
+  "stat_acuan": [
+   "umpan",
+   "visi"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Umpan terobosan tajam yang membelah pertahanan."
+ },
+ {
+  "id": "pinged_pass",
+  "nama": "Pinged Pass",
+  "kelompok": "Umpan",
+  "hook": "serang",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.015,
+   0.029,
+   0.042,
+   0.054,
+   0.065
+  ],
+  "stat_acuan": [
+   "umpan",
+   "tendangan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Umpan keras dan cepat; serangan lebih cepat maju."
+ },
+ {
+  "id": "long_ball_pass",
+  "nama": "Long Ball Pass",
+  "kelompok": "Umpan",
+  "hook": "serang",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.015,
+   0.028,
+   0.039,
+   0.05,
+   0.06
+  ],
+  "stat_acuan": [
+   "umpan",
+   "visi"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Bola panjang langsung ke depan: serangan lebih langsung, umpan lebih sedikit per serangan."
+ },
+ {
+  "id": "whipped_pass",
+  "nama": "Whipped Pass",
+  "kelompok": "Umpan",
+  "hook": "serang",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.015,
+   0.028,
+   0.039,
+   0.05,
+   0.06
+  ],
+  "stat_acuan": [
+   "umpan",
+   "tendangan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Umpan silang melengkung: lebih banyak peluang sundulan dari sayap."
+ },
+ {
+  "id": "tiki_taka",
+  "nama": "Tiki Taka",
+  "kelompok": "Umpan",
+  "hook": "serang",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.015,
+   0.028,
+   0.039,
+   0.05,
+   0.06
+  ],
+  "stat_acuan": [
+   "umpan",
+   "kontrol_bola"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Umpan pendek beruntun: lebih banyak operan sebelum menyerang."
+ },
+ {
+  "id": "inventive",
+  "nama": "Inventive",
+  "kelompok": "Umpan",
+  "hook": "serang",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.015,
+   0.028,
+   0.039,
+   0.05,
+   0.06
+  ],
+  "stat_acuan": [
+   "visi",
+   "umpan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Kreatif membuka celah dengan umpan tak terduga."
+ },
+ {
+  "id": "first_touch",
+  "nama": "First Touch",
+  "kelompok": "Dribel",
+  "hook": "serang",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.015,
+   0.026,
+   0.036,
+   0.046,
+   0.055
+  ],
+  "stat_acuan": [
+   "kontrol_bola",
+   "dribel"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Sentuhan pertama bersih meski ditekan, serangan lebih mengalir."
+ },
+ {
+  "id": "technical",
+  "nama": "Technical",
+  "kelompok": "Dribel",
+  "hook": "serang",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.02,
+   0.034,
+   0.047,
+   0.059,
+   0.07
+  ],
+  "stat_acuan": [
+   "dribel",
+   "kontrol_bola"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Dribel teknis dengan kontrol bola dekat."
+ },
+ {
+  "id": "trickster",
+  "nama": "Trickster",
+  "kelompok": "Dribel",
+  "hook": "serang",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.02,
+   0.034,
+   0.047,
+   0.059,
+   0.07
+  ],
+  "stat_acuan": [
+   "dribel",
+   "kecepatan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Gocekan trik yang membingungkan bek."
+ },
+ {
+  "id": "rapid",
+  "nama": "Rapid",
+  "kelompok": "Dribel",
+  "hook": "serang",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.02,
+   0.034,
+   0.047,
+   0.059,
+   0.07
+  ],
+  "stat_acuan": [
+   "kecepatan",
+   "dribel"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Menggiring bola dengan kecepatan tinggi."
+ },
+ {
+  "id": "quick_step",
+  "nama": "Quick Step",
+  "kelompok": "Dribel",
+  "hook": "serang",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.015,
+   0.026,
+   0.036,
+   0.046,
+   0.055
+  ],
+  "stat_acuan": [
+   "kecepatan",
+   "dribel"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Akselerasi mendadak untuk keluar dari tekanan."
+ },
+ {
+  "id": "gamechanger",
+  "nama": "Gamechanger",
+  "kelompok": "Dribel",
+  "hook": "serang",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.02,
+   0.036,
+   0.049,
+   0.062,
+   0.075
+  ],
+  "stat_acuan": [
+   "tendangan",
+   "dribel",
+   "ketenangan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Pasif Kondisi: aktif saat tim tertinggal atau skor imbang menit > 70'. Aura emas menyala & dampak serangan berlipat."
+ },
+ {
+  "id": "intercept",
+  "nama": "Intercept",
+  "kelompok": "Bertahan",
+  "hook": "bertahan",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.02,
+   0.034,
+   0.047,
+   0.059,
+   0.07
+  ],
+  "stat_acuan": [
+   "bertahan",
+   "visi"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Membaca dan memotong umpan lawan."
+ },
+ {
+  "id": "anticipate",
+  "nama": "Anticipate",
+  "kelompok": "Bertahan",
+  "hook": "bertahan",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.02,
+   0.034,
+   0.047,
+   0.059,
+   0.07
+  ],
+  "stat_acuan": [
+   "bertahan",
+   "penempatan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Antisipasi tepat: menutup serangan sebelum berbahaya."
+ },
+ {
+  "id": "jockey",
+  "nama": "Jockey",
+  "kelompok": "Bertahan",
+  "hook": "bertahan",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.015,
+   0.028,
+   0.039,
+   0.05,
+   0.06
+  ],
+  "stat_acuan": [
+   "bertahan",
+   "kecepatan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Menahan penyerang tetap di depan tanpa menjatuhkan diri."
+ },
+ {
+  "id": "press_proven",
+  "nama": "Press Proven",
+  "kelompok": "Bertahan",
+  "hook": "bertahan",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.012,
+   0.023,
+   0.032,
+   0.041,
+   0.05
+  ],
+  "stat_acuan": [
+   "kontrol_bola",
+   "ketenangan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Tetap tenang di bawah tekanan; bertahan lebih rapat."
+ },
+ {
+  "id": "block",
+  "nama": "Block",
+  "kelompok": "Bertahan",
+  "hook": "blok",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.1,
+   0.215,
+   0.314,
+   0.409,
+   0.5
+  ],
+  "stat_acuan": [
+   "bertahan",
+   "kekuatan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Menutup jalur tembak: lebih sering memblok tembakan."
+ },
+ {
+  "id": "slide_tackle",
+  "nama": "Slide Tackle",
+  "kelompok": "Bertahan",
+  "hook": "rebut",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.1,
+   0.201,
+   0.288,
+   0.37,
+   0.45
+  ],
+  "stat_acuan": [
+   "bertahan",
+   "kecepatan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Tekel meluncur yang merebut bola sebelum penyerang menembak."
+ },
+ {
+  "id": "bruiser",
+  "nama": "Bruiser",
+  "kelompok": "Fisik",
+  "hook": "tahan",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.12,
+   0.215,
+   0.297,
+   0.375,
+   0.45
+  ],
+  "stat_acuan": [
+   "kekuatan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Sulit dijatuhkan: bola jarang direbut saat membawa bola."
+ },
+ {
+  "id": "enforcer",
+  "nama": "Enforcer",
+  "kelompok": "Fisik",
+  "hook": "tahan",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.12,
+   0.215,
+   0.297,
+   0.375,
+   0.45
+  ],
+  "stat_acuan": [
+   "kekuatan",
+   "bertahan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Fisik keras: menahan bola di bawah tekanan, bola sulit direbut."
+ },
+ {
+  "id": "aerial_fortress",
+  "nama": "Aerial Fortress",
+  "kelompok": "Fisik",
+  "hook": "udara",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.08,
+   0.143,
+   0.198,
+   0.25,
+   0.3
+  ],
+  "stat_acuan": [
+   "sundulan",
+   "lompatan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Menguasai bola udara: lebih berbahaya saat menyerang dan lebih tangguh saat bertahan."
+ },
+ {
+  "id": "relentless",
+  "nama": "Relentless",
+  "kelompok": "Fisik",
+  "hook": "hemat",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.08,
+   0.149,
+   0.209,
+   0.265,
+   0.32
+  ],
+  "stat_acuan": [
+   "stamina"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Pasif Kondisi: tak kenal lelah. Saat stamina ≤ 55%, aura kuning aktif & pengurangan stamina turun drastis."
+ },
+ {
+  "id": "long_throw",
+  "nama": "Long Throw",
+  "kelompok": "Bola Mati",
+  "hook": "lempar",
+  "jenis": "pasif",
+  "gk": false,
+  "efek": [
+   0.18,
+   0.286,
+   0.378,
+   0.466,
+   0.55
+  ],
+  "stat_acuan": [
+   "kekuatan"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Lemparan ke dalam sangat jauh. Di sepertiga akhir lapangan, lemparannya bisa jadi umpan kunci langsung ke kotak penalti."
+ },
+ {
+  "id": "far_reach",
+  "nama": "Far Reach",
+  "kelompok": "Kiper",
+  "hook": "kiper_jangkau",
+  "jenis": "pasif",
+  "gk": true,
+  "efek": [
+   0.03,
+   0.05,
+   0.068,
+   0.084,
+   0.1
+  ],
+  "stat_acuan": [
+   "refleks",
+   "penjaga_gawang"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Jangkauan tangan luas: lebih banyak penyelamatan sulit."
+ },
+ {
+  "id": "deflector",
+  "nama": "Deflector",
+  "kelompok": "Kiper",
+  "hook": "kiper_tepis",
+  "jenis": "pasif",
+  "gk": true,
+  "efek": [
+   0.03,
+   0.047,
+   0.062,
+   0.076,
+   0.09
+  ],
+  "stat_acuan": [
+   "refleks",
+   "penjaga_gawang"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Menepis bola menjauh dari gawang saat penyelamatan."
+ },
+ {
+  "id": "cross_claimer",
+  "nama": "Cross Claimer",
+  "kelompok": "Kiper",
+  "hook": "kiper_silang",
+  "jenis": "pasif",
+  "gk": true,
+  "efek": [
+   0.06,
+   0.106,
+   0.146,
+   0.184,
+   0.22
+  ],
+  "stat_acuan": [
+   "penjaga_gawang"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Menang atas umpan silang dan sepak pojok: sundulan lawan lebih sering gagal."
+ },
+ {
+  "id": "rush_out",
+  "nama": "Rush Out",
+  "kelompok": "Kiper",
+  "hook": "kiper_keluar",
+  "jenis": "pasif",
+  "gk": true,
+  "efek": [
+   0.1,
+   0.175,
+   0.239,
+   0.301,
+   0.36
+  ],
+  "stat_acuan": [
+   "refleks",
+   "penjaga_gawang"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Kiper berani maju: menyergap bola, memotong umpan terobosan, dan menutup ruang tembak penyerang. Rentan terhadap sendokan (Chip Shot)."
+ },
+ {
+  "id": "far_throw",
+  "nama": "Far Throw",
+  "kelompok": "Kiper",
+  "hook": "kiper_lempar",
+  "jenis": "pasif",
+  "gk": true,
+  "efek": [
+   0.08,
+   0.143,
+   0.198,
+   0.25,
+   0.3
+  ],
+  "stat_acuan": [
+   "penjaga_gawang"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Lemparan jauh kiper: serangan balik lebih cepat sampai ke depan."
+ },
+ {
+  "id": "footwork",
+  "nama": "Footwork",
+  "kelompok": "Kiper",
+  "hook": "kiper_kaki",
+  "jenis": "pasif",
+  "gk": true,
+  "efek": [
+   0.02,
+   0.034,
+   0.047,
+   0.059,
+   0.07
+  ],
+  "stat_acuan": [
+   "penjaga_gawang"
+  ],
+  "stamina": 0,
+  "pemicu": 1.0,
+  "desk": "Kaki kiper bagus: distribusi bola lebih rapi dan akurat."
+ }
+]
