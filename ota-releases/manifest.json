@@ -10,11 +10,11 @@
     "Proporsi atletis ramping ~1:3.5 heroik dengan kontur tinta ganda, cel-shading 3 tingkat & 7 gaya rambut"
   ],
   "mandatory": false,
-  "zipUrl": "/ota/bundle-v2.3.4.zip",
-  "latestZipUrl": "/ota/bundle-latest.zip",
-  "sha256": "276194b34d612a628e8f21aaeef38a40e73c9fd020206f252a41da86e44532ab",
-  "sizeBytes": 450311,
-  "baseUrl": "/",
+  "zipUrl": "bundle-v2.3.4.zip",
+  "latestZipUrl": "bundle-latest.zip",
+  "sha256": "7d77e279b509b94cd1be9fbbef55f8140f403a6534a600401e0146d89f16c5f8",
+  "sizeBytes": 450944,
+  "baseUrl": "../www/",
   "files": [
     {
       "path": "app.js",
@@ -123,8 +123,8 @@
     },
     {
       "path": "js/engine/ota.js",
-      "sha256": "37945bfa77063df17f43f3721caec5dcd0814f63a753fc149a76e6ee92da7ea2",
-      "size": 13737
+      "sha256": "c82e5612005b4bc30792403bb97c6fd3cd3051d50b3a3d4696fef6ad7b14ed93",
+      "size": 14610
     },
     {
       "path": "js/engine/prng.js",
@@ -143,8 +143,8 @@
     },
     {
       "path": "js/ota_ui.js",
-      "sha256": "38617cee06baa010bb2471102b27497cfb74ff472eded059ba1a874440511d30",
-      "size": 11376
+      "sha256": "54a22a615bd7889dc0eb580cd310ffa3aa26a7f003e0dc97051c83e931bfddf8",
+      "size": 11720
     },
     {
       "path": "karier.js",

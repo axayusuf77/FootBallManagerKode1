@@ -77,10 +77,11 @@
         <div style="background:#1e293b;border:1px solid #334155;border-radius:6px;padding:10px;margin-bottom:12px">
           <label style="display:block;font-size:10px;text-transform:uppercase;color:#94a3b8;margin-bottom:5px">URL Manifest Server Update OTA</label>
           <div style="display:flex;gap:6px">
-            <input id="ota-url" type="text" value="${esc(st.manifestUrl)}" placeholder="http://192.168.1.x:8000/ota/manifest.json" style="flex:1;background:#020617;border:1px solid #334155;border-radius:5px;color:#f8fafc;padding:7px 9px;font-size:12px;font-family:monospace">
+            <input id="ota-url" type="text" value="${esc(st.manifestUrl)}" placeholder="${esc(global.OTA.DEFAULT_MANIFEST_URL)}" style="flex:1;background:#020617;border:1px solid #334155;border-radius:5px;color:#f8fafc;padding:7px 9px;font-size:12px;font-family:monospace">
             <button id="ota-save-url" style="background:#334155;border:0;border-radius:5px;color:#fff;padding:0 11px;font-size:11px;font-weight:700;cursor:pointer">Simpan</button>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <button type="button" class="ota-preset" data-u="${esc(global.OTA.DEFAULT_MANIFEST_URL)}" style="background:#0f172a;border:1px solid #334155;border-radius:4px;color:#cbd5e1;padding:3px 7px;font-size:10px;cursor:pointer">GitHub (Resmi)</button>
             <button type="button" class="ota-preset" data-u="/ota/manifest.json" style="background:#0f172a;border:1px solid #334155;border-radius:4px;color:#cbd5e1;padding:3px 7px;font-size:10px;cursor:pointer">Server Lokal (/ota)</button>
             <button type="button" class="ota-preset" data-u="http://10.0.2.2:8000/ota/manifest.json" style="background:#0f172a;border:1px solid #334155;border-radius:4px;color:#cbd5e1;padding:3px 7px;font-size:10px;cursor:pointer">Emulator (10.0.2.2:8000)</button>
           </div>
@@ -186,6 +187,7 @@
     const unsub = global.OTA.subscribe(() => render());
     m._unsub = unsub;
     render();
+    m.querySelector("#ota-check").click(); // langsung cek GitHub saat menu Update dibuka
   }
 
   function closeModal() {

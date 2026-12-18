@@ -1,8 +1,21 @@
 (function (global) {
   "use strict";
 
+  // ===== SUMBER UPDATE (ubah di sini bila repo/branch pindah) =====
+  const GITHUB_REPO = "axayusuf77/FootBallManagerKode1";
+  const GITHUB_BRANCH = "main";
+  const DEFAULT_MANIFEST_URL = `https://raw.githubusercontent.com/${GITHUB_REPO}/${GITHUB_BRANCH}/ota-releases/manifest.json`;
+  // ================================================================
+
+  const MIME = {
+    html: "text/html; charset=utf-8",
+    js: "text/javascript; charset=utf-8",
+    css: "text/css; charset=utf-8",
+    json: "application/json; charset=utf-8",
+  };
+
   const KEYS = {
-    manifestUrl: "fm-ota-manifest-url",
+    manifestUrl: "fm-ota-manifest-url-v2", // v2: abaikan URL server lokal lama yang tersimpan
     activeVersion: "fm-ota-active-version",
     fileHashes: "fm-ota-file-hashes",
     history: "fm-ota-history",
@@ -73,29 +86,13 @@
     }
   }
 
-  function defaultManifestUrl() {
-    try {
-      const proto = global.location && global.location.protocol;
-      if (proto === "http:" || proto === "https:") {
-        const host = global.location.hostname || "";
-        // Di Capacitor Android, scheme default juga https://localhost -> tidak punya /ota/manifest.json lokal
-        if (global.Capacitor && typeof global.Capacitor.isNativePlatform === "function" && global.Capacitor.isNativePlatform()) {
-          return "http://10.0.2.2:8000/ota/manifest.json";
-        }
-        if (host && host !== "localhost") return "/ota/manifest.json";
-        return "/ota/manifest.json";
-      }
-    } catch (_) {}
-    return "http://10.0.2.2:8000/ota/manifest.json";
-  }
-
   function getManifestUrl() {
-    return lsGet(KEYS.manifestUrl, "") || defaultManifestUrl();
+    return lsGet(KEYS.manifestUrl, "") || DEFAULT_MANIFEST_URL;
   }
 
   function setManifestUrl(url) {
     const clean = String(url || "").trim();
-    if (!clean) { lsDel(KEYS.manifestUrl); return defaultManifestUrl(); }
+    if (!clean || clean === DEFAULT_MANIFEST_URL) { lsDel(KEYS.manifestUrl); return DEFAULT_MANIFEST_URL; }
     lsSet(KEYS.manifestUrl, clean);
     return clean;
   }
@@ -141,7 +138,8 @@
       } catch (_) {}
     }
 
-    const webActive = lsGet(KEYS.activeVersion, "");
+    // Di native, version.json milik bundle yang sedang berjalan adalah acuan (bukan localStorage).
+    const webActive = isNativeCapacitor() ? "" : lsGet(KEYS.activeVersion, "");
     state.activeVersion = webActive || state.embeddedVersion;
 
     // 2. Native CapacitorUpdater: wajib notifyAppReady() agar tidak rollback otomatis
@@ -154,9 +152,9 @@
       try {
         if (typeof plugin.current === "function") {
           const cur = await plugin.current();
-          if (cur && cur.bundle && cur.bundle.versionName && cur.bundle.versionName !== "builtin") {
-            state.activeVersion = cur.bundle.versionName;
-          }
+          const b = cur && cur.bundle;
+          const name = b && b.id !== "builtin" ? (b.versionName || b.version) : "";
+          if (name && name !== "builtin") state.activeVersion = name;
         }
       } catch (_) {}
       try {
@@ -218,6 +216,7 @@
         mandatory: !!m.mandatory,
         hasUpdate,
         resolvedZipUrl,
+        sha256: m.sha256 || "",
         sizeBytes: m.sizeBytes || 0,
         files: rawFiles,
         changedCount: changedFiles.length || rawFiles.length,
@@ -253,14 +252,15 @@
         const bundle = await plugin.download({
           url: info.resolvedZipUrl,
           version: info.latestVersion,
+          ...(info.sha256 ? { checksum: info.sha256 } : {}),
         });
         report(85);
+        // set() langsung memuat ulang app, jadi riwayat dicatat sebelumnya
+        pushHistory({ version: info.latestVersion, mode: "native", notes: info.notes });
         await plugin.set(bundle);
         report(100);
-        lsSet(KEYS.activeVersion, info.latestVersion);
         state.activeVersion = info.latestVersion;
         if (info.build) state.build = info.build;
-        pushHistory({ version: info.latestVersion, mode: "native", notes: info.notes });
         emit();
         return { ok: true, applied: true, version: info.latestVersion, mode: "native-capacitor" };
       }
@@ -279,19 +279,27 @@
       if (typeof global.caches !== "undefined") {
         const cache = await global.caches.open(KEYS.overlayCache);
         const total = Math.max(1, toDownload.length);
+        const staged = []; // disimpan ke cache hanya bila semua file berhasil diunduh
         for (let i = 0; i < toDownload.length; i++) {
           const entry = toDownload[i];
           const rel = entry.path.replace(/^\/+/, "");
           const fileUrl = resolveUrl(rel, info.baseUrl);
           const sep = fileUrl.includes("?") ? "&" : "?";
           const resp = await global.fetch(fileUrl + sep + "_ota=" + encodeURIComponent(info.latestVersion), { cache: "no-store" });
-          if (resp && resp.ok) {
-            await cache.put(new global.Request(fileUrl), resp.clone());
-            if (entry.sha256) nextHashes[entry.path] = entry.sha256;
-            fetchedCount++;
-          }
+          if (!resp || !resp.ok) throw new Error(`Gagal mengunduh ${rel}`);
+          // Simpan dengan alamat lokal game agar Service Worker bisa menyajikannya.
+          // Content-Type diset ulang karena GitHub Raw mengirim text/plain.
+          const localUrl = new URL(rel, global.location.href || global.location.origin + "/").toString();
+          const type = MIME[rel.split(".").pop()];
+          const copy = type && global.Response && resp.blob
+            ? new global.Response(await resp.blob(), { headers: { "Content-Type": type } })
+            : resp.clone();
+          staged.push([localUrl, copy]);
+          if (entry.sha256) nextHashes[entry.path] = entry.sha256;
+          fetchedCount++;
           report(5 + ((i + 1) / total) * 90);
         }
+        for (const [url, copy] of staged) await cache.put(new global.Request(url), copy);
       } else {
         for (let i = 0; i < Math.min(toDownload.length, 5); i++) {
           const fileUrl = resolveUrl(toDownload[i].path.replace(/^\/+/, ""), info.baseUrl);
@@ -352,6 +360,7 @@
   }
 
   const OTA = {
+    DEFAULT_MANIFEST_URL,
     init,
     compareSemver,
     getManifestUrl,

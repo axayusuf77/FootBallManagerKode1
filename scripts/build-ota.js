@@ -14,6 +14,11 @@ const path = require("path");
 const zlib = require("zlib");
 const crypto = require("crypto");
 
+// ===== LOKASI RILIS (relatif terhadap manifest.json, jadi berlaku di GitHub Raw maupun server lokal) =====
+// Repo & branch GitHub diatur di bagian atas www/js/engine/ota.js
+const ZIP_BASE_URL = "";          // ZIP satu folder dengan manifest.json (ota-releases/)
+const WWW_BASE_URL = "../www/";   // file lepas untuk update mode Web/PWA
+
 const ROOT = path.resolve(__dirname, "..");
 const WWW = path.join(ROOT, "www");
 const OUT_DIR = path.join(ROOT, "ota-releases");
@@ -192,11 +197,11 @@ function buildOta(opts = {}) {
     releasedAt: verObj.releasedAt,
     notes: verObj.notes || [],
     mandatory: false,
-    zipUrl: `/ota/${verZipName}`,
-    latestZipUrl: "/ota/bundle-latest.zip",
+    zipUrl: `${ZIP_BASE_URL}${verZipName}`,
+    latestZipUrl: `${ZIP_BASE_URL}bundle-latest.zip`,
     sha256: zipSha,
     sizeBytes: zipBuf.length,
-    baseUrl: "/",
+    baseUrl: WWW_BASE_URL,
     files: manifestFiles,
   };
   const manifestPath = path.join(OUT_DIR, "manifest.json");

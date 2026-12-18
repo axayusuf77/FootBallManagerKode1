@@ -126,6 +126,8 @@ function createServer() {
       return;
     }
 
+    // manifest.json menunjuk file web lewat "../www/" (struktur repo GitHub)
+    if (clean.startsWith("/www/")) clean = clean.slice("/www".length);
     if (clean === "/") clean = "/index.html";
     const filePath = path.resolve(WWW, clean.replace(/^\/+/, ""));
     if (!filePath.startsWith(WWW + path.sep) && filePath !== WWW) {
