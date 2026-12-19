@@ -1,6 +1,6 @@
 {
   "name": "pixel-pitch-manager",
-  "version": "2.3.6",
+  "version": "2.3.7",
   "description": "Pixel Pitch Manager — Football Manager Game (JavaScript + Capacitor Android + OTA)",
   "main": "server.js",
   "scripts": {

@@ -26,12 +26,37 @@ const KEL_GLYPH = {
   Fisik: '<path d="M6 8h12M5 12h14M7 16h10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
   Kiper: '<path d="M5 18 L5 10 C5 7 8 6 9 8 L9 6 C9 4 12 4 12 6 L12 5 C12 3 15 3 15 5 L15 7 C17 6 19 7 19 9 L19 14 C19 17 16 20 12 20 C8 20 5 18 5 18Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
 };
+// Tier badge: bintang 1 = perunggu, 2 = perak, 3 ke atas = emas (angka di pelat menunjukkan bintang aslinya)
+const TIER = { 1: ["#cd7f45", "#8a4b1f"], 2: ["#cbd5e1", "#64748b"], 3: ["#f5c542", "#a16207"] };
 function skillIcon(id, size, level) {
   const kel = SKILL_KEL[id], c = SKILL_WARNA[id] || KEL_WARNA[kel] || "#94a3b8", on = level !== 0, s = size || 28;
   const glyph = SKILL_GLYPH[id] || KEL_GLYPH[kel] || "";
-  const pips = level ? `<g>${[1, 2, 3, 4, 5].map((i) => `<circle cx="${8 + (i - 1) * 4}" cy="29.2" r="1.25" fill="${i <= level ? "#facc15" : "#475569"}"/>`).join("")}</g>` : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 ${level ? 32 : 28}" width="${s}" height="${Math.round(s * (level ? 1 : 0.875))}" role="img" aria-label="${id}" style="flex:none">
-  <circle cx="16" cy="14" r="13" fill="${on ? c + "26" : "#1e293b"}" stroke="${on ? c : "#475569"}" stroke-width="1.6"/>
-  <g transform="translate(6 4) scale(.83)" style="color:${on ? c : "#64748b"}">${glyph}</g>${pips}</svg>`;
+  const [terang, gelap] = !on ? ["#64748b", "#475569"] : level ? TIER[Math.min(level, 3)] : [c, c];
+  const pelat = level && s >= 22 ? `<rect x="9.5" y="24.5" width="13" height="9" rx="2.5" fill="${terang}" stroke="#0f172a" stroke-width="1"/><text x="16" y="31.6" font-size="7.6" font-weight="800" font-family="system-ui,sans-serif" text-anchor="middle" fill="#0f172a">${level}</text>` : "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 34" width="${s}" height="${Math.round(s * 34 / 32)}" role="img" aria-label="${id}" style="flex:none">
+  <path d="M16 1 29 6v12c0 7-5.500 11.500-13 14C8.500 29.500 3 25 3 18V6Z" fill="${terang}" stroke="${gelap}" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M16 4.600 25.800 8.400v9.600c0 5-3.900 8.500-9.800 10.600C10.100 26.500 6.200 23 6.200 18V8.400Z" fill="${on ? "#111a2e" : "#1e293b"}"/>
+  <g transform="translate(7.400 6.400) scale(.72)" style="color:${on ? c : "#64748b"}">${glyph}</g>${pelat}</svg>`;
 }
+// Penjelasan singkat: [efek, syarat]. Angka diambil dari data/skill.json sesuai bintang.
+const SKILL_INFO = {
+  dribel_lincah: ["Daya dribel +"], long_shoot: ["Peluang gol jarak jauh "], penalti_taker: ["Peluang gol penalti "], free_kick: ["Peluang gol tendangan bebas "],
+  playmaker: ["Umpan kunci +"], stamina_super: ["Hemat stamina ", "aktif ≤45%"], finesse_shot: ["Tembakan kotak penalti +"], power_shot: ["Tembakan jauh +"],
+  low_driven_shot: ["Tembakan mendatar +"], chip_shot: ["Chip lewati kiper +"], acrobatic: ["Salto & voli +"], precision_header: ["Akurasi sundulan +"],
+  dead_ball: ["Bola mati +"], incisive_pass: ["Serangan +", "umpan terobosan"], pinged_pass: ["Serangan +", "umpan cepat"], long_ball_pass: ["Serangan +", "bola panjang"],
+  whipped_pass: ["Serangan +", "umpan silang"], tiki_taka: ["Serangan +", "umpan pendek"], inventive: ["Serangan +", "kreasi"], first_touch: ["Serangan +", "kontrol bola"],
+  technical: ["Serangan +", "teknik"], trickster: ["Serangan +", "gocekan"], rapid: ["Serangan +", "lari cepat"], quick_step: ["Serangan +", "akselerasi"],
+  gamechanger: ["Serangan +", "saat tertinggal / imbang 70'+"], intercept: ["Potong umpan +"], anticipate: ["Antisipasi +"], jockey: ["Bertahan +"],
+  press_proven: ["Tahan tekanan +"], block: ["Blok tembakan +"], slide_tackle: ["Rebut bola +"], bruiser: ["Tahan bola +"], enforcer: ["Duel fisik +"],
+  aerial_fortress: ["Duel udara +"], relentless: ["Hemat stamina ", "aktif ≤55%"], long_throw: ["Lemparan jauh +"], far_reach: ["Jangkauan kiper +"],
+  deflector: ["Tepis bola +"], cross_claimer: ["Potong umpan silang +"], rush_out: ["Sergap bola +"], far_throw: ["Lemparan serang balik +"], footwork: ["Distribusi kiper +"],
+};
+const SKILL_EFEK = {};
+function skillRingkas(id, level) {
+  const info = SKILL_INFO[id], e = (SKILL_EFEK[id] || [])[(level || 1) - 1];
+  if (!info || e == null) return "";
+  return info[0] + Math.round(e * 1000) / 10 + "%" + (info[1] ? " • " + info[1] : "");
+}
+fetch("data/skill.json").then((r) => r.json()).then((d) => d.forEach((k) => (SKILL_EFEK[k.id] = k.efek))).catch(() => {});
+window.skillRingkas = skillRingkas;
 window.skillIcon = skillIcon;

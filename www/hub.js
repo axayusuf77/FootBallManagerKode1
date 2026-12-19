@@ -93,7 +93,7 @@ window.renderSquadTable = function (filter) {
     return `<tr onclick="openPlayerModal('${H(p.nama).replace(/'/g, "")}')" class="hover:bg-obsidian-800/80 transition cursor-pointer group">
       <td class="py-2 px-3 font-mono text-slate-400">${p.no}</td>
       <td class="py-2 px-3"><span class="px-1.5 py-0.5 font-mono text-[10px] font-bold border rounded-[2px] ${badge[p.grup]}">${p.grup}</span></td>
-      <td class="py-1.5 px-3 font-bold text-white group-hover:text-gold-400 transition"><span class="inline-flex items-center gap-2">${faceSVG(p.nama, p.negara, p.umur, { size: 26, round: true })}<span>${H(p.nama)}</span>${kodeBadge(p.negara)}${(p.skill || []).map((k) => skillIcon(k.id, 16)).join("")}</span></td>
+      <td class="py-1.5 px-3 font-bold text-white group-hover:text-gold-400 transition"><span class="inline-flex items-center gap-2">${faceSVG(p.nama, p.negara, p.umur, { size: 26, round: true })}<span>${H(p.nama)}</span>${kodeBadge(p.negara)}${(p.skill || []).map((k) => skillIcon(k.id, 18, k.level)).join("")}</span></td>
       <td class="py-2 px-3 text-slate-400 text-[11px]">${H(p.pos)}</td>
       <td class="py-2 px-3 text-center font-mono text-slate-300">${p.umur}</td>
       <td class="py-2 px-3 text-center"><span class="inline-flex items-center gap-1 font-mono text-[11px] ${kc}"><i class="ph-fill ph-heart"></i> ${p.kondisi}%</span></td>
@@ -136,7 +136,7 @@ function profilExtra(p) {
     const turun = k.level < k.level_dasar ? ` <span class="text-amber-400 text-[10px]">(statistik baru cukup untuk ★${k.level})</span>` : "";
     const xpBar = k.butuh ? `<div class="mt-1 flex items-center gap-2"><div class="h-1.5 w-24 bg-obsidian-800 rounded-full overflow-hidden"><div class="h-full bg-gold-500" style="width:${Math.min(100, Math.round((k.xp / k.butuh) * 100))}%"></div></div><span class="font-mono text-[10px] text-slate-400">XP ${k.xp}/${k.butuh} • ★${k.level_dasar + 1} butuh stat ${k.ambang} (kini ${k.nilai})</span></div>` : `<div class="mt-1 font-mono text-[10px] text-gold-400">Bintang maksimal</div>`;
     return `<div class="px-2.5 py-2 bg-obsidian-950 border border-hairline rounded-[2px]"><div class="flex items-center justify-between gap-2"><span class="text-xs font-bold text-white inline-flex items-center gap-2">${skillIcon(k.id, 30, k.level)}${H(k.nama)}</span>
-      <span class="font-mono text-[11px] text-gold-400" title="${JENIS[k.jenis] || ""}">${bintang(k.level_dasar)}</span></div><div class="text-[11px] text-slate-400 mt-0.5">${H(k.desk)}${turun}</div>${xpBar}</div>`;
+      <span class="font-mono text-[11px] text-gold-400" title="${JENIS[k.jenis] || ""}">${bintang(k.level_dasar)}</span></div><div class="text-[11px] text-slate-400 mt-0.5" title="${H(k.desk)}">${H(skillRingkas(k.id, k.level))}${turun}</div>${xpBar}</div>`;
   }).join("") : `<div class="text-[11px] text-slate-500">Belum punya skill khusus.</div>`;
   const akr = Object.entries(p.akrab || {}).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="px-1.5 py-0.5 bg-obsidian-950 border border-hairline font-mono text-[10px] text-slate-300">${H(k)} ${Math.round(v)}%</span>`).join(" ");
   const acc = (a, b) => (b ? Math.round((a / b) * 100) + "%" : "–");
@@ -153,7 +153,7 @@ function profilExtra(p) {
       <select id="skill-pick" class="bg-obsidian-950 border border-hairline text-xs text-slate-200 px-2 py-1.5 rounded-[2px] max-w-full">${opsi}</select>
       <button id="skill-go" ${p.bisa_latih ? "" : "disabled"} class="px-3 py-1.5 bg-pitch-600 hover:bg-pitch-500 disabled:opacity-40 text-white font-display text-sm font-bold uppercase tracking-wider rounded-[2px]">Latih</button>
       <span class="text-[10px] text-slate-500">${p.bisa_latih ? "1 sesi per pemain per laga (+1 XP, biaya €100.000 × bintang berikutnya). Skill juga berkembang sendiri lewat jam terbang." : "Sudah berlatih. Main satu laga dulu."}</span></div>`;
-  const semua = kat.map((k) => { const cur = cari(k.id).level_dasar || 0; return `<button type="button" data-sk="${k.id}" class="flex flex-col items-center gap-0.5 w-16 text-center hover:opacity-80" title="${H(k.nama)} — ${H(k.desk)}">${skillIcon(k.id, 34, cur)}<span class="text-[9px] leading-tight text-slate-400">${H(k.nama)}</span></button>`; }).join("");
+  const semua = kat.map((k) => { const cur = cari(k.id).level_dasar || 0; return `<button type="button" data-sk="${k.id}" class="flex flex-col items-center gap-0.5 w-16 text-center hover:opacity-80" title="${H(k.nama)} — ${H(skillRingkas(k.id, cur || 1))}">${skillIcon(k.id, 34, cur)}<span class="text-[9px] leading-tight text-slate-400">${H(k.nama)}</span></button>`; }).join("");
   ex.innerHTML = sec("Kontrak &amp; Status", `<div class="bg-obsidian-950 border border-hairline rounded-[2px] p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
       <div>${p.pinjaman
         ? `<span class="text-sky-300 font-bold">Pemain Pinjaman dari ${H(p.pinjaman.asal_klub)}</span><div class="text-[11px] text-slate-400">Opsi tebus permanen: ${EUR(p.pinjaman.opsi_beli || p.nilai)}</div>`
@@ -474,7 +474,7 @@ window.triggerMatchModal = function () {
     fo: HUB.lawan.formasi, mo: HUB.lawan.mental, tp: String(HUB.tempo || 4), gl: String(HUB.defline || 4),
     fs: String(HUB.fokus_serang || tak.fokus_serang || "seimbang"), gu: String(HUB.gaya_umpan || tak.gaya_umpan || "campuran"), pr: String(HUB.pressing || tak.pressing || "sedang"), tg: String(HUB.target_pemain || tak.target_pemain || ""),
     ek_pen: ek.penalti || "", ek_fk: ek.bebas || "", ek_ck: ek.sudut || "",
-    tpo: String(HUB.lawan.tempo || 3), glo: String(HUB.lawan.garis || 3), rt: String(HUB.lawan.rt || Math.round(Math.min(85, rata + 2))) });
+    tpo: String(HUB.lawan.tempo || 3), glo: String(HUB.lawan.garis || 3), k0: (leagueTable.find((t) => t.isUser) || {}).code || "", k1: HUB.lawan.kode || "", rt: String(HUB.lawan.rt || Math.round(Math.min(85, rata + 2))) });
   HUB.selesai = false;
   $h("match-frame").src = "match.html?" + q.toString();
   const m = $h("match-modal"); m.classList.remove("hidden"); m.classList.add("flex");

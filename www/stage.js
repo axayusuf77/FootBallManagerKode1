@@ -25,7 +25,7 @@ ST.targetS = function (src) {
   if (ST.replay) { const r = ST.replay, z = r.frames ? r.i / r.frames.length : 0; const yawK = Math.abs(ST.yaw) / (Math.PI / 2); return Math.min(18, ST.cw / (44 + 22 * yawK)) * (1 + 0.45 * Math.max(0, Math.min(1, (z - 0.5) / 0.35)) * (1 - 0.35 * yawK)); }   // mendekat menuju momen gol
   const o = src && src.offsideAt;
   if (o && src.time - o.t < 2.6) return Math.max(fit * 2.0, Math.min(22, ST.cw / 28));
-  return ST.follow ? Math.max(fit * 1.35, Math.min(14, ST.cw / 56)) : fit;   // kamera sedikit lebih lebar: ruang antar pemain terlihat lega
+  return ST.follow ? Math.max(fit * 1.35, Math.min(14, ST.cw / 56), Math.min(9, ST.chh / 76)) : fit;   // kamera sedikit lebih lebar: ruang antar pemain terlihat lega
 };
 const PY = () => ST.chh * 0.56;                             // baris layar tempat y = cam.y berada
 ST.proj = function (x, y, h) {

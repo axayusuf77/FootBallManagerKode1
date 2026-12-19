@@ -1,8 +1,8 @@
 {
-  "version": "2.3.6",
-  "build": 236,
+  "version": "2.3.7",
+  "build": 237,
   "releasedAt": "2026-12-19",
   "notes": [
-    "Layar ringkasan pasca-laga baru: linimasa, statistik, rating pemain, dan MOTM"
+    "Perbaikan tampilan HP, gameplay match, dan UI"
   ]
 }

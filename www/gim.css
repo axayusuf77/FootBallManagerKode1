@@ -1,0 +1,181 @@
+/* Lapisan UI gim: tipografi, permukaan kartu, navigasi HP, dan HUD pertandingan.
+   Dimuat paling akhir supaya menang atas tema.css / tema-match.css. */
+:root {
+  /* Rajdhani/Oswald dipakai bila terpasang; di Android jatuh ke Roboto Condensed bawaan (tanpa unduhan) */
+  --f-judul: "Rajdhani", "Oswald", "Barlow Condensed", "Roboto Condensed", sans-serif-condensed, "Arial Narrow", system-ui, sans-serif;
+  --f-teks: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --dok: 58px;
+}
+
+/* ---------- tipografi ---------- */
+html body { font-family: var(--f-teks); }
+html body .font-display, html body h1, html body h2, html body h3, html body .score, html body .rt,
+html body .card-h, html body .pill, html body .nav-btn, html body .dock-btn, html body table td:last-child {
+  font-family: var(--f-judul); font-variant-numeric: tabular-nums;
+}
+html body .font-display { letter-spacing: .02em; font-weight: 700; }
+
+/* ---------- permukaan: bayangan & kontras, bukan garis kotak ---------- */
+html body .fm-panel { border-color: transparent !important; border-radius: 14px !important; }
+html body .fm-panel-header { border-bottom-color: color-mix(in srgb, var(--line2, #283244) 55%, transparent) !important; }
+html body .tab-content .bg-obsidian-950.border, html body .tab-content .bg-obsidian-850.border { border-color: transparent; }
+html body .left, html body .card { border-color: transparent; }
+
+/* ---------- elemen HUD (hanya tampil di HP) ---------- */
+#hdr-sub, .hud-btn, .sheet-h { display: none; }
+#menu-lain { display: none; }
+
+/* ====================================================== HUB DI HP */
+@media (max-width: 767px) {
+  html body { padding-bottom: calc(var(--dok) + 64px + var(--sab, 0px)); }
+  html:has(#hub-main-wrap) body { padding-bottom: calc(var(--dok) + 64px + var(--sab, 0px)) !important; }
+  html body #hub-main-wrap { padding-bottom: .6rem; }
+
+  /* header satu baris: klub | dana */
+  html body > header.sticky { padding: 8px 10px !important; margin-left: 0; }
+  body > header.sticky > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px !important; }
+  body > header.sticky > div > div:first-child { min-width: 0; gap: 8px; flex-wrap: nowrap; }
+  body > header.sticky > div > div:first-child > div:first-child { width: 38px; height: 38px; }
+  body > header.sticky > div > div:first-child > div:last-child { min-width: 0; flex: 1; }
+  body > header.sticky > div > div:first-child > div:last-child > div:first-child { margin: 0; }
+  body > header.sticky > div > div:first-child > div:last-child > div:not(:first-child):not(#hdr-sub) { display: none; }
+  #club-title { font-size: 18px !important; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #liga-badge { display: none; }
+  #hdr-sub { display: block; font: 600 11.5px var(--f-teks); color: #9fb0cb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  body > header.sticky > div > div:nth-child(2) { display: flex !important; }
+  body > header.sticky > div > div:nth-child(2) > div:first-child { display: none; }
+  body > header.sticky > div > div:nth-child(2) > div:last-child { padding: 3px 10px; gap: 0; text-align: right; border-radius: 10px !important; }
+  body > header.sticky > div > div:nth-child(2) > div:last-child > div:not(:first-child) { display: none; }
+  body > header.sticky > div > div:nth-child(2) > div:last-child > div:first-child > div:first-child { font-size: 0; line-height: 0; }
+  body > header.sticky > div > div:nth-child(2) > div:last-child > div:first-child > div:first-child::after { content: "DANA"; font: 700 9px/1.4 var(--f-teks); letter-spacing: .08em; color: #9fb0cb; }
+  #transfer-budget-display { font: 700 16px/1.15 var(--f-judul); white-space: nowrap; }
+
+  /* tombol utama: mengambang di atas navigasi; tombol sekunder pindah ke "Lainnya" */
+  body > header.sticky > div > div:last-child { display: contents; }
+  body > header.sticky > div > div:last-child > :not(#btn-continue) { display: none !important; }
+  html body header #btn-continue {
+    position: fixed; left: 10px; right: 10px; bottom: calc(var(--dok) + 8px + var(--sab, 0px)); z-index: 46;
+    height: 48px; padding: 0 16px !important; justify-content: center; gap: 12px;
+  }
+  #btn-continue > div:first-child { text-align: center; min-width: 0; }
+  #btn-continue > div:last-child { display: none; }
+  #continue-label { font: 700 19px/1.05 var(--f-judul); letter-spacing: .06em; }
+  #continue-sublabel { font: 600 10px/1.2 var(--f-teks); letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* navigasi bawah: 5 tab */
+  html body aside > nav.fm-panel { display: none; }
+  html body aside#hub-sidebar { position: static; background: none; box-shadow: none; padding: 0; }
+  html body #hub-mobile-dock {
+    display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    height: calc(var(--dok) + var(--sab, 0px)); padding: 4px 4px calc(4px + var(--sab, 0px)); gap: 2px; background: var(--navy); border: 0;
+    box-shadow: 0 -2px 12px rgba(10, 18, 36, .25);
+  }
+  html body #hub-mobile-dock .dock-btn {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0;
+    border: 0; border-radius: 10px; background: transparent; color: #9fb0cb; font: 700 11.5px var(--f-judul); letter-spacing: .03em; text-transform: none;
+  }
+  #hub-mobile-dock .dock-btn i { font-size: 22px; }
+  html body #hub-mobile-dock .dock-btn.active { color: #fff; background: rgba(255, 255, 255, .1); }
+  html body #hub-mobile-dock .dock-btn.active i { color: #7ddcc0; }
+  .dock-badge { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 16px; padding: 0 4px; border-radius: 8px; background: #ef4444; color: #fff; font: 700 10px/16px var(--f-teks); }
+  .dock-badge:empty { display: none; }
+
+  /* lembar "Lainnya" */
+  #menu-lain { position: fixed; inset: 0; z-index: 47; background: rgba(8, 12, 24, .55); align-items: flex-end; }
+  #menu-lain.buka { display: flex; }
+  #menu-lain > div { width: 100%; background: var(--card); border-radius: 18px 18px 0 0; padding: 14px 12px calc(var(--dok) + 14px + var(--sab, 0px)); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  #menu-lain button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 72px; border: 0; border-radius: 12px; background: var(--soft); color: var(--ink); font: 700 13px var(--f-judul); letter-spacing: .02em; }
+  #menu-lain button i { font-size: 24px; color: var(--teal); }
+
+  /* kartu laga berikutnya: satu baris aksi sekunder */
+  #tab-beranda div:has(> #btn-play-match) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+  html body #tab-beranda div:has(> #btn-play-match) > button { min-height: 40px; padding: 4px; font: 700 13px/1.1 var(--f-judul); border-radius: 10px !important; }
+  html body #btn-play-match { background: transparent !important; color: var(--teal) !important; box-shadow: inset 0 0 0 1.5px var(--teal); }
+
+  /* kepala daftar skuad */
+  #tab-skuad .fm-panel-header > div:first-child { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+  #tab-skuad .fm-panel-header > div:first-child > span { grid-column: 1 / -1; }
+  #tab-skuad .fm-panel-header > div:first-child > span:nth-child(2) { display: none; }
+  #tab-skuad .fm-panel-header > div:first-child > button { justify-content: center; margin: 0; }
+  html body #tab-skuad .fm-panel-header { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  #tab-skuad .fm-panel-header > div { grid-column: 1 / -1; }
+  #tab-skuad .fm-panel-header > button { margin: 0; }
+  #tab-skuad .fm-panel-header > div:nth-child(2) { flex-wrap: nowrap; overflow-x: auto; width: 100%; }
+  #tab-skuad .fm-panel-header > div:nth-child(2) > button { flex: 1 0 auto; }
+}
+
+/* bilah atas siaran di hub: satu baris */
+@media (max-width: 767px) {
+  #match-modal-card > div:first-child { padding: 4px 10px; gap: 8px; }
+  #match-modal-comp { display: block; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #match-modal-card > div:first-child > span:first-child { min-width: 0; flex: 1; }
+  #match-modal-card > div:first-child > span:last-child { flex: none; }
+  #match-modal-card > div:first-child button { font-size: 12px; white-space: nowrap; min-height: 32px; padding: 0 10px; }
+}
+
+/* ====================================================== PERTANDINGAN DI HP */
+@media (max-width: 700px), (max-height: 560px) and (orientation: landscape) {
+  html:has(#match:not(.hidden)), html:has(#match:not(.hidden)) body { height: 100%; overflow: hidden; }
+  html body #match.screen:not(.hidden) { position: fixed; inset: 0; display: flex; flex-direction: column; max-width: none; margin: 0; padding: 0 0 calc(var(--dok) + var(--sab, 0px)) !important; background: #0d1f16; }
+
+  /* lapangan memenuhi layar */
+  html body #match .layout { flex: 1; min-height: 0; display: flex !important; flex-direction: column; align-items: stretch !important; margin: 0 !important; gap: 0 !important; }
+  html body #match .left { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 !important; border: 0; border-radius: 0 !important; background: transparent; box-shadow: none; }
+  #match .left > .card-h { display: none; }
+  #match .pitchwrap { flex: 1; min-height: 0; border-radius: 0; }
+  html body #match #pitch { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-height: none !important; aspect-ratio: auto !important; }
+  #match .benchbar { margin: 0; border-radius: 0; border: 0; padding: 6px 8px; }
+  #match .bb-h small { display: none; }
+  #match .bb-h { margin: 0; }
+  #match .b-top { flex-wrap: nowrap; }
+  #match .b-top .chip:last-of-type { display: none; }
+  #match .b-x { white-space: nowrap; }
+  #match .bp { width: 68px; }
+  #match .bp-face, #match .bp-face svg { width: 38px; height: 38px; }
+
+  /* papan skor siaran TV */
+  html body #match .scoreboard { position: absolute; top: 8px; left: 8px; z-index: 5; display: flex !important; align-items: center; gap: 8px !important; width: auto; padding: 5px 8px !important; border-radius: 10px; background: rgba(12, 20, 38, .9); box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
+  html body #match:has(#board:not(.hidden)) .scoreboard > :not(.topctl) { visibility: hidden; }
+  html body #match:has(#board:not(.hidden)) .scoreboard { background: none; box-shadow: none; }
+  html body #match .scoreboard .team { flex-direction: row !important; gap: 5px; }
+  html body #match .scoreboard .team.away { flex-direction: row !important; }
+  html body #match .scoreboard .crest { width: 4px !important; height: 18px !important; border: 0; border-radius: 2px; font-size: 0 !important; }
+  html body #match .scoreboard .team b { font-size: 0 !important; }
+  html body #match .scoreboard .team b::after { content: attr(data-abbr); font: 700 16px/1 var(--f-judul); letter-spacing: .04em; white-space: nowrap; }
+  #match .scoreboard small { display: none; }
+  html body #match .scoreboard .mid { display: contents; }
+  html body #match .score { order: 0; padding: 2px 7px; border-radius: 6px; background: #fff; color: #0c1426; font: 700 18px/1.1 var(--f-judul) !important; font-size: 18px !important; white-space: nowrap; }
+  #match .score em { padding: 0 3px; color: #64748b; }
+  #match .scoreboard .team.home { order: -1; }
+  #match .scoreboard .clock { order: 2; margin: 0; }
+  #match .scoreboard .pill { padding: 1px 6px; border-radius: 6px; font-size: 14px; min-width: 34px; text-align: center; }
+  #match .scoreboard .prog { display: none; }
+  #match .flash { top: 52px; bottom: auto; }
+  #match .pen-hud { top: 52px; }
+  #match .pcard { top: 52px; }
+
+  /* dock kontrol */
+  html body #match .topctl { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: stretch; gap: 4px; height: calc(var(--dok) + var(--sab, 0px)); padding: 5px 5px calc(5px + var(--sab, 0px)); background: #0c1426; }
+  html body #match .topctl > #speed, html body #match .topctl > #btn-fs { display: none !important; }
+  html body #match .topctl > button { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0 !important; min-height: 0; margin: 0; padding: 0 !important; border: 0; border-radius: 10px; background: rgba(255, 255, 255, .08); color: #e6edf8; font: 700 12px/1.1 var(--f-judul) !important; white-space: nowrap; }
+  html body #match .topctl > button svg { width: 20px; height: 20px; }
+  html body #match .topctl > button:disabled { opacity: .4; }
+  html body #match .topctl > #btn-play { background: #12a57f; color: #fff; font-size: 13px !important; }
+  #match .topctl > #dock-speed b { font: 700 19px/1 var(--f-judul); color: #5be0b0; }
+  html body[data-sheet="taktik"] #match #dock-taktik, html body[data-sheet="info"] #match #dock-info { background: rgba(125, 220, 192, .25); }
+
+  /* lembar bawah: taktik & info */
+  html body #match .rightcol { display: none; position: fixed; left: 0; right: 0; bottom: calc(var(--dok) + var(--sab, 0px)); z-index: 8; max-height: 52vh !important; overflow-y: auto; flex-direction: column; gap: 8px !important; padding: 0 10px 10px; background: var(--bg); border-radius: 16px 16px 0 0; box-shadow: 0 -8px 30px rgba(0, 0, 0, .4); overscroll-behavior: contain; }
+  html body[data-sheet] #match .rightcol { display: flex; }
+  #match .rightcol > * { flex: none; }
+  html body #match .sheet-h { display: flex; position: sticky; top: 0; z-index: 3; justify-content: space-between; align-items: center; padding: 10px 2px 6px; background: var(--bg); font: 700 16px var(--f-judul); text-transform: uppercase; letter-spacing: .05em; }
+  .sheet-h button { border: 0; border-radius: 8px; background: var(--panel2); padding: 6px 14px; font: 700 13px var(--f-judul); }
+  body[data-sheet="taktik"] #match .rightcol > :is(.s-log, .s-stat, .detail, .opts, .hint) { display: none !important; }
+  body[data-sheet="taktik"] #match .s-aksi > :is(.card-h, .qa) { display: none; }
+  html body[data-sheet="taktik"] #match #taktik-panel { display: grid !important; margin: 0; }
+  body[data-sheet="info"] #match .s-aksi > :is(.card-h, #taktik-panel, .qa-last) { display: none !important; }
+  body[data-sheet="info"] #match .s-aksi .qa { grid-template-columns: 1fr; }
+  body[data-sheet="info"] #match .s-aksi .qa > :not(#qa-detail) { display: none; }
+  #match .rightcol .opts { padding: 10px 12px; border-radius: 12px; background: var(--panel); }
+}

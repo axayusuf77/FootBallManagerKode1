@@ -25,13 +25,6 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Perbaikan kontrol HP di tema-match agar tombol Lewati tetap tampil */
-@media (max-width: 560px) {
-  .topctl .ghost { display: inline-flex !important; align-items: center; padding: 6px 10px; font-size: 12px; }
-  .topctl .primary { min-width: 78px !important; padding: 7px 10px !important; font-size: 13px; }
-  .topctl .seg button { padding: 6px 8px !important; font-size: 12px; }
-}
-
 /* Preset Taktik Cepat & Modal Jeda Babak 1 (Team Talk) */
 .preset-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 8px; }
 .preset-btn {
@@ -106,32 +99,10 @@ html[data-layout="portrait"] .score { font-size: 26px !important; }
 html[data-layout="portrait"] .tabpane { max-height: 50vh !important; }
 html[data-layout="portrait"] .controls .live-m { margin-left: 0; }
 
-/* Mobile Portrait Hub: nav menempel rapi dan ukuran sentuh nyaman */
-@media (max-width: 767px) {
-  #hub-main-wrap { padding-bottom: 66px; }
-  #hub-mobile-dock {
-    display: flex !important;
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    z-index: 40;
-    background: #0b0e14;
-    border-top: 1px solid #283244;
-    padding: 4px 6px calc(4px + var(--sab));
-    justify-content: space-around;
-    gap: 2px;
-  }
-  .dock-btn {
-    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
-    padding: 5px 2px; font-size: 9.5px; font-weight: 700; color: #94a3b8;
-    border-radius: 4px; background: transparent; border: 0; text-transform: uppercase;
-  }
-  .dock-btn.active { color: #facc15; background: rgba(250, 204, 21, 0.1); }
-}
 html[data-layout="portrait"] #hub-main-wrap { flex-direction: column !important; }
 html[data-layout="portrait"] #hub-sidebar { width: 100% !important; }
 html[data-layout="portrait"] #hub-sidebar nav { flex-direction: row !important; overflow-x: auto !important; }
 html[data-layout="landscape"] #hub-main-wrap { flex-direction: row !important; }
-html[data-layout="landscape"] #hub-mobile-dock { display: none !important; }
 
 /* Modal Pertandingan di HP layar penuh supaya lapangan lega */
 @media (max-width: 900px), (max-height: 560px) {
@@ -175,35 +146,6 @@ html[data-layout="landscape"] #hub-mobile-dock { display: none !important; }
 @media (max-width: 600px) {
   /* Hub: kelas Tailwind berbasis rem ikut mengecil (360px = 14px, 410px+ = 16px) */
   html:has(#hub-main-wrap) { font-size: clamp(13.5px, 3.9vw, 16px); }
-
-  /* ---------- header hub ---------- */
-  body > header.sticky { padding: 0.4rem 0.6rem !important; }
-  header > div { gap: 0.4rem !important; }
-  header > div > div:first-child { min-width: 0; width: 100%; gap: 0.5rem; }
-  header > div > div:first-child > div:first-child { width: 2.4rem; height: 2.4rem; }
-  header > div > div:first-child > div:last-child { min-width: 0; flex: 1; }
-  #club-title { font-size: clamp(15px, 4.6vw, 20px); }
-  #liga-badge { font-size: 9px; }
-  header > div > div:last-child { width: 100%; gap: 3px; flex-wrap: nowrap; }
-  header > div > div:last-child > button:not(#btn-continue) {
-    flex: 0 0 clamp(34px, 9.4vw, 44px); justify-content: center; height: 44px; padding: 0;
-  }
-  #btn-continue { flex: 1; min-width: 0; height: 44px; padding: 0 8px; justify-content: center; }
-  #btn-continue > div:first-child { min-width: 0; text-align: center; }
-  #btn-continue > div:last-child { display: none; }
-  #continue-label { font-size: clamp(12px, 3.5vw, 18px); letter-spacing: 0; }
-  #btn-continue { padding: 0 4px !important; overflow: hidden; }
-  #continue-sublabel { font-size: 8.5px; line-height: 1.15; letter-spacing: 0; }
-
-  /* Ikon tombol header yang belum ada di icons.js (tanpa ini tombolnya kosong di HP) */
-  header i.ph-arrows-clockwise, header i.ph-house, header i.ph-gear, header i.ph-download-simple {
-    display: inline-block; width: 18px; height: 18px; background: currentColor;
-    -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat;
-  }
-  header i.ph-arrows-clockwise { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5'/%3E%3C/svg%3E"); }
-  header i.ph-house { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6'/%3E%3C/svg%3E"); }
-  header i.ph-gear { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='3.5'/%3E%3Ccircle cx='12' cy='12' r='7'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2'/%3E%3C/svg%3E"); }
-  header i.ph-download-simple { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10l5 5 5-5M5 20h14'/%3E%3C/svg%3E"); }
 
   /* ---------- isi hub ---------- */
   html body #hub-main-wrap { padding: 0.6rem; gap: 0.6rem; }
@@ -270,11 +212,6 @@ html[data-layout="landscape"] #hub-mobile-dock { display: none !important; }
   #match .scoreboard .mid { min-width: clamp(84px, 26vw, 130px); }
   #match .score { font-size: clamp(24px, 8vw, 34px); }
   #match .score em { padding: 0 6px; }
-  #match .topctl { gap: 4px; }
-  #match .topctl .primary { min-width: 68px !important; }
-  #match .topctl .ghost { padding-left: 8px; padding-right: 8px; }
-  #match .topctl button { min-height: 40px; }
-  #match .topctl .seg button { min-width: 32px; padding-left: 6px !important; padding-right: 6px !important; }
   #match .left, #match .card { padding: 10px; border-radius: 14px; }
   #match .rightcol { gap: 10px; min-width: 0; }
   .setup-card { padding: clamp(12px, 4vw, 16px); }

@@ -1,21 +1,21 @@
 {
-  "latest": "2.3.6",
-  "build": 236,
+  "latest": "2.3.7",
+  "build": 237,
   "releasedAt": "2026-12-19",
   "notes": [
-    "Layar ringkasan pasca-laga baru: linimasa, statistik, rating pemain, dan MOTM"
+    "Perbaikan tampilan HP, gameplay match, dan UI"
   ],
   "mandatory": false,
-  "zipUrl": "bundle-v2.3.6.zip",
+  "zipUrl": "bundle-v2.3.7.zip",
   "latestZipUrl": "bundle-latest.zip",
-  "sha256": "47c15bd6cf509fc3a21f2bd4d340cc505f672faae8effe8f3408413bf2d4a8bc",
-  "sizeBytes": 463328,
+  "sha256": "65dd95603a40b573ce504b7d4310814722a388b0ffa4da884b00a80729449465",
+  "sizeBytes": 470089,
   "baseUrl": "../www/",
   "files": [
     {
       "path": "app.js",
-      "sha256": "c2ffe4d6d55d0295a16add313d030d0e6b47966fbd4855abb3c65185277a15f1",
-      "size": 87894
+      "sha256": "c48d1985f48373767d39694cc5806e2162be87bc8110e4682d227bf8f6e269b7",
+      "size": 88357
     },
     {
       "path": "atmos.js",
@@ -78,29 +78,34 @@
       "size": 6093
     },
     {
+      "path": "gim.css",
+      "sha256": "2fdf5cce7363a3f5251a8515d133c1ebda73bdd1b2c83c623f1a37692c2181bb",
+      "size": 14735
+    },
+    {
       "path": "hub.html",
-      "sha256": "2cd00137b8e66e00f5a1009b153ec3fa9dc5749a0226b9c6b0e2a722a60067e5",
-      "size": 112535
+      "sha256": "09bf0d96e537453554bbca1260d37cae7be0b1d56b3572fa451275d9186aee51",
+      "size": 113434
     },
     {
       "path": "hub.js",
-      "sha256": "88d7c768b594914120511f02c1baad486a90ba5053563b4d2c78e279dab4f1b4",
-      "size": 103999
+      "sha256": "2fdbe57e98c69ec4ef763a9e64d9792a246c3959eb22e14acfcfe462a03f9e89",
+      "size": 104156
     },
     {
       "path": "hub2.js",
-      "sha256": "9986b22a28ad5dfafe32f2be13881c7015a4221414a0bc9024dd13c7bc13a9fb",
-      "size": 38109
+      "sha256": "806951b660a640d12f9afd5364da4ef22b3e2a0d632570bf5cb782cf1746e9fd",
+      "size": 38193
     },
     {
       "path": "icons.js",
-      "sha256": "6e5e1f01b78b4dc01a6ede14d7188e1bfce61962cdb247c9fa4c0f1fa03bd96c",
-      "size": 3038
+      "sha256": "b467f8edd78916f902a3122971793abb754199cbc13f674f71eccdfbfe64ce62",
+      "size": 3574
     },
     {
       "path": "index.html",
-      "sha256": "52782b09ba5693e092c7a6bde09f1dea6fb6e17c2688a63e4319c3ddbb2d93f8",
-      "size": 9114
+      "sha256": "ab1348b6adcfe54ef4196e005fe980149c85e09c52e160586340a2f54574b6f6",
+      "size": 9153
     },
     {
       "path": "js/engine/api.js",
@@ -149,8 +154,8 @@
     },
     {
       "path": "match.html",
-      "sha256": "7f4d374d06a584bd3aaed2bde2a1989b027a72353bd87a8a0bb56894d41c8584",
-      "size": 11473
+      "sha256": "6004e44df991794e7d932e478bbf09716986493e71679b581527ebc87ab29696",
+      "size": 12561
     },
     {
       "path": "menu.html",
@@ -164,8 +169,8 @@
     },
     {
       "path": "mobile.css",
-      "sha256": "24f8c5a1d63faa7b235010bb21803d969609fcf7b99722b8135bfce691083d08",
-      "size": 16653
+      "sha256": "48b174c9009bed7ea28b16df9eac53b4901f843b5039ff7122fefcb91e521670",
+      "size": 12403
     },
     {
       "path": "pixelrig.js",
@@ -194,8 +199,8 @@
     },
     {
       "path": "skillicons.js",
-      "sha256": "55325d40410e2e7f996a6a9eb5bc386e1bdaadc6475ed5a74a4c04b2c671fe4c",
-      "size": 5727
+      "sha256": "bb03cc05c41f999266672ac90e18d275e317e214bae8025123444ccdc9cc1824",
+      "size": 8454
     },
     {
       "path": "sprites.js",
@@ -204,8 +209,8 @@
     },
     {
       "path": "stage.js",
-      "sha256": "86196d447f507651f0c02b068f89e60cd1f0ee9108dd0bb86938af1a8d2dfd1d",
-      "size": 61360
+      "sha256": "8b7499048045192196b5f790ab4780af76ff62b86f5b7b565a2b4083c65d4b76",
+      "size": 61386
     },
     {
       "path": "style.css",
@@ -238,9 +243,14 @@
       "size": 44512
     },
     {
+      "path": "ui.js",
+      "sha256": "5389bdfadd5d2ebd5ec38df214f14bcea5900bf5c0f0e67a20a2d8eee94a3c65",
+      "size": 5351
+    },
+    {
       "path": "version.json",
-      "sha256": "bd1b9ee136b8eee3ae89bdb843e9e6a846bc112d7e3dcc844aa9bcff1615ff95",
-      "size": 173
+      "sha256": "801f30f641fa3d7d3fc33266898816c6c2c7ec288a5e541ae6864292f9b4ec31",
+      "size": 141
     }
   ]
 }

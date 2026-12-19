@@ -122,6 +122,7 @@
     </style>
     <link rel="stylesheet" href="tema.css">
     <script defer src="tema.js"></script>
+    <link rel="stylesheet" href="gim.css">
 <script>try{document.documentElement.dataset.tema=localStorage.getItem("fm-tema")==="gelap"?"gelap":"terang"}catch(e){}</script>
 </head>
 <body class="text-slate-200 font-sans antialiased selection:bg-gold-500 selection:text-obsidian-950 min-h-screen flex flex-col">
@@ -1621,11 +1622,21 @@ window.addEventListener("message", (e) => { if (e.data && e.data.type === "fm-fs
 </script>
     <!-- Mobile Bottom Dock (otomatis aktif di layar HP portrait via mobile.css) -->
     <nav id="hub-mobile-dock" style="display:none">
-        <button type="button" class="dock-btn active" data-dock="beranda" onclick="switchTab('beranda')"><i class="ph-fill ph-newspaper text-base"></i><span>Beranda</span></button>
+        <button type="button" class="dock-btn active" data-dock="beranda" onclick="switchTab('beranda')"><i class="ph-fill ph-newspaper text-base"></i><span>Beranda</span><em class="dock-badge not-italic"></em></button>
         <button type="button" class="dock-btn" data-dock="skuad" onclick="switchTab('skuad')"><i class="ph-fill ph-users-three text-base"></i><span>Skuad</span></button>
         <button type="button" class="dock-btn" data-dock="taktik" onclick="switchTab('taktik')"><i class="ph-fill ph-strategy text-base"></i><span>Taktik</span></button>
-        <button type="button" class="dock-btn" data-dock="transfer" onclick="switchTab('transfer')"><i class="ph-fill ph-binoculars text-base"></i><span>Transfer</span></button>
-        <button type="button" class="dock-btn" data-dock="klasemen" onclick="switchTab('klasemen')"><i class="ph-fill ph-trophy text-base"></i><span>Klasemen</span></button>
+        <button type="button" class="dock-btn" data-dock="klasemen" onclick="switchTab('klasemen')"><i class="ph-fill ph-trophy text-base"></i><span>Liga</span></button>
+        <button type="button" class="dock-btn" data-dock="lainnya"><i class="ph ph-dots-nine text-base"></i><span>Lainnya</span></button>
     </nav>
+    <div id="menu-lain"><div>
+        <button type="button" data-aksi="transfer"><i class="ph ph-binoculars"></i><span>Transfer</span></button>
+        <button type="button" data-aksi="profil"><i class="ph ph-user-square"></i><span>Profil</span></button>
+        <button type="button" data-aksi="simpan"><i class="ph ph-floppy-disk"></i><span>Simpan</span></button>
+        <button type="button" data-aksi="backup"><i class="ph ph-download-simple"></i><span>Backup</span></button>
+        <button type="button" data-aksi="atur"><i class="ph ph-gear"></i><span>Pengaturan</span></button>
+        <button type="button" data-aksi="patch"><i class="ph ph-arrows-clockwise"></i><span>Patch</span></button>
+        <button type="button" data-aksi="menu"><i class="ph ph-house"></i><span>Menu Utama</span></button>
+    </div></div>
+<script src="ui.js" defer></script>
 </body>
 </html>

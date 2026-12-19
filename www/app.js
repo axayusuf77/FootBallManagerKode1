@@ -656,10 +656,17 @@ function renderAll() {
   renderStats();
 }
 
+// "Manchester City" -> MCI, "West Ham United" -> WHU, "Arsenal" -> ARS (cadangan bila kode klub tidak dikirim hub)
+function singkatTim(nama) {
+  const k = nama.split(/\s+/).filter(Boolean);
+  return (k.length > 2 ? k[0][0] + k[1][0] + k[2][0] : k.length === 2 ? k[0][0] + k[1].slice(0, 2) : nama.slice(0, 3)).toUpperCase();
+}
+
 function renderScore() {
   const [a, b] = S.tim;
   $("#sb-n0").textContent = a.nama; $("#sb-f0").textContent = `${a.formasi} · ${a.mentalitas}`;
   $("#sb-n1").textContent = b.nama; $("#sb-f1").textContent = `${b.formasi} · ${b.mentalitas}`;
+  for (const [i, t] of [[0, a], [1, b]]) $("#sb-n" + i).dataset.abbr = QP.get("k" + i) || singkatTim(t.nama);
   $("#sb-s0").textContent = SHOWN.skor[0]; $("#sb-s1").textContent = SHOWN.skor[1];
   for (const [i, t] of [[0, a], [1, b]]) { const c = $("#sb-c" + i); c.textContent = t.nama.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase(); }
   $("#sb-min").textContent = S.menit + "'";
@@ -1183,7 +1190,7 @@ function openLivePlayerModal(ti, idx, isBench) {
     </div>`;
 
   const skillsHtml = (p.skill && p.skill.length)
-    ? p.skill.map((k) => `<div class="lp-skill-item"><div><b>${esc(k.nama)}</b><span>${"★".repeat(k.level)}</span></div>${k.desk ? `<small>${esc(k.desk)}</small>` : ""}</div>`).join("")
+    ? p.skill.map((k) => `<div class="lp-skill-item"><div><b>${esc(k.nama)}</b><span>${"★".repeat(k.level)}</span></div><small>${esc(skillRingkas(k.id, k.level) || k.desk || "")}</small></div>`).join("")
     : `<div class="mut" style="font-size:12px">Tidak ada skill khusus aktif.</div>`;
 
   const attrsHtml = statEntries.length

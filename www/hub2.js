@@ -122,7 +122,7 @@
       fo: HUB.lawan.formasi, mo: HUB.lawan.mental, tp: String(HUB.tempo || 4), gl: String(HUB.defline || 4),
       fs: String(HUB.fokus_serang || tak.fokus_serang || "seimbang"), gu: String(HUB.gaya_umpan || tak.gaya_umpan || "campuran"), pr: String(HUB.pressing || tak.pressing || "sedang"), tg: String(HUB.target_pemain || tak.target_pemain || ""),
       ek_pen: ek.penalti || "", ek_fk: ek.bebas || "", ek_ck: ek.sudut || "",
-      tpo: String(HUB.lawan.tempo || 3), glo: String(HUB.lawan.garis || 3), rt: String(HUB.lawan.rt || Math.round(rata)) });
+      tpo: String(HUB.lawan.tempo || 3), glo: String(HUB.lawan.garis || 3), k0: (leagueTable.find((t) => t.isUser) || {}).code || "", k1: HUB.lawan.kode || "", rt: String(HUB.lawan.rt || Math.round(rata)) });
     HUB.selesai = false; K.manajer.formasi[HUB.formasi] = (K.manajer.formasi[HUB.formasi] || 0) + 1;
     const mc = $("match-modal-comp");
     if (mc) mc.textContent = HUB.lawan && HUB.lawan.isCup ? `SIARAN LANGSUNG • ${HUB.lawan.turnamen.toUpperCase()} (${HUB.lawan.babak.toUpperCase()})` : `SIARAN LANGSUNG • ${DUNIA[K.liga].nama.toUpperCase()}`;

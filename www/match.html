@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="tema-match.css">
 <link rel="stylesheet" href="mobile.css">
 <link rel="stylesheet" href="ringkasan.css">
+<link rel="stylesheet" href="gim.css">
 <script>try{document.documentElement.dataset.tema=localStorage.getItem("fm-tema")==="gelap"?"gelap":"terang";var _lm=localStorage.getItem("fm-layout-mode");if(_lm==="portrait"||_lm==="landscape")document.documentElement.dataset.layout=_lm;}catch(e){}</script>
 </head>
 <body>
@@ -58,6 +59,10 @@
       <button id="btn-play" class="primary">▶ Main</button>
       <button id="btn-skip" class="ghost">⏭ Lewati</button>
       <button id="btn-fs" class="ghost" title="Layar penuh">⛶</button>
+      <button type="button" id="dock-speed" class="hud-btn" title="Kecepatan"><b>2x</b><span>Speed</span></button>
+      <button type="button" id="dock-taktik" class="hud-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h9M18 7h1M5 17h1M10 17h9"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Taktik</span></button>
+      <button type="button" id="dock-ganti" class="hud-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h13M17 12l4 4-4 4M21 16H8"/></svg><span>Ganti</span></button>
+      <button type="button" id="dock-info" class="hud-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Info</span></button>
     </div>
   </section>
 
@@ -181,5 +186,6 @@
 <script src="sfx.js"></script>
 <script src="ringkasan.js"></script>
 <script src="app.js"></script>
+<script src="ui.js"></script>
 </body>
 </html>
