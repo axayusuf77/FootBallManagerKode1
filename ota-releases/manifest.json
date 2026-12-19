@@ -1,31 +1,31 @@
 {
-  "latest": "2.3.5",
-  "build": 235,
+  "latest": "2.3.6",
+  "build": 236,
   "releasedAt": "2026-12-19",
   "notes": [
-    "Pemain lebih kecil dan aktif, penalti hanya di kotak, fisika bola baru, bayangan bola"
+    "Layar ringkasan pasca-laga baru: linimasa, statistik, rating pemain, dan MOTM"
   ],
   "mandatory": false,
-  "zipUrl": "bundle-v2.3.5.zip",
+  "zipUrl": "bundle-v2.3.6.zip",
   "latestZipUrl": "bundle-latest.zip",
-  "sha256": "4cd51fb8bb2453806e0766586544eb4bd64c6ba64fe58d1f5b154d70b1a30215",
-  "sizeBytes": 457756,
+  "sha256": "47c15bd6cf509fc3a21f2bd4d340cc505f672faae8effe8f3408413bf2d4a8bc",
+  "sizeBytes": 463328,
   "baseUrl": "../www/",
   "files": [
     {
       "path": "app.js",
-      "sha256": "0256e61cea53ff390deeb8f671459e6f1807d16574c4b49192553a72e8ebdb51",
-      "size": 88980
+      "sha256": "c2ffe4d6d55d0295a16add313d030d0e6b47966fbd4855abb3c65185277a15f1",
+      "size": 87894
     },
     {
       "path": "atmos.js",
-      "sha256": "f0b188afc5507c520925ca5b5ff7f27ff5f155f84511e9a06139214afdb878e0",
-      "size": 6401
+      "sha256": "3e4bb58c34cdef0483b7a25d850b60fb889544841739aae9bd2e1650810bf04f",
+      "size": 6507
     },
     {
       "path": "choreo.js",
-      "sha256": "5304eba8d95e25e88a2d46f7c3f45488744568a1b150d3c5a84d84e88d8e9a0b",
-      "size": 139854
+      "sha256": "acbe8369ceaa297cab4c2abd771f4580ef20ea2d44116097bc4934a7a1acf69a",
+      "size": 142232
     },
     {
       "path": "cuaca.js",
@@ -114,8 +114,8 @@
     },
     {
       "path": "js/engine/match_sim.js",
-      "sha256": "c4c8a44a023137484820e8c615c2e2c941ca3db9b2aacea7738b49736e863a0e",
-      "size": 70073
+      "sha256": "63e7d63f4687824e74dfd0f3c181dd9a444a8fa5e23729112b3a5faa1728a294",
+      "size": 70875
     },
     {
       "path": "js/engine/ota.js",
@@ -149,8 +149,8 @@
     },
     {
       "path": "match.html",
-      "sha256": "aaa0a253af6352a018633c7ec4fb7f5e28a44d53bdece425ff3c8e30c751e356",
-      "size": 10665
+      "sha256": "7f4d374d06a584bd3aaed2bde2a1989b027a72353bd87a8a0bb56894d41c8584",
+      "size": 11473
     },
     {
       "path": "menu.html",
@@ -171,6 +171,16 @@
       "path": "pixelrig.js",
       "sha256": "d34fb1d07c5ac6e917a61e8b9e11e2c122b9094ced5f386b553e7e8188d10c2d",
       "size": 24905
+    },
+    {
+      "path": "ringkasan.css",
+      "sha256": "6b20907324099c2e40c9af54ceb716c4f69e2fe4d4dc60bb8523b8b538fef237",
+      "size": 7882
+    },
+    {
+      "path": "ringkasan.js",
+      "sha256": "b7f9ae9630cfb86d38044c59f3d5ba2c2e3f16f8a396df65afce93b9e168c4e5",
+      "size": 10535
     },
     {
       "path": "settings.js",
@@ -194,13 +204,13 @@
     },
     {
       "path": "stage.js",
-      "sha256": "fbd57d4fec0db3c58b769901498ae65c295537642707ae7e5905aaa011d7618a",
-      "size": 60350
+      "sha256": "86196d447f507651f0c02b068f89e60cd1f0ee9108dd0bb86938af1a8d2dfd1d",
+      "size": 61360
     },
     {
       "path": "style.css",
-      "sha256": "79ad6c6da5bb4b9622b32b90303d6e0f3fdc3915d37dc1dff7ea7b8521243913",
-      "size": 29343
+      "sha256": "75cedcfafb6baa16338255960b02e9fb35232b886ff4af6b62907f181fd1d510",
+      "size": 27263
     },
     {
       "path": "sw.js",
@@ -209,8 +219,8 @@
     },
     {
       "path": "tema-match.css",
-      "sha256": "e3ca583079fbed1f8d6f5c98b7010bfd3044ba6e1548d5c4704e9151e0432937",
-      "size": 5967
+      "sha256": "d68603313214f9f41b4b82934ecd9e04a1beab14a845442c01345c1bca0e7e9c",
+      "size": 5990
     },
     {
       "path": "tema.css",
@@ -229,8 +239,8 @@
     },
     {
       "path": "version.json",
-      "sha256": "a4c7a889c8fa8ac5b4042d26f2fb78deb3c8eccd9c6092198ea888a262ce95ee",
-      "size": 181
+      "sha256": "bd1b9ee136b8eee3ae89bdb843e9e6a846bc112d7e3dcc844aa9bcff1615ff95",
+      "size": 173
     }
   ]
 }

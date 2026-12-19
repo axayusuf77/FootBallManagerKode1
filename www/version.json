@@ -1,8 +1,8 @@
 {
-  "version": "2.3.5",
-  "build": 235,
+  "version": "2.3.6",
+  "build": 236,
   "releasedAt": "2026-12-19",
   "notes": [
-    "Pemain lebih kecil dan aktif, penalti hanya di kotak, fisika bola baru, bayangan bola"
+    "Layar ringkasan pasca-laga baru: linimasa, statistik, rating pemain, dan MOTM"
   ]
 }
