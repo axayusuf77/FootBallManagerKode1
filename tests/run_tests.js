@@ -732,6 +732,33 @@ async function main() {
     ch.onSfx = (n) => sfxHeard.push(n);
     ch.setTeams(st);
 
+    // 0. Penalti HANYA untuk pelanggaran yang koordinatnya di dalam kotak penalti (16,5 m x 40,32 m)
+    const inBox = MS.Pertandingan.dalamKotakPenalti;
+    assert.strictEqual(inBox(0.95, 0.5), true, "Titik tengah depan gawang = dalam kotak");
+    assert.strictEqual(inBox(0.80, 0.5), false, "Kedalaman 0.80 (≈21 m dari gawang) = luar kotak");
+    assert.strictEqual(inBox(0.95, 0.05), false, "Dekat garis samping = luar kotak walau dalam");
+    let penSeen = 0, fkOutside = 0;
+    for (let g = 0; g < 40; g++) {
+      const hp = MS.buatTim("Uji A", "4-3-3", 82, new SeededRNG(50 + g), "menyerang");
+      const ap = MS.buatTim("Uji B", "4-4-2", 70, new SeededRNG(90 + g), "bertahan");
+      const mp = new MS.Pertandingan(hp, ap, new SeededRNG(1234 + g));
+      for (let mn = 0; mn < 90; mn++) {
+        const res = mp.langkah();
+        const fouls = res.events.filter((e) => e.jenis === "pelanggaran");
+        const pen = res.events.some((e) => e.tipe === "penalti");
+        for (const f of fouls) {
+          assert.ok(f.lokasi && typeof f.lokasi.x === "number", "Pelanggaran wajib mencatat koordinat");
+          assert.strictEqual(f.dalam_kotak, inBox(f.lokasi.x, f.lokasi.y), "Flag dalam_kotak harus sesuai koordinat");
+          if (!f.dalam_kotak) fkOutside++;
+        }
+        if (pen) {
+          penSeen++;
+          assert.ok(fouls.length && fouls.every((f) => f.dalam_kotak), `Penalti di menit ${mn} harus berasal dari pelanggaran di dalam kotak`);
+        }
+      }
+    }
+    assert.ok(penSeen > 0 && fkOutside > 0, `Uji harus melihat penalti (${penSeen}) & pelanggaran luar kotak (${fkOutside})`);
+
     // 1. Offside -> lawan langsung mendapat tendangan bebas tidak langsung & eksekutor benar-benar menendang bola
     const offRc = ch.P[0].find((p) => p.slot === "ST") || ch.P[0].find((p) => p.slot !== "GK");
     offRc.x = 84; offRc.y = 32;

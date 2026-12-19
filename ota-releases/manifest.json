@@ -1,19 +1,15 @@
 {
-  "latest": "2.3.4",
-  "build": 234,
-  "releasedAt": "2026-12-17",
+  "latest": "2.3.5",
+  "build": 235,
+  "releasedAt": "2026-12-19",
   "notes": [
-    "Animasi offside & VAR memakai pemain pixel-art asli (tanpa lingkaran bulet) dengan kamera samping siaran TV <-> zoom sorot atas serta tombol ubah sudut kamera",
-    "Saat laga berlangsung, pemain di papan formasi, tab Taktik, tab Susunan, dan daftar Pemain dapat diklik untuk membuka profil lengkap serta mengedit peran & instruksi individu",
-    "Perbaikan menu Top Skor & Top Assist: bobot OVR pemain asli (ea/awal), sinkronisasi gol lawan & race condition database pemain, filter pemain 0 gol, dan kontras tema terang/gelap",
-    "Setelah selebrasi gol selesai, seluruh pemain dan bola langsung kembali rapi ke posisi awal laga (kick-off di tengah lapangan)",
-    "Proporsi atletis ramping ~1:3.5 heroik dengan kontur tinta ganda, cel-shading 3 tingkat & 7 gaya rambut"
+    "Pemain lebih kecil dan aktif, penalti hanya di kotak, fisika bola baru, bayangan bola"
   ],
   "mandatory": false,
-  "zipUrl": "bundle-v2.3.4.zip",
+  "zipUrl": "bundle-v2.3.5.zip",
   "latestZipUrl": "bundle-latest.zip",
-  "sha256": "7d77e279b509b94cd1be9fbbef55f8140f403a6534a600401e0146d89f16c5f8",
-  "sizeBytes": 450944,
+  "sha256": "2b8385a0a156295f829c0a09e770e57a0101daa40def18a2c9fcb90db3a38ee5",
+  "sizeBytes": 455088,
   "baseUrl": "../www/",
   "files": [
     {
@@ -28,8 +24,8 @@
     },
     {
       "path": "choreo.js",
-      "sha256": "0f9074b42aef004986e60646c22a0e58cf1422f8c5fe4eb483459445b7cfabca",
-      "size": 129312
+      "sha256": "ccfbf2549c5a51b5ccbaa465b7c260771510118b3e0aa17e53a703159e652c4a",
+      "size": 135394
     },
     {
       "path": "cuaca.js",
@@ -83,8 +79,8 @@
     },
     {
       "path": "hub.html",
-      "sha256": "891ec3c501a6f402ea433d0b92b07b0f83a1dd64e6e0cb5bdf529944e9aae2c6",
-      "size": 112498
+      "sha256": "2cd00137b8e66e00f5a1009b153ec3fa9dc5749a0226b9c6b0e2a722a60067e5",
+      "size": 112535
     },
     {
       "path": "hub.js",
@@ -103,8 +99,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "dab59b622848fef9189898724353790cd96b87b98372c4baa879f4413adc60a1",
-      "size": 9074
+      "sha256": "52782b09ba5693e092c7a6bde09f1dea6fb6e17c2688a63e4319c3ddbb2d93f8",
+      "size": 9114
     },
     {
       "path": "js/engine/api.js",
@@ -118,8 +114,8 @@
     },
     {
       "path": "js/engine/match_sim.js",
-      "sha256": "d8a0ff5672ccda30813feef789ca9295666ecb63e8ae1221c90dc251d059584c",
-      "size": 67343
+      "sha256": "c4c8a44a023137484820e8c615c2e2c941ca3db9b2aacea7738b49736e863a0e",
+      "size": 70073
     },
     {
       "path": "js/engine/ota.js",
@@ -153,13 +149,13 @@
     },
     {
       "path": "match.html",
-      "sha256": "fe0c304b35b065a9aeb18243e86bdbf139b609f1d53c9c6d88cefc9953333b38",
-      "size": 10571
+      "sha256": "f59afaef072233f495c4095dc148a43fe7595337b6cbc48942d0f571a1ea97b5",
+      "size": 10610
     },
     {
       "path": "menu.html",
-      "sha256": "f8fd4af221c5f82b10bebc8a1e622d8f1079f7eba46ed88dd8bf38826173484d",
-      "size": 227
+      "sha256": "c446da6d50d0b36d9d49fcbbd777c55b4b3c849f81b8e0a6da7f4ad59d6222b4",
+      "size": 335
     },
     {
       "path": "menu.js",
@@ -168,8 +164,8 @@
     },
     {
       "path": "mobile.css",
-      "sha256": "2816b7000cc0d523666352c5569214cf6edb44a755132100952b8129b6285d41",
-      "size": 8841
+      "sha256": "24f8c5a1d63faa7b235010bb21803d969609fcf7b99722b8135bfce691083d08",
+      "size": 16653
     },
     {
       "path": "pixelrig.js",
@@ -198,8 +194,8 @@
     },
     {
       "path": "stage.js",
-      "sha256": "d7bf8d297d3a86c905cee10381608538ff0598861c3869daaaf1da9f8393638d",
-      "size": 60122
+      "sha256": "c48e32742905e281d930cf2bc8feb27fb679e511d399b4f777c18d9fe69961c1",
+      "size": 59772
     },
     {
       "path": "style.css",
@@ -233,8 +229,8 @@
     },
     {
       "path": "version.json",
-      "sha256": "e139adf91f38658dc63f204c48c6ee96c68e015e4034e5bab5168371e4dc41c7",
-      "size": 867
+      "sha256": "a4c7a889c8fa8ac5b4042d26f2fb78deb3c8eccd9c6092198ea888a262ce95ee",
+      "size": 181
     }
   ]
 }

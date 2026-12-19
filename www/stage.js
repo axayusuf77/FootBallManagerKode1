@@ -3,7 +3,7 @@
    Semua koordinat dunia dalam meter (lapangan 105 x 68); proj() mengubahnya ke piksel layar. */
 const ST = {
   cv: null, ctx: null, cw: 0, chh: 0, dpr: 1, follow: true,
-  cam: { x: 52.5, y: 34, S: 6 }, PERSP: 0.006, EX: 2.3, yaw: 0, yc: 1, ys: 0,
+  cam: { x: 52.5, y: 34, S: 6 }, PERSP: 0.006, EX: 1.6, yaw: 0, yc: 1, ys: 0,
   ph: new Map(), calls: new Map(), callAt: 0, rec: [], recT: 0, replay: null, replayQ: null, wasHeld: false,
 };
 const PLm = 105, PWm = 68, CYm = 34;
@@ -25,7 +25,7 @@ ST.targetS = function (src) {
   if (ST.replay) { const r = ST.replay, z = r.frames ? r.i / r.frames.length : 0; const yawK = Math.abs(ST.yaw) / (Math.PI / 2); return Math.min(18, ST.cw / (44 + 22 * yawK)) * (1 + 0.45 * Math.max(0, Math.min(1, (z - 0.5) / 0.35)) * (1 - 0.35 * yawK)); }   // mendekat menuju momen gol
   const o = src && src.offsideAt;
   if (o && src.time - o.t < 2.6) return Math.max(fit * 2.0, Math.min(22, ST.cw / 28));
-  return ST.follow ? Math.max(fit * 1.5, Math.min(16, ST.cw / 50)) : fit;
+  return ST.follow ? Math.max(fit * 1.35, Math.min(14, ST.cw / 56)) : fit;   // kamera sedikit lebih lebar: ruang antar pemain terlihat lega
 };
 const PY = () => ST.chh * 0.56;                             // baris layar tempat y = cam.y berada
 ST.proj = function (x, y, h) {
@@ -411,7 +411,7 @@ ST.draw = function (now, dt, src) {
     g.imageSmoothingEnabled = false;
     g.drawImage(c, pr.x - m.ox * sf, pr.y - m.oy * sf, c.width * sf, c.height * sf);
     g.imageSmoothingEnabled = true;
-    ST.hitList.push({ p, x: pr.x, y: pr.y - 10 * uT, r: 12 * uT });
+    ST.hitList.push({ p, x: pr.x, y: pr.y - 10 * uT, r: Math.max(14, 12 * uT) });                 // area sentuh tetap nyaman di HP
     const headY = pr.y - m.oy * sf + 12 * sf;
     if (p === holder) tag = { x: pr.x, y: headY, name: p.name };
     if (holder && p.t !== holder.t && p.slot !== "GK" && Math.hypot(p.x - holder.x, p.y - holder.y) < 6 && (!press || Math.hypot(p.x - holder.x, p.y - holder.y) < press.d)) press = { x: pr.x, y: headY, name: p.name, d: Math.hypot(p.x - holder.x, p.y - holder.y) };
@@ -521,31 +521,19 @@ function drawTeamLines(g, src) {
 function drawBall(g, src, handBall) {
   const b = src.ball, pr = ST.proj(b.x, b.y, 0), S = ST.cam.S;
   const h = Math.max(0, b.h || 0);
-  const rBase = Math.max(2.6, S * 0.31);
-  // Efek 3D perspektif: bola tampak membesar wajar saat melambung mendekati kamera, bayangan bergeser & memudar
-  const r3d = rBase * (1 + Math.min(0.48, h * 0.075));
+  const rBase = Math.max(1.9, S * 0.2);                                   // bola proporsional (≈0,4 m dibesarkan sedikit agar tetap terbaca di HP)
+  // Perspektif ringan: bola tampak sedikit membesar saat melambung mendekati kamera
+  const r3d = rBase * (1 + Math.min(0.3, h * 0.05));
   if (!handBall) {
     const bp = ST.proj(b.x, b.y, h);
-    const shAlpha = Math.max(0.11, 0.42 - h * 0.038);
-    const shRx = rBase * (0.95 + Math.min(1.1, h * 0.09));
-    const shRy = rBase * (0.46 + Math.min(0.45, h * 0.035));
-    const shOff = h * S * 0.14;
-    g.save();
+    // Bayangan di rumput tepat di bawah bola: makin tinggi bola → bayangan makin kecil & pudar (tanpa garis bantu)
+    const lift = Math.min(1, h / 6);
+    const shK = 1 - 0.45 * lift;
+    const shAlpha = 0.38 - 0.24 * lift;
     g.beginPath();
-    g.ellipse(pr.x + 1 + shOff * 0.7, pr.y + 1 + shOff * 0.35, shRx, shRy, 0, 0, Math.PI * 2);
+    g.ellipse(pr.x + 0.5, pr.y + 0.5, rBase * 1.05 * shK, rBase * 0.5 * shK, 0, 0, Math.PI * 2);
     g.fillStyle = `rgba(0,0,0,${shAlpha.toFixed(2)})`;
     g.fill();
-    if (h > 0.7) {
-      g.strokeStyle = `rgba(255,255,255,${Math.min(0.18, h * 0.03).toFixed(2)})`;
-      g.lineWidth = 1;
-      g.setLineDash([2, 3]);
-      g.beginPath();
-      g.moveTo(pr.x + shOff * 0.35, pr.y);
-      g.lineTo(bp.x, bp.y - r3d * 0.4);
-      g.stroke();
-      g.setLineDash([]);
-    }
-    g.restore();
     ST.ballDot(g, bp.x, bp.y - r3d * 0.55, r3d, b);
   } else ST.ballDot(g, handBall.x, handBall.y, rBase, b);
 }
@@ -589,15 +577,10 @@ ST.ballFx = function (g, x, y, r, type, now) {
 };
 ST.ballDot = function (g, x, y, r, b) {
   const fx = b.mode === "flight" ? b.fx || (b.f && b.f.fx) || null : null;
-  const cap = fx ? 22 : 10;
-  if (b.mode === "flight" || (b.h || 0) > 0.25) {
+  // jejak posisi hanya dipakai efek skill; bola biasa yang melambung tidak meninggalkan garis/jejak
+  if (fx) {
     ST.trail.push({ x, y, r });
-    if (ST.trail.length > cap) ST.trail.shift();
-    if (!fx) for (let i = 0; i < ST.trail.length - 1; i++) {
-      const tr = ST.trail[i];
-      g.beginPath(); g.arc(tr.x, tr.y, (tr.r || r) * (0.28 + (i / ST.trail.length) * 0.35), 0, 7);
-      g.fillStyle = `rgba(255,255,255,${(i / ST.trail.length) * 0.28})`; g.fill();
-    }
+    if (ST.trail.length > 22) ST.trail.shift();
   } else if (ST.trail.length) ST.trail.length = 0;
   if (fx) ST.ballFx(g, x, y, r, fx, performance.now());
 
@@ -892,7 +875,7 @@ ST.drawVarScene = function (c, g, v, el, camMode) {
     if (!hx && !hy) { hx = p.t === 0 ? 1 : -1; hy = 0; }
     const psi = Math.atan2(hx * yc - hy * ys, hx * ys + hy * yc);
     const psiIdx = ((Math.round(psi / (Math.PI / 4)) % 8) + 8) % 8;
-    const uT = cl((ST.EX * 1.18 * 1.88 * pr.s * T_COS) / 25, 1.4, 7.2);
+    const uT = cl((2.3 * 1.18 * 1.88 * pr.s * T_COS) / 25, 1.4, 7.2);
     const { c: spr, sf } = spriteFor(appFor({ name: p.name, slot: p.slot || "CM" }, p.t != null ? p.t : 0), pz, pz.f, psiIdx, uT);
     const m = spr._meta;
 

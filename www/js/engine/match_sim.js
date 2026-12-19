@@ -492,6 +492,14 @@
       return batas * (1 - Math.exp(-x / k));
     }
 
+    /* Kotak penalti (Law 1): 16,5 m dari garis gawang, 40,32 m lebar di lapangan 105 x 68 m.
+       x = kedalaman ternormalisasi menuju gawang lawan, y = posisi lebar ternormalisasi. */
+    static dalamKotakPenalti(x, y) {
+      const minX = 1 - 16.5 / 105;
+      const halfW = 40.32 / 2 / 68;
+      return x >= minX && x <= 1 && Math.abs(y - 0.5) <= halfW;
+    }
+
     static _pakai(p, sid, n = 1) {
       p.pakai[sid] = (p.pakai[sid] || 0) + n;
     }
@@ -704,7 +712,20 @@
           t.keluar.push(fp);
         }
         e.kartu = kartu;
-        if (zona > CFG.zona_penalti && r.random() < CFG.peluang_penalti) {
+        // Koordinat nyata pelanggaran (x: kedalaman 0..1 menuju gawang lawan, y: lebar 0..1).
+        // Penalti HANYA bila titik ini benar-benar di dalam kotak penalti lawan; selain itu tendangan bebas.
+        let fx = Math.min(0.995, Math.max(0, zona + r.gauss(0, 0.035)));
+        const fy = Math.min(0.97, Math.max(0.03, 0.5 + r.gauss(0, 0.2)));
+        let dalam = Pertandingan.dalamKotakPenalti(fx, fy);
+        const beriPenalti = dalam && zona > CFG.zona_penalti && r.random() < CFG.peluang_penalti;
+        if (dalam && !beriPenalti) {
+          // Kontak terjadi tepat sebelum kotak: titik pelanggaran di luar garis kotak → tendangan bebas.
+          fx = 1 - 16.5 / 105 - 0.01 - r.random() * 0.03;
+          dalam = false;
+        }
+        e.lokasi = { x: Number(fx.toFixed(3)), y: Number(fy.toFixed(3)) };
+        e.dalam_kotak = dalam;
+        if (beriPenalti) {
           e.teks = e.teks.replace("Pelanggaran oleh", "Pelanggaran di kotak penalti oleh");
           this._tembakan(a, b, "penalti");
           this.zona = 0.42;
