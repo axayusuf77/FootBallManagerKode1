@@ -562,7 +562,7 @@ class Choreo {
         this._staticT = (this._staticT || 0) + dt;
         const team = this.poss != null ? this.poss : 0;
         const cand = this.P[team].filter((p) => p.slot !== "GK").sort((p, q) => d2(p, this.ball) - d2(q, this.ball))[0];
-        if (cand && this._staticT > 0.25) {
+        if (cand) {
           cand.ovr = { x: this.ball.x, y: this.ball.y, sp: 1.15, urgent: true };
           if (Math.hypot(cand.x - this.ball.x, cand.y - this.ball.y) < 1.55) { this._staticT = 0; cand.ovr = null; this.giveBall(cand); }
           else if (this._staticT > 1.35) { this._staticT = 0; this.looseTo(cand, 6); }
@@ -597,7 +597,7 @@ class Choreo {
       }
       if (steal) { st.rebut++; this.caption(this.nm(p) + " merebut bola", p.t); }
       // sentuhan pertama meredam laju bola datang (bola tidak langsung "tersedot" berhenti di kaki)
-      b.dr = { vx: (b.vx || 0) * 0.3, vy: (b.vy || 0) * 0.3, cd: 0.15, who: p };
+      b.dr = { vx: (b.vx || 0) * 0.3, vy: (b.vy || 0) * 0.3, cd: Math.hypot(p.vx, p.vy) > 2.5 ? 0 : 0.15, who: p };   // penerima yang sedang berlari langsung menyentuh bola ke depan
       b.mode = "held"; b.holder = p; b.f = null; b.h = 0; b.vh = 0;
       this.poss = p.t;
       p.holdT = 0;
@@ -688,10 +688,11 @@ class Choreo {
         dr.cd -= dt;
         const rx = b.x - h.x, ry = b.y - h.y, along = rx * h.hx + ry * h.hy, side = -rx * h.hy + ry * h.hx;
         if (v > 1.3 && h.stun <= 0) {
-          if (along < 0.45 && dr.cd <= 0) {
+          // bola dalam jangkauan langkah (≤1,6 m) tapi belum di depan: langsung dimainkan ke depan, tak pernah tertinggal
+          if (along < 0.45 && Math.hypot(rx, ry) < (along < 0 ? (h.holdT < 0.3 ? 3.2 : 2.3) : 1.6) && dr.cd <= 0) {      // baru menerima: sentuhan pertama menjangkau lebih jauh
             // sentuhan: arahkan bola ke titik di depan jalur lari, sedikit lebih cepat dari pemain
             const px = h.x + h.hx * 1.3 - b.x, py = h.y + h.hy * 1.3 - b.y, pl = Math.hypot(px, py) || 1;
-            const kick = v * 1.75 + 0.6;
+            const kick = v * (along < 0 ? 2.1 : 1.75) + 0.6 + Math.max(0, -along) * 2.2;     // bola di belakang/samping: sentuhan lebih kuat agar kembali di depan kaki
             dr.vx = (px / pl) * kick; dr.vy = (py / pl) * kick; dr.cd = 0.22;
           }
           const fr = Math.exp(-1.15 * dt);                                  // gesekan rumput saat menggelinding
@@ -701,11 +702,12 @@ class Choreo {
         } else {
           // pelan/diam: bola menggelinding sisa lajunya lalu berhenti di depan kaki (diredam, bukan ditempel)
           const fr = Math.exp(-6 * dt); dr.vx *= fr; dr.vy *= fr;
-          const tx = h.x + h.hx * 0.5, ty = h.y + h.hy * 0.5, k = Math.min(1, dt * 5);
+          const near = along > -0.2 && Math.hypot(rx, ry) < 0.9;           // hanya diredam di kaki bila bola memang di depan kaki
+          const tx = h.x + h.hx * 0.5, ty = h.y + h.hy * 0.5, k = near ? Math.min(1, dt * 4) : 0;
           b.x += dr.vx * dt + (tx - b.x) * k; b.y += dr.vy * dt + (ty - b.y) * k;
         }
         const lx = b.x - h.x, ly = b.y - h.y, ld = Math.hypot(lx, ly), lmax = 2.4;
-        if (ld > lmax) { b.x = h.x + (lx / ld) * lmax; b.y = h.y + (ly / ld) * lmax; dr.vx *= 0.6; dr.vy *= 0.6; }   // batas kontrol bola
+        if (ld > lmax) { dr.vx *= 0.5; dr.vy *= 0.5; }   // terlalu jauh: bola tidak ditarik, pemain yang mengejar (lihat dribbleTarget)
         b.x = clamp(b.x, 0.3, L - 0.3); b.y = clamp(b.y, 0.3, W - 0.3); b.h = 0;
       } else if (b.mode === "loose") {
         /* bola lepas: bergulir searah tendangan lalu melambat (gesekan), tetap memantul sesuai gravitasi. */
@@ -716,36 +718,38 @@ class Choreo {
             || this.P[this.poss].filter((q) => !q.gone)[0];
           if (cand) lp.p = cand;
         }
-        if (!lp.fixed && lp.rt <= 0) {
+        if ((!lp.fixed || lp.free) && lp.rt <= 0) {
           lp.rt = 0.15;
           const tm = lp.p.t, bx = depthOf(tm, b.x) < 0.14;
           let best = lp.p, bd = Math.hypot(lp.p.x - b.x, lp.p.y - b.y);
           for (const q of this.P[tm]) {
             if (q.slot === "GK" && !bx && q !== lp.p) continue;
             const dd = Math.hypot(q.x - b.x, q.y - b.y);
-            if (dd < bd - 1.2) { best = q; bd = dd; }
+            if (dd < bd - 0.6) { best = q; bd = dd; }
           }
           lp.p = best;
         }
         const p = lp.p, dx = p.x - b.x, dy = p.y - b.y, d = Math.hypot(dx, dy);
         if (d < 1.0 && b.h < 1.8) { this.giveBall(p, lp.steal); return; }
-        if (lp.t > 5.8) { b.x = clamp(p.x + p.hx * 0.6, 0.5, L - 0.5); b.y = clamp(p.y + p.hy * 0.6, 0.5, W - 0.5); b.h = 0; b.vh = 0; this.giveBall(p, lp.steal); return; }
+        if (lp.t > (lp.free ? 12 : 5.8)) { b.x = clamp(p.x + p.hx * 0.6, 0.5, L - 0.5); b.y = clamp(p.y + p.hy * 0.6, 0.5, W - 0.5); b.h = 0; b.vh = 0; this.giveBall(p, lp.steal); return; }
         lp.v *= Math.exp(-1.1 * dt);                                   // gesekan rumput
         let sp = lp.v;
-        if (d < 2.2) {                                                  // sangat dekat: pemain menjangkau bola (koreksi kecil, bukan magnet)
+        if (lp.free) {                                                  // bola bebas: hanya gesekan, pemain yang datang menjemput
+          if (lp.t > 9) { lp.free = false; }
+        } else if (d < 2.2) {                                                  // sangat dekat: pemain menjangkau bola (koreksi kecil, bukan magnet)
           const k = Math.min(1, dt * 2.5);
           lp.dx += (dx / d - lp.dx) * k; lp.dy += (dy / d - lp.dy) * k;
           const l = Math.hypot(lp.dx, lp.dy) || 1; lp.dx /= l; lp.dy /= l;
           sp = Math.max(sp, 1.2);
         } else if (lp.t > 4.5) { lp.dx = dx / d; lp.dy = dy / d; sp = Math.max(sp, 4); }   // pengaman anti-macet
-        if (sp > 0.35 || d < 2.2) { b.x = clamp(b.x + lp.dx * sp * dt, 0.5, L - 0.5); b.y = clamp(b.y + lp.dy * sp * dt, 0.5, W - 0.5); }
+        if (sp > 0.35 || (!lp.free && d < 2.2)) { b.x = clamp(b.x + lp.dx * sp * dt, 0.5, L - 0.5); b.y = clamp(b.y + lp.dy * sp * dt, 0.5, W - 0.5); }
       } else if (b.mode === "static" && !this.script && !this.want) {
         const tm = this.poss != null ? this.poss : 0;
         const near = this.P[tm].filter((q) => q.slot !== "GK").sort((q1, q2) => d2(q1, b) - d2(q2, b))[0];
         if (near && Math.hypot(near.x - b.x, near.y - b.y) < 1.2 && b.h < 1.8) { this.giveBall(near); return; }
       } else if (b.mode === "flight") {
         const f = b.f;
-        if (f.receiver && !f.noHome) {          // umpan sedikit mengikuti penerimanya
+        if (false && f.receiver && !f.noHome) {          // dimatikan: bola di udara tidak boleh berbelok mengejar penerima (efek magnet)
           const rem = Math.max(0, f.T - f.t);
           const k = clamp(dt * 5, 0, 1);
           if (f.ox === undefined) { f.ox = f.x1; f.oy = f.y1; }
@@ -786,7 +790,12 @@ class Choreo {
           if (rc && f.snap) this.lastSnap = { snap: f.snap, name: rc.name, time: this.time };
           if (f.offside && rc) { this.callOffside(rc, f.snap); return; }
           if (rc) {
-            if (Math.hypot(rc.x - b.x, rc.y - b.y) > 2.2) { this.looseTo(rc, 9, !!this.script); }     // penerima belum sampai: bola bergulir pelan, dikejar
+            if (Math.hypot(rc.x - b.x, rc.y - b.y) > 2.2) {                                  // penerima belum sampai: bola meneruskan arah jatuhnya & melambat, penerima yang mengejar
+              const fdx = f.x1 - f.x0, fdy = f.y1 - f.y0, fl = Math.hypot(fdx, fdy) || 1;
+              const vland = clamp(fl / Math.max(0.3, f.T) * (f.hmax > 0.6 ? 0.35 : 0.5), 1.5, 9);
+              this.looseTo(rc, vland, !!this.script);
+              b.loose.dx = fdx / fl; b.loose.dy = fdy / fl; b.loose.free = true;
+            }
             else { this.giveBall(rc); }
           }
           if (cb) cb();
@@ -992,6 +1001,11 @@ class Choreo {
     dribbleTarget(p) {
       const t = p.t, dir = dirOf(t);
       if (p.slot === "GK") { p.tx = p.x; p.ty = p.y; p.spf = 0; return; }
+      const bb = this.ball;
+      if (bb.holder === p) {
+        const rx = bb.x - p.x, ry = bb.y - p.y, bd = Math.hypot(rx, ry);
+        if (bd > 1.8) { p.tx = bb.x; p.ty = bb.y; p.spf = 0.9; p.urgent = true; return; }   // bola di belakang/menjauh: pemain berbalik menjemputnya
+      }
       const opp = this.P[1 - t];
       const dep = depthOf(t, p.x);
       let evX = 0, evY = 0;
@@ -1055,6 +1069,7 @@ class Choreo {
         const field = this.P[t].filter((p) => p.slot !== "GK");
         const rank = new Map();
         field.slice().sort((p, q) => d2(p, b) - d2(q, b)).forEach((p, i) => rank.set(p, i));
+        const rankOpp = rank;
 
         // Tentukan maksimal 1 presser utama + 1 cover (ketika bertahan) & 2 opsi umpan segitiga terdekat (ketika menguasai bola)
         let presser = null, cover = null;
@@ -1078,6 +1093,11 @@ class Choreo {
         for (const p of this.P[t]) {
           p.urgent = false; p.spf = 1;
           const r = p.role, a = p.anchor;
+          if (holder === p && p.slot !== "GK") {
+            // pembawa bola tidak boleh lari meninggalkan bolanya (juga saat mengikuti skrip): kejar bola dulu
+            const rx = b.x - p.x, ry = b.y - p.y, bd = Math.hypot(rx, ry);
+            if (bd > 2.3) { p.tx = b.x + rx / bd * 0.3; p.ty = b.y + ry / bd * 0.3; p.urgent = true; p.spf = 1; continue; }
+          }
           if (p.ovr) {
             p.tx = p.ovr.x; p.ty = p.ovr.y; p.urgent = !!p.ovr.urgent;
             p.spf = p.ovr.sp == null ? 1 : p.ovr.sp;
@@ -1100,6 +1120,7 @@ class Choreo {
           }
           if (recv === p) { p.tx = b.f.x1; p.ty = b.f.y1; p.urgent = true; continue; }
           if (b.mode === "loose" && b.loose.p === p) { p.tx = b.x; p.ty = b.y; p.urgent = true; continue; }
+          if (b.mode === "loose" && !this.script && p.slot !== "GK" && p.t !== b.loose.p.t && rankOpp && rankOpp.get(p) === 0 && d2(p, b) < 18 * 18) { p.tx = b.x; p.ty = b.y; p.urgent = true; continue; }   // lawan terdekat ikut berebut bola lepas
           if ((b.mode === "loose" || b.mode === "static") && !this.script && rank.get(p) === 0) { p.tx = b.x; p.ty = b.y; p.urgent = true; continue; }
           if (pur.includes(p)) { p.tx = b.x; p.ty = b.y; p.urgent = true; continue; }
           if (p.slot === "GK") {
@@ -1230,7 +1251,12 @@ class Choreo {
       const kk = Math.min(1, dt / lag);
       p.dtx += (p.tx - p.dtx) * kk; p.dty += (p.ty - p.dty) * kk;
       const dx = p.dtx - p.x, dy = p.dty - p.y, dist = Math.hypot(dx, dy);
-      const vmax = this.maxSpeed(p) * (p.stun > 0 ? 0.25 : 1) * (p.boost || 1) * (this.recover > 0 ? 0.72 : 1);
+      let vmax = this.maxSpeed(p) * (p.stun > 0 ? 0.25 : 1) * (p.boost || 1) * (this.recover > 0 ? 0.72 : 1);
+      const bh = this.ball;
+      if (bh.mode === "held" && bh.holder === p && p.slot !== "GK") {
+        const al = (bh.x - p.x) * p.hx + (bh.y - p.y) * p.hy;
+        if (al < -0.2) vmax = Math.min(vmax, 2.2);                    // bola tertinggal: pembawa bola mengerem untuk menguasainya lagi, tidak kabur meninggalkan bola
+      }
       let sp = 0;
       if (p.urgent || p.ovr) p.mv = true;
       else if (p.mv) { if (dist < 0.65) p.mv = false; }
@@ -1337,14 +1363,31 @@ class Choreo {
       s.phase = "foulwait"; s.t = 0;
     }
 
+    /* Potong adegan (jump-cut) bola mati: semua pemain langsung berdiri di posisinya, bola diam di titik eksekusi. */
+    cutToSetPiece(spot) {
+      const b = this.ball;
+      Object.assign(b, { mode: "static", holder: null, f: null, loose: null, x: spot.x, y: spot.y, h: 0, vh: 0, vx: 0, vy: 0 });
+      this.lastKick = null;
+      for (const t of [0, 1]) for (const p of this.P[t]) {
+        if (p.gone) continue;
+        if (p.ovr) { p.x = p.ovr.x; p.y = p.ovr.y; }
+        p.tx = p.dtx = p.x; p.ty = p.dty = p.y; p.vx = 0; p.vy = 0; p.mv = false; p.stun = 0;
+        if (p.pose && p.pose.n !== "wall") p.pose = null;
+        const hx = spot.x - p.x, hy = spot.y - p.y, hl = Math.hypot(hx, hy);
+        if (hl > 0.5) { p.hx = hx / hl; p.hy = hy / hl; }                          // semua menghadap bola
+      }
+      this.cutT = this.time; this.cutN = (this.cutN || 0) + 1;
+      if (this.onCut) this.onCut(spot);
+    }
+
     beginSetPiece(s) {
       const a = s.a;
       s.phase = "setup"; s.t = 0; s.run = false;
       this.clearOvr();
       s.spot = this.shotSpot(s);
-      this.slideBall(s.spot.x, s.spot.y, clamp(Math.hypot(s.spot.x - this.ball.x, s.spot.y - this.ball.y) / 12, 0.9, 4.2));
       this.poss = a; this.want = null;
       this.setPieceOvr(s);
+      this.cutToSetPiece(s.spot);
     }
 
     /* Sepak pojok yang berujung sundulan: pengambil mengirim bola ke penyundul yang sudah menunggu di depan gawang. */
@@ -1356,7 +1399,6 @@ class Choreo {
       s.spot = lempar ? { x: toX(a, this.r(0.74, 0.8)), y: top ? 0 : W } : { x: gx, y: top ? 0 : W };
       this.clearOvr();
       this.poss = a; this.want = null;
-      this.slideBall(s.spot.x, s.spot.y);
       const out = this.P[a].filter((p) => p.slot !== "GK" && p !== sh);
       const nm = lempar && s.ev.pelempar ? this.P[a].find((p) => p.name === s.ev.pelempar && p !== sh) : null;
       const sud = !lempar && this.tak && this.tak[a] && this.tak[a].eksekutor && this.tak[a].eksekutor.sudut
@@ -1371,6 +1413,13 @@ class Choreo {
         .forEach((p, i) => { p.ovr = { x: gx + dIn * (7 + i * 2.5), y: CY + (i - 1) * 5, sp: 0.9 }; });
       this.P[1 - a].filter((p) => p.slot !== "GK").sort((p, q) => Math.abs(p.x - gx) - Math.abs(q.x - gx)).slice(0, 6)
         .forEach((p, i) => { p.ovr = { x: gx + dIn * (5.5 + (i % 3) * 3), y: CY + (i - 2.5) * 3.4, sp: 0.9 }; });
+      if (lempar) { this.slideBall(s.spot.x, s.spot.y); s.slow = true; }          // lemparan jauh: tanpa potong momen
+      else {
+        this.cutToSetPiece(s.spot);
+        sh.ovr = { x: gx + dIn * 8.5, y: CY + (top ? -1 : 1) * 2.5, sp: 1, urgent: true };
+        for (const t of [0, 1]) for (const p of this.P[t]) if (p !== sh && p.ovr) p.ovr = { x: p.x, y: p.y, sp: 0.3 };   // tetap di posisi, tanpa berjalan lagi
+        s.taker.ovr = { x: s.taker.x, y: s.taker.y, sp: 0.3, urgent: true };
+      }
       this.caption((lempar ? "Lemparan jauh: " : "Tendangan sudut: ") + this.nm(s.taker), a, true);
     }
 
@@ -1418,12 +1467,12 @@ class Choreo {
           }
           break;
         case "feed": this.updateFeed(s, dt); break;
-        case "foulwait": if (s.t > 1.5) this.beginSetPiece(s); break;
+        case "foulwait": if (s.t > 1.0) this.beginSetPiece(s); break;
         case "cross": this.updateCross(s, dt); break;
         case "restart": this.updateRestart(s); break;
         case "csetup": {
           const tk = s.taker, sh = s.sh;
-          if (s.t > 2.0 && b.mode !== "flight" && (Math.hypot(tk.x - b.x, tk.y - b.y) < 1.6 || s.t > 8)) {
+          if (s.t > (s.slow ? 2.0 : 0.7) && b.mode !== "flight" && (Math.hypot(tk.x - b.x, tk.y - b.y) < 1.6 || s.t > (s.slow ? 8 : 3))) {
             const gx = s.a === 0 ? L : 0, dIn = s.a === 0 ? -1 : 1, top = s.spot.y < CY;
             s.hs = { x: gx + dIn * 8.5, y: CY + (top ? -1 : 1) * 2.5 };                 // titik sundulan: selalu di dalam kotak penalti
             sh.ovr = { x: s.hs.x, y: s.hs.y, sp: 1, urgent: true };
@@ -1440,8 +1489,8 @@ class Choreo {
           else if (s.t > 9 && !s.cflightForced) { s.cflightForced = true; this.looseTo(s.sh, 14, true); }
           break;
         case "setup":
-          if (s.t > 1.1 && s.sh.ovr && !s.run) { s.run = true; s.sh.ovr = { x: s.spot.x, y: s.spot.y, sp: 0.8 }; }
-          if (s.t > (s.ev.tipe === "penalti" ? 1.9 : 2.1) && b.mode !== "flight" && (Math.hypot(s.sh.x - s.spot.x, s.sh.y - s.spot.y) < 6.5 || s.t > 11)) this.fireShot(s);
+          if (s.t > 0.6 && s.sh.ovr && !s.run) { s.run = true; s.sh.ovr = { x: s.spot.x, y: s.spot.y, sp: 0.8 }; }      // ancang-ancang singkat
+          if (s.t > 1.1 && b.mode !== "flight" && (Math.hypot(s.sh.x - s.spot.x, s.sh.y - s.spot.y) < 1.2 || s.t > 3)) this.fireShot(s);
           break;
         case "varwait":
           if (this.varEnded || s.t > 9) this.disallowGoal(s);
@@ -1469,6 +1518,7 @@ class Choreo {
             this.clearOvr();
             this.recover = 0; this.want = null; this.lastKick = null;
             this.placeKickoff(1 - a);
+            this.cutT = this.time; this.cutN = (this.cutN || 0) + 1;     // pergantian momen (kick-off setelah gol)
             if (this.onSfx) this.onSfx("whistle", 1);
             this.caption(`Kick-off untuk ${this.teamNames[1 - a]}`, 1 - a, true);
             this.endScript();
@@ -1510,7 +1560,7 @@ class Choreo {
           break;
         }
         case "outkick": {
-          if (s.arrived || s.t > 6.5) {
+          if (s.arrived || s.t > 3.2) {
             if (s.afterCorShot) {
               const sc = s.afterCorShot, pnd = this.pending;
               this.script = sc; this.pending = pnd;
@@ -1632,7 +1682,6 @@ class Choreo {
         this.caption(lbl + this.nm(taker), team, true);
       }
       this.script = sc; this.pending = pend; this.poss = team; this.want = null;
-      this.slideBall(spot.x, spot.y);
       const top = spot.y < CY;
       if (kind === "lempar") {
         taker.ovr = { x: spot.x, y: top ? -0.9 : W + 0.9, urgent: true, sp: 1 };
@@ -1681,13 +1730,18 @@ class Choreo {
         opp.forEach((p, i) => { p.ovr = { x: clamp(slots[i].x + fw * 2, 2, L - 2), y: slots[i].y + sg * 1.5, sp: 0.9 }; });
         sc.wait = 1.2;
       }
+      if (kind === "lempar") { this.slideBall(spot.x, spot.y); return; }        // lemparan ke dalam: alami, pemain berjalan sendiri (tanpa potong momen)
+      // jump-cut: langsung ke momen eksekusi (tendangan bebas & sudut)
+      this.cutToSetPiece({ x: clamp(spot.x, 0.5, L - 0.5), y: clamp(spot.y, 0, W) });
+      for (const t of [0, 1]) for (const p of this.P[t]) if (p.ovr && p !== taker) p.ovr = { x: p.x, y: p.y, sp: 0.3 };
+      sc.wait = Math.min(sc.wait, kind === "foul" ? (isOff ? 0.9 : 0.7) : 0.7);
     }
 
     updateRestart(s) {
       if (s.t < s.wait * (this.pending.length ? 0.4 : 1)) return;
       const b = this.ball, tk = s.taker;
       if (b.mode === "flight" && s.t < 10) return;                                     // bola masih meluncur ke titik restart
-      if (Math.hypot(tk.x - b.x, tk.y - b.y) > (s.kind === "lempar" ? 2.0 : 1.6) && s.t < 8) return;   // tunggu pengambil tiba
+      if (Math.hypot(tk.x - b.x, tk.y - b.y) > (s.kind === "lempar" ? 2.0 : 1.6) && s.t < (s.kind === "lempar" ? 8 : 3)) return;   // tunggu pengambil tiba
       if (s.t > 10 && b.mode === "flight") { b.x = s.spot.x; b.y = s.spot.y; b.mode = "static"; b.f = null; }
       this.clearOvr();
       this.script = null; this.recover = 0;

@@ -47,7 +47,6 @@ select, input[type=number] { background: var(--panel2); }
 .opts { margin-top: 10px; gap: 6px 18px; } .opts .live-m { margin: 0 !important; }
 .hint { color: var(--mut); }
 .flash { background: rgba(27,42,71,.92); }
-.fulltime { background: rgba(27,42,71,.55); }
 .modal { background: rgba(20,33,61,.55); }
 .role-sel { background: var(--panel2); color: var(--text); border-color: var(--line); }
 .benchbar { background: var(--panel2); }

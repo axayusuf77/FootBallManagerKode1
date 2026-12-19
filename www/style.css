@@ -85,9 +85,6 @@ label output { float: right; color: var(--text); font-weight: 600; }
   font-weight: 700; white-space: nowrap; transition: all .25s; }
 .flash.show { opacity: 1; transform: translate(-50%, 0); }
 
-.fulltime { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(13, 17, 23, .72); }
-.ft-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px; text-align: center; min-width: 260px; }
-.ft-card h2 { font-size: 28px; margin: 6px 0; }
 .row-btns { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
 
 /* ---------- panel kanan ---------- */
@@ -199,9 +196,6 @@ table.pl td.kon i { position: absolute; left: 0; top: 18%; bottom: 18%; backgrou
 table.pl td.kon span { position: relative; font-weight: 600; }
 .small-note { font-size: 11px; margin: 8px 2px; }
 
-.ft-detail { margin: 10px 0 14px; font-size: 13px; text-align: left; }
-.ft-best { margin-bottom: 6px; }
-.ft-row { margin: 3px 0; }
 .ft-row.up b, small.up { color: #3fb950; } .ft-row.down b, small.down { color: #f0883e; }
 .rs { display: inline-block; min-width: 22px; text-align: center; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: var(--panel2); }
 .rs.M { background: rgba(63,185,80,.25); color: #3fb950; } .rs.K { background: rgba(240,136,62,.22); color: #f0883e; }

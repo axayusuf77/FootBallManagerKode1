@@ -1,0 +1,98 @@
+/* Layar ringkasan pasca-laga. Dirancang untuk lebar 360px: kepala tetap, isi bergulir, tombol di bawah. */
+.fulltime { position: fixed; inset: 0; z-index: 9; display: flex; justify-content: center; background: var(--bg); color: var(--text); }
+.rk { display: flex; flex-direction: column; width: 100%; max-width: 560px; height: 100%; min-height: 0; background: var(--panel); }
+.rk .t0 { --tim: var(--home, #3d7be0); }
+.rk .t1 { --tim: var(--away, #f08a3c); }
+.rk ul, .rk ol { list-style: none; margin: 0; padding: 0; }
+
+/* kepala papan skor */
+.rk-kepala { flex: none; background: #1b2a47; color: #fff; padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 8px; }
+.rk-papan { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
+.rk-tim { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; min-width: 0; }
+.rk-tim b { font-size: 12px; line-height: 1.2; max-width: 100%; overflow-wrap: anywhere; }
+.rk-crest { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--tim); border: 2px solid rgba(255,255,255,.85); font-size: 12px; font-weight: 800; }
+.rk-tengah { text-align: center; }
+.rk-skor { font-size: 34px; font-weight: 800; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rk-skor em { font-style: normal; color: #6f83a6; padding: 0 7px; }
+.rk-pen { font-size: 11px; color: #facc15; font-weight: 700; }
+.rk-ft { display: inline-block; margin-top: 2px; padding: 0 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: #5be0b0; border: 1px solid rgba(91,224,176,.5); background: rgba(18,165,127,.22); }
+.rk-pencetak { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 7px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.14); max-height: 16vh; overflow-y: auto; font-size: 11px; color: #dbe5f5; }
+.rk-pencetak ul.t0 { text-align: right; }
+.rk-pencetak li { margin: 1px 0; overflow-wrap: anywhere; }
+.rk-pencetak small { display: block; font-size: 10px; color: #9fb0cb; }
+.rk-motm { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 7px; padding: 4px 8px; border-radius: 9px; background: rgba(250,204,21,.13); border: 1px solid rgba(250,204,21,.45); font-size: 12px; min-width: 0; }
+.rk-motm-l { color: #facc15; font-weight: 800; font-size: 10.5px; white-space: nowrap; }
+.rk-motm b, .rk-motm small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.rk-motm small { color: #9fb0cb; font-size: 10.5px; }
+
+/* badge rating */
+.rk-rat { flex: none; display: inline-block; min-width: 30px; padding: 1px 5px; border-radius: 5px; text-align: center; font-size: 12px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+.rk-top { background: #2563eb; } .rk-baik { background: #16a34a; } .rk-cukup { background: #a16207; } .rk-kurang { background: #ea580c; } .rk-buruk { background: #dc2626; }
+.rk-kartu { display: inline-block; width: 8px; height: 11px; border-radius: 1.5px; background: #facc15; vertical-align: -1px; }
+.rk-kartu.merah { background: #dc2626; }
+
+/* tab */
+.rk-tabs { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+.rk .rk-tabs button { background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; min-height: 40px; padding: 8px 2px; font-size: 12.5px; font-weight: 700; color: var(--mut); }
+.rk .rk-tabs button.on { color: var(--text); border-bottom-color: var(--acc); }
+.rk-isi { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 10px 12px; }
+
+/* linimasa: tuan di kiri, tamu di kanan, menit di tengah */
+.rk-ev { display: grid; grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); align-items: center; gap: 6px; padding: 5px 0; font-size: 12px; }
+.rk-mnt { grid-column: 2; grid-row: 1; text-align: center; font-size: 11px; font-weight: 800; color: var(--mut); background: var(--panel2); border-radius: 999px; padding: 3px 0; }
+.rk-sisi { grid-row: 1; display: flex; align-items: center; gap: 7px; min-width: 0; }
+.rk-ev.t0 .rk-sisi { grid-column: 1; flex-direction: row-reverse; text-align: right; }
+.rk-ev.t1 .rk-sisi { grid-column: 3; }
+.rk-ik { flex: none; width: 16px; text-align: center; }
+.rk-tx { min-width: 0; overflow-wrap: anywhere; }
+.rk-tx small { display: block; font-size: 10.5px; color: var(--mut); }
+.rk-sk { font-size: 10.5px; font-weight: 800; color: var(--acc); white-space: nowrap; }
+.rk-ganti { color: var(--acc); font-weight: 800; }
+.rk .masuk { color: #16a34a; } .rk .keluar { color: #dc2626; }
+.rk-sep { display: flex; justify-content: center; margin: 6px 0; }
+.rk-sep span { font-size: 10.5px; font-weight: 800; letter-spacing: .05em; padding: 2px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--mut); }
+.rk-kosong { text-align: center; color: var(--mut); font-size: 12px; }
+
+/* statistik */
+.rk-st-nama { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; margin-bottom: 8px; }
+.rk-st-nama b { min-width: 0; overflow-wrap: anywhere; border-bottom: 3px solid var(--tim); padding-bottom: 2px; }
+.rk-st { margin: 11px 0; }
+.rk-st-l { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.rk-st-l span { font-size: 11.5px; color: var(--mut); text-align: center; }
+.rk-st-l b { min-width: 36px; } .rk-st-l b:last-child { text-align: right; }
+.rk-bar { margin-top: 4px; }
+.rk-bar { display: flex; gap: 3px; height: 7px; border-radius: 4px; overflow: hidden; background: var(--panel2); }
+.rk-bar i { display: block; height: 100%; background: var(--tim); }
+
+/* rating pemain */
+.rk-pilih { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+.rk .rk-pilih button { min-width: 0; min-height: 36px; padding: 6px 8px; font-size: 12px; font-weight: 700; border-radius: 9px; border: 1px solid var(--line); background: var(--panel2); color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rk .rk-pilih button.on { background: #1b2a47; border-color: #1b2a47; color: #fff; }
+.rk-isi h4 { margin: 10px 0 2px; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--mut); }
+.rk-pl { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.rk-pl svg { flex: none; }
+.rk-pos { flex: none; width: 32px; font-size: 10px; font-weight: 800; color: var(--mut); text-align: center; overflow: hidden; }
+.rk-nm { flex: 1; min-width: 0; }
+.rk-nm b { display: block; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rk-nm small { display: block; font-size: 10.5px; color: var(--mut); }
+.rk-bintang { color: #eab308; }
+.rk-as { font-weight: 800; color: var(--acc); }
+
+/* laporan skuad (perkembangan, cedera, status simpan) */
+.ft-detail { margin-top: 12px; font-size: 12px; }
+.ft-detail:empty { display: none; }
+.ft-row { margin: 4px 0; }
+
+/* tombol bawah */
+.rk-bawah { flex: none; display: flex; gap: 8px; padding: 9px 12px calc(9px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
+.rk .rk-bawah button { min-height: 46px; border-radius: 12px; font-size: 14px; font-weight: 800; }
+.rk-bawah .primary { flex: 1; min-width: 0; }
+.rk-bawah .ghost { flex: none; padding: 0 16px; }
+
+/* layar sangat pendek (HP mendatar): kepala ikut bergulir, tombol tetap di bawah */
+@media (max-height: 520px) {
+  .rk { overflow-y: auto; }
+  .rk-isi { flex: none; overflow: visible; }
+  .rk-pencetak { max-height: none; }
+  .rk-bawah { position: sticky; bottom: 0; margin-top: auto; background: var(--panel); }
+}

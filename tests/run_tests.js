@@ -187,6 +187,7 @@ async function main() {
     let bouncesSeen = 0;
     let yellowAuraSeen = 0;
     let totalSteps = 0;
+    let runHeld = 0, ballBehind = 0;
 
     for (let g = 0; g < 12; g++) {
       const rng = new SeededRNG(2026 + g * 19);
@@ -226,9 +227,27 @@ async function main() {
         let staticTicks = 0;
         for (let k = 0; k < 44; k++) {
           const prevVh = ch.ball.vh || 0;
+          const before = [];
+          for (const tm of [0, 1]) for (const p of ch.P[tm]) before.push([p, p.x, p.y, p.name]);
+          const cut0 = ch.cutN || 0;
           ch.step(0.05);
+          if ((ch.cutN || 0) === cut0) {          // permainan berjalan normal (bukan pergantian momen): dilarang teleport
+            for (const [p, ox, oy, nm] of before) {
+              if (p.gone || p.name !== nm) continue;
+              const jmp = Math.hypot(p.x - ox, p.y - oy);
+              assert.ok(jmp < 1.6, `Teleport saat permainan normal: ${p.name} lompat ${jmp.toFixed(2)}m (laga ${g} menit ${mn}, skrip=${ch.script && ch.script.phase})`);
+            }
+          }
           totalSteps++;
           if (ch.ball.h > maxHeightSeen) maxHeightSeen = ch.ball.h;
+          if (ch.ball.mode === "held" && ch.ball.holder && ch.ball.holder.slot !== "GK") {
+            const hd = ch.ball.holder, sp = Math.hypot(hd.vx, hd.vy);
+            if (sp > 3 && hd.holdT > 0.2) {                 // setelah sentuhan pertama (saat bola baru tiba dari belakang itu wajar)
+              runHeld++;
+              const al = (ch.ball.x - hd.x) * hd.hx + (ch.ball.y - hd.y) * hd.hy;
+              if (al < -0.5) ballBehind++;
+            }
+          }
           if (prevVh < -0.9 && (ch.ball.vh || 0) > 0.3) bouncesSeen++;
           if (ch.P[0].some((p) => p.aura === "yellow")) yellowAuraSeen++;
           if (ch.ball.mode === "static" && !ch.script && !ch.want) staticTicks++;
@@ -248,6 +267,7 @@ async function main() {
     }
 
     assert.ok(totalSteps > 40000);
+    assert.ok(runHeld > 500 && ballBehind / runHeld < 0.03, `Saat menggiring sambil berlari bola tidak boleh tertinggal di belakang kaki (${ballBehind}/${runHeld})`);
     assert.ok(maxHeightSeen > 1.5, `Bola harus melambung di udara 3D (max h=${maxHeightSeen.toFixed(2)}m)`);
     assert.ok(bouncesSeen > 0, `Gravitasi pantulan bola harus terpicu (bounces=${bouncesSeen})`);
     assert.ok(yellowAuraSeen > 0, `Aura kuning Stamina Super harus menyala pada pemain kelelahan (${yellowAuraSeen})`);
@@ -791,16 +811,20 @@ async function main() {
     const shotInfo = { kuasa: 0, zona: 0.75, npas: 1, shot: { tipe: "tbebas", hasil: "melenceng", pemain: attacker.name, ti: 0 }, foul: { jenis: "pelanggaran", ti: 1, teks: "Pelanggaran!" }, skor: [0, 0] };
     let maxStepJump = 0;
     ch.startShotScript(shotInfo);
+    let cutSeen = 0;
     for (let i = 0; i < 650 && (ch.script || ch.pending.length); i++) {
       const prev = [];
       for (const tm of [0, 1]) for (const p of ch.P[tm]) prev.push([p, p.x, p.y]);
+      const cut0 = ch.cutN || 0;
       ch.step(0.05);
+      if ((ch.cutN || 0) !== cut0) { cutSeen++; continue; }     // jump-cut bola mati yang disengaja (langsung ke posisi eksekusi)
       for (const [p, ox, oy] of prev) {
         if (p.gone || ox < 0 || p.x < 0) continue;
         const jmp = Math.hypot(p.x - ox, p.y - oy);
         if (jmp > maxStepJump) maxStepJump = jmp;
       }
     }
+    assert.ok(cutSeen >= 1, "Tendangan bebas wajib langsung dipotong ke momen eksekusi (jump-cut)");
     assert.ok(maxStepJump < 1.6, `Tidak boleh ada pemain teleport (lompatan maks terukur ${maxStepJump.toFixed(2)}m per 0.05s)`);
 
     // 4. Lini pertahanan menjaga kekompakan tanpa terpencar acak ke seluruh lapangan
@@ -942,7 +966,36 @@ async function main() {
     }
   });
 
-  console.log(`\nRingkasan: ${passed} / 18 suite pengujian LULUS.`);
+  await test("Ringkasan pasca-laga: kejadian, susunan pemain & statistik cocok dengan hasil mesin", async () => {
+    const R = require(path.join(WWW, "ringkasan.js"));
+    let adaGanti = 0, adaKartu = 0;
+    for (let g = 0; g < 8; g++) {
+      const rng = new SeededRNG(700 + g);
+      const m = new MS.Pertandingan(MS.buatTim("A", "4-3-3", 66, rng), MS.buatTim("B", "4-4-2", 66, rng), rng);
+      assert.strictEqual(m.snapshot().kejadian, undefined, "Kejadian hanya dikirim setelah laga selesai");
+      m.mainPenuh();
+      const snap = JSON.parse(JSON.stringify(m.snapshot()));
+      const k = snap.kejadian;
+      adaGanti += k.filter((e) => e.jenis === "ganti").length;
+      adaKartu += k.filter((e) => e.kartu).length;
+      for (const ti of [0, 1]) {
+        const tim = R.ringkasTim(k, ti);
+        assert.strictEqual(tim.gol.reduce((n, x) => n + x.daftar.length, 0), snap.skor[ti], "Jumlah gol kepala = skor");
+        assert.strictEqual(tim.merah.length, snap.stat[ti].merah, "Kartu merah kepala = statistik");
+        const s = R.susunan(snap.tim[ti], k, ti);
+        assert.strictEqual(s.inti.length, 11, `Starting XI harus 11 (dapat ${s.inti.length})`);
+        const masuk = k.filter((e) => e.ti === ti && e.masuk).length;
+        assert.strictEqual(s.ganti.length, masuk, "Daftar pengganti = jumlah pemain masuk");
+      }
+      const st = R.statistik(snap.stat);
+      assert.strictEqual(st[0][1] + st[0][2], 100, "Penguasaan bola total 100%");
+      assert.ok(st.every((x) => Number.isFinite(x[1]) && Number.isFinite(x[2])), "Semua statistik berupa angka");
+    }
+    assert.ok(adaGanti > 0 && adaKartu > 0, "Sampel laga harus memuat pergantian dan kartu");
+    assert.strictEqual(R.motm([{ rat: 7, kon: 1 }, { rat: 8, kon: 0 }, { rat: 8, kon: 2 }]).kon, 2);
+  });
+
+  console.log(`\nRingkasan: ${passed} / 19 suite pengujian LULUS.`);
   if (process.exitCode && process.exitCode !== 0) process.exit(process.exitCode);
 }
 

@@ -494,14 +494,18 @@ function finish() {
   const [a, b] = S.skor;
   const pen = shootoutResult ? shootoutResult.penalti : null;
   const penWin = shootoutResult ? shootoutResult.penWinner : null;
-  $("#ft-score").textContent = pen
-    ? `${S.tim[0].nama} ${a} - ${b} ${S.tim[1].nama} (Pen ${pen[0]} - ${pen[1]})`
-    : `${S.tim[0].nama} ${a} - ${b} ${S.tim[1].nama}`;
-  $("#ft-text").textContent = pen
-    ? (penWin === 0 ? "Menang lewat adu penalti!" : "Kalah di adu penalti.")
-    : (a > b ? "Kamu menang!" : a < b ? "Kamu kalah." : "Pertandingan berakhir imbang.");
   addLog({ menit: 90, jenis: "sistem", ti: 0, teks: `Peluit akhir: ${S.tim[0].nama} ${a}-${b} ${S.tim[1].nama}${pen ? ` (Pen ${pen[0]}-${pen[1]})` : ""}.` });
   $("#ft-detail").innerHTML = "";
+  Ringkasan.tampil($("#fulltime"), {
+    S,
+    penalti: pen,
+    baris: buildRow,
+    wajah: (p, ti) => faceSVG(p.nama, p.negara || "ID", p.umur, { size: 30, kit: kitOf(ti) }),
+  });
+  // tombol keluar baru aktif setelah hasil tersimpan
+  const lanjut = $("#ft-again");
+  lanjut.disabled = true;
+  lanjut.textContent = "Menyimpan…";
   setTimeout(() => $("#fulltime").classList.remove("hidden"), 900);
   const oppPlayers = S && S.tim && S.tim[1]
     ? [S.tim[1].main || [], S.tim[1].diganti || [], S.tim[1].keluar || []]
@@ -509,6 +513,8 @@ function finish() {
         .map((p) => ({ nama: p.nama, pos: p.pos || p.slot || "CM", gol: p.gol || 0, assist: p.assist || 0 }))
     : [];
   laporSelesai().finally(() => {
+    lanjut.disabled = false;
+    lanjut.textContent = EMBED ? "Lanjut — Kembali ke Hub" : "Lanjut";
     if (EMBED) {
       try {
         parent.postMessage({
@@ -529,15 +535,7 @@ function finish() {
 async function laporSelesai() {
   const st = CH.getStats(0), pemain = {};
   for (const [nama, s] of Object.entries(st)) pemain[nama] = { sen: s.sen, pas: s.pas, ok: s.ok, rebut: s.rebut, jarak: s.jarak };
-  // pemain terbaik dari kedua tim: memakai rating yang sama dengan tab Pemain
-  let best = null;
-  S.tim.forEach((t, ti) => {
-    [[t.main, "main"], [t.diganti || [], "keluar"], [t.keluar || [], "merah"]].forEach(([arr, tipe]) => arr.forEach((p) => {
-      const r = buildRow(p, tipe, ti);
-      if (!best || r.rat > best.rat) best = { nama: p.nama, slot: p.slot, tim: t.nama, rat: r.rat };
-    }));
-  });
-  let html = best ? `<div class="ft-best">⭐ Pemain terbaik: <b>${esc(best.nama)}</b> (${esc(best.slot)}, ${esc(best.tim)}) · rating ${best.rat.toFixed(1)}</div>` : "";
+  let html = "";
   try {
     const r = await api("/api/selesai", { pemain, is_cup: QP.get("cup") === "1" });
     if (!r.sudah) {
@@ -644,12 +642,9 @@ muatInfoSkuad();
 $("#ft-again").addEventListener("click", () => {
   if (EMBED) { try { parent.postMessage({ type: "fm-close" }, "*"); } catch (e) { /* abaikan */ } return; }
   pause();
+  $("#fulltime").classList.add("hidden");
   $("#match").classList.add("hidden");
   $("#setup").classList.remove("hidden");
-});
-$("#ft-stat").addEventListener("click", () => {
-  $("#fulltime").classList.add("hidden");
-  openTab("stat");
 });
 
 /* ====================================================== RENDER PANEL */
@@ -1071,7 +1066,7 @@ function flash(e) {
 
 const QP = new URLSearchParams(location.search);
 const EMBED = QP.get("auto") === "1";        // dibuka di dalam hub (iframe): langsung mulai, tanpa layar setup
-if (EMBED) { document.documentElement.classList.add("embed"); $("#ft-again").textContent = "Kembali ke hub"; }
+if (EMBED) document.documentElement.classList.add("embed");
 initSetup().then(() => {
   if (!EMBED || !INFO) return;
   const set = (id, v) => { const el = $("#" + id); if (el && v != null) el.value = v; };

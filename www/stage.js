@@ -62,7 +62,8 @@ ST.camUpdate = function (dt, ball, src) {
     ty = Math.max(CYm - 16 + 0, Math.min(CYm + 16, ty));
     if (halfH * 2 >= PWm + 14) ty = CYm;
   }
-  const kc = Math.min(1, dt * (o ? 4.5 : (ST.follow || ST.replay ? 2.8 : 5)));
+  let kc = Math.min(1, dt * (o ? 4.5 : (ST.follow || ST.replay ? 2.8 : 5)));
+  if (!ST.replay && src && src.cutN && src.cutN !== ST._cutN) { ST._cutN = src.cutN; kc = 1; }   // potong adegan bola mati: kamera langsung pindah
   c.x += (tx - c.x) * kc; c.y += (ty - c.y) * kc;
 };
 
@@ -122,6 +123,14 @@ function horizonY() {                                              // bagian lay
   for (const [x, y] of [[-BM, -BM], [PLm + BM, -BM], [-BM, PWm + BM], [PLm + BM, PWm + BM]]) m = Math.min(m, ST.proj(x, y, 0).y);
   return m;
 }
+/* Posisi lampu atap di layar. Kamera normal: menempel di tribun (bergeser wajar saat kamera menyamping).
+   Kamera berputar (replay): lampu tetap di tempat, tidak ikut berputar/berpindah. */
+ST.roofXs = function () {
+  const cw = ST.cw, out = [];
+  if (Math.abs(ST.yaw - (ST.baseYaw || 0)) > 0.02) { for (let i = 0; i < 4; i++) out.push(cw * (0.125 + i * 0.25)); return out; }
+  for (let m = Math.floor((ST.cam.x - cw / 2 / ST.cam.S) / 30) * 30; m < ST.cam.x + cw / 2 / ST.cam.S + 30; m += 30) out.push(ST.proj(m, -BM, 0).x);
+  return out;
+};
 function drawStadium(g) {
   const { cw, chh } = ST;
   const far = horizonY();                                       // garis papan iklan sisi jauh
@@ -139,8 +148,8 @@ function drawStadium(g) {
   const roof = Math.max(0, far - hh) + 2;
   g.fillStyle = "#0b0e18"; g.fillRect(0, 0, cw, roof);
   g.fillStyle = "#1a2030"; g.fillRect(0, roof - 3, cw, 3);
-  for (let m = Math.floor((ST.cam.x - cw / 2 / ST.cam.S) / 30) * 30; m < ST.cam.x + cw / 2 / ST.cam.S + 30; m += 30) {
-    const lx = ST.proj(m, -BM, 0).x, rg = g.createRadialGradient(lx, roof, 0, lx, roof, Math.max(30, ST.cam.S * 7));
+  for (const lx of ST.roofXs()) {
+    const rg = g.createRadialGradient(lx, roof, 0, lx, roof, Math.max(30, ST.cam.S * 7));
     rg.addColorStop(0, "rgba(255,246,210,.55)"); rg.addColorStop(1, "rgba(255,246,210,0)");
     g.fillStyle = rg; g.fillRect(lx - ST.cam.S * 8, roof, ST.cam.S * 16, ST.cam.S * 8);
     g.fillStyle = "#fff6d2"; g.fillRect(lx - 3, roof - 6, 6, 3);

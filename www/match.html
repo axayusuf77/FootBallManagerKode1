@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="tema-match.css">
 <link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="ringkasan.css">
 <script>try{document.documentElement.dataset.tema=localStorage.getItem("fm-tema")==="gelap"?"gelap":"terang";var _lm=localStorage.getItem("fm-layout-mode");if(_lm==="portrait"||_lm==="landscape")document.documentElement.dataset.layout=_lm;}catch(e){}</script>
 </head>
 <body>
@@ -74,19 +75,6 @@
           <div id="var-res" class="var-res"></div>
         </div>
         <div id="pen-hud" class="pen-hud hidden"></div>
-        <div id="fulltime" class="fulltime hidden">
-          <div class="ft-card">
-            <p class="mut">Peluit akhir</p>
-            <h2 id="ft-score"></h2>
-            <p id="ft-text" class="mut"></p>
-            <div id="ft-detail" class="ft-detail"></div>
-            <div class="row-btns">
-              <button id="ft-stat" class="ghost">Lihat statistik</button>
-              <button id="ft-skuad" class="ghost">Skuad</button>
-              <button id="ft-again" class="primary">Main lagi</button>
-            </div>
-          </div>
-        </div>
       </div>
 
       <div id="benchbar" class="benchbar hidden"></div>
@@ -152,6 +140,27 @@
   </div>
 </main>
 
+<!-- ============ RINGKASAN PASCA-LAGA ============ -->
+<div id="fulltime" class="fulltime hidden" role="dialog" aria-label="Ringkasan pertandingan">
+  <div class="rk">
+    <header class="rk-kepala" id="rk-kepala"></header>
+    <nav class="rk-tabs">
+      <button type="button" data-rk="ringkasan" class="on">Ringkasan</button>
+      <button type="button" data-rk="statistik">Statistik</button>
+      <button type="button" data-rk="pemain">Pemain</button>
+    </nav>
+    <div class="rk-isi">
+      <section class="rk-pane" data-rk="ringkasan"><div id="rk-timeline"></div><div id="ft-detail" class="ft-detail"></div></section>
+      <section class="rk-pane hidden" data-rk="statistik"><div id="rk-stat"></div></section>
+      <section class="rk-pane hidden" data-rk="pemain"><div class="rk-pilih" id="rk-tim-pilih"><button type="button" data-i="0"></button><button type="button" data-i="1"></button></div><div id="rk-daftar"></div></section>
+    </div>
+    <footer class="rk-bawah">
+      <button type="button" id="ft-skuad" class="ghost">Skuad</button>
+      <button type="button" id="ft-again" class="primary">Lanjut</button>
+    </footer>
+  </div>
+</div>
+
 <div id="modal" class="modal hidden"><div class="modal-card" id="modal-card"></div></div>
 <div id="toast" class="toast"></div>
 
@@ -170,6 +179,7 @@
 <script src="atmos.js"></script>
 <script src="choreo.js"></script>
 <script src="sfx.js"></script>
+<script src="ringkasan.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

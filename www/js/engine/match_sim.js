@@ -700,7 +700,7 @@
           fp.kuning += 1;
           kartu = fp.kuning >= 2 ? "merah" : "kuning";
           this.stat[b].kuning += 1;
-          if (kartu === "merah") e.teks += " Kartu kuning kedua!";
+          if (kartu === "merah") { e.teks += " Kartu kuning kedua!"; e.kuning2 = true; }
         }
         if (kartu === "kuning") e.teks += " Kartu kuning!";
         else if (kartu === "merah") {
@@ -803,7 +803,9 @@
       const keluar = t.main[idxKeluar], masuk = t.bangku[idxMasuk];
       if ((keluar.slot === "GK") !== (masuk.pos === "GK")) return "Kiper hanya bisa diganti dengan kiper.";
       t.gantiPemain(keluar, masuk);
-      return this.catat("ganti", i, `Pergantian: ${masuk.nama} masuk, ${keluar.nama} keluar.`);
+      const e = this.catat("ganti", i, `Pergantian: ${masuk.nama} masuk, ${keluar.nama} keluar.`);
+      Object.assign(e, { masuk: masuk.nama, keluar: keluar.nama });
+      return e;
     }
 
     setMentalitas(i, mentalitas) {
@@ -942,7 +944,16 @@
         stat: this.stat,
         tim,
         selesai: this.menit >= 90,
+        // Kejadian penting untuk layar ringkasan pasca-laga (hanya dikirim saat laga selesai)
+        kejadian: this.menit >= 90 ? this.kejadianPenting() : undefined,
       };
+    }
+
+    kejadianPenting() {
+      return this.log
+        .filter((e) => e.jenis === "gol" || e.jenis === "ganti" || e.jenis === "cedera" || (e.jenis === "pelanggaran" && e.kartu))
+        .map(({ menit, jenis, ti, pemain, assist, tipe, kartu, kuning2, masuk, keluar }) =>
+          ({ menit, jenis, ti, pemain, assist, tipe, kartu, kuning2, masuk, keluar }));
     }
 
     _bonusSerang(i) {
@@ -1409,6 +1420,7 @@
             const masuk = pil.reduce((mx, x) => (x.rating(p.slot) > mx.rating(p.slot) ? x : mx), pil[0]);
             t.gantiPemain(p, masuk);
             e.teks += ` Digantikan ${masuk.nama}.`;
+            e.masuk = masuk.nama;
           } else {
             const idx = t.main.indexOf(p);
             if (idx >= 0) t.main.splice(idx, 1);
@@ -1416,6 +1428,7 @@
             e.teks += ` ${t.nama} bermain dengan ${t.main.length} pemain.`;
           }
           e.cedera = true;
+          e.keluar = p.nama;
           this.stat[i].cedera = (this.stat[i].cedera || 0) + 1;
         }
       }
@@ -1473,7 +1486,8 @@
           const masuk = pilihan.reduce((mx, x) => (x.rating(keluar.slot) > mx.rating(keluar.slot) ? x : mx), pilihan[0]);
           if (masuk.rating(keluar.slot) >= keluar.rating() * keluar.faktorCapek()) {
             t.gantiPemain(keluar, masuk);
-            this.catat("ganti", i, `Pergantian: ${masuk.nama} masuk, ${keluar.nama} keluar.`);
+            const e = this.catat("ganti", i, `Pergantian: ${masuk.nama} masuk, ${keluar.nama} keluar.`);
+            Object.assign(e, { masuk: masuk.nama, keluar: keluar.nama });
           }
         }
       }

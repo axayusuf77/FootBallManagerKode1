@@ -16,7 +16,7 @@ function vignette(g, a) {
 }
 function roofLights() {                                   // posisi lampu atap di layar (mengikuti kamera)
   const far = horizonY(), hh = Math.max(20, far - 4), roof = Math.max(0, far - hh) + 2, out = [];
-  for (let m = Math.floor((ST.cam.x - ST.cw / 2 / ST.cam.S) / 30) * 30; m < ST.cam.x + ST.cw / 2 / ST.cam.S + 30; m += 30) out.push({ x: ST.proj(m, -6, 0).x, y: roof + 6 });
+  for (const x of ST.roofXs()) out.push({ x, y: roof + 6 });
   return out;
 }
 
@@ -54,7 +54,11 @@ function drawMalam(g) {
   };
   const c = ST.proj(PLm / 2, CYm, 0), s = ST.cam.S;
   pool(c.x, c.y, Math.max(cw * 0.7, s * 48), Math.max(cw * 0.7, s * 48) * 0.5, 0.78);
-  for (const l of lights) pool(l.x, l.y + chh * 0.28, Math.max(160, s * 22), Math.max(160, s * 22) * 0.7, 0.5);
+  // sorotan menerangi LAPANGAN di koordinat dunia (ikut berputar bersama lapangan), jadi area gawang tidak pernah gelap
+  const q = [[-6, -4], [PLm + 6, -4], [PLm + 6, PWm + 4], [-6, PWm + 4]].map(([x, y]) => ST.proj(x, y, 0));
+  o.fillStyle = "rgba(0,0,0,.5)"; o.beginPath(); q.forEach((p, i) => (i ? o.lineTo(p.x, p.y) : o.moveTo(p.x, p.y))); o.closePath(); o.fill();
+  const pr = Math.max(90, s * 20);
+  for (const wx of [8, 30, 52.5, 75, 97]) for (const wy of [14, 54]) { const p = ST.proj(wx, wy, 0); pool(p.x, p.y, pr, pr * 0.6, 0.35); }
   g.drawImage(off, 0, 0, cw, chh);
   // kilau lampu sorot + sorotan ke lapangan
   g.save(); g.globalCompositeOperation = "lighter";
